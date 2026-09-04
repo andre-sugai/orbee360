@@ -27,19 +27,16 @@
   box-sizing: border-box;
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
 body {
   font-family: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   background-color: var(--bg-dark);
   color: var(--text-primary);
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  overflow-x: hidden;
-  position: relative;
   line-height: 1.6;
-  padding: 2.5rem 1.5rem;
+  overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -65,7 +62,7 @@ body {
   will-change: transform;
 }
 
-/* Orb 1: Coral / Sunset Orange - Suave */
+/* Orb 1: Coral / Sunset Orange */
 .orb-coral {
   width: 650px;
   height: 650px;
@@ -75,7 +72,7 @@ body {
   animation: moveCoral 20s ease-in-out infinite alternate;
 }
 
-/* Orb 2: Sunset Pink / Rose - Suave */
+/* Orb 2: Sunset Pink / Rose */
 .orb-pink {
   width: 700px;
   height: 700px;
@@ -85,7 +82,7 @@ body {
   animation: movePink 25s ease-in-out infinite alternate;
 }
 
-/* Orb 3: Warm Gold / Amber - Suave */
+/* Orb 3: Warm Gold / Amber */
 .orb-gold {
   width: 550px;
   height: 550px;
@@ -95,7 +92,7 @@ body {
   animation: moveGold 22s ease-in-out infinite alternate;
 }
 
-/* Orb 4: Soft Lavender / Violet - Suave */
+/* Orb 4: Soft Lavender / Violet */
 .orb-purple {
   width: 600px;
   height: 600px;
@@ -106,54 +103,49 @@ body {
 }
 
 @keyframes moveCoral {
-  0% {
-    transform: translate(0, 0) scale(1);
-  }
-  50% {
-    transform: translate(120px, 80px) scale(1.15);
-  }
-  100% {
-    transform: translate(-60px, 140px) scale(0.95);
-  }
+  0% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(120px, 80px) scale(1.15); }
+  100% { transform: translate(-60px, 140px) scale(0.95); }
 }
 
 @keyframes movePink {
-  0% {
-    transform: translate(0, 0) scale(1);
-  }
-  50% {
-    transform: translate(-140px, -90px) scale(1.12);
-  }
-  100% {
-    transform: translate(70px, -130px) scale(0.92);
-  }
+  0% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(-140px, -90px) scale(1.12); }
+  100% { transform: translate(70px, -130px) scale(0.92); }
 }
 
 @keyframes moveGold {
-  0% {
-    transform: translate(0, 0) scale(1);
-  }
-  33% {
-    transform: translate(-100px, 100px) scale(1.1);
-  }
-  66% {
-    transform: translate(-150px, -60px) scale(0.9);
-  }
-  100% {
-    transform: translate(60px, 50px) scale(1.05);
-  }
+  0% { transform: translate(0, 0) scale(1); }
+  33% { transform: translate(-100px, 100px) scale(1.1); }
+  66% { transform: translate(-150px, -60px) scale(0.9); }
+  100% { transform: translate(60px, 50px) scale(1.05); }
 }
 
 @keyframes movePurple {
-  0% {
-    transform: translate(0, 0) scale(1);
-  }
-  50% {
-    transform: translate(100px, -120px) scale(1.18);
-  }
-  100% {
-    transform: translate(180px, -40px) scale(0.88);
-  }
+  0% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(100px, -120px) scale(1.18); }
+  100% { transform: translate(180px, -40px) scale(0.88); }
+}
+
+/* ==========================================================================
+   Scroll Track & Sticky Stage
+   ========================================================================== */
+.scroll-track {
+  height: 220vh;
+  position: relative;
+}
+
+.sticky-container {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 1.5rem;
+  overflow: hidden;
 }
 
 /* ==========================================================================
@@ -163,13 +155,13 @@ body {
   position: relative;
   z-index: 2;
   width: 100%;
-  max-width: 660px;
+  max-width: 680px;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 2.25rem;
+  gap: 1.35rem;
   text-align: center;
-  margin: auto 0;
+  margin: auto;
 }
 
 /* Header & Brand Logo */
@@ -190,8 +182,8 @@ body {
 .brand-logo-wrapper::before {
   content: '';
   position: absolute;
-  width: 135px;
-  height: 135px;
+  width: 130px;
+  height: 130px;
   border-radius: 50%;
   background: radial-gradient(circle, rgba(249, 115, 22, 0.22) 0%, rgba(251, 113, 133, 0.15) 45%, rgba(192, 132, 252, 0.1) 70%, transparent 85%);
   filter: blur(20px);
@@ -205,8 +197,8 @@ body {
 }
 
 .brand-logo {
-  width: 120px;
-  height: 120px;
+  width: 115px;
+  height: 115px;
   object-fit: contain;
   filter: drop-shadow(0 14px 28px rgba(0, 0, 0, 0.6));
   transition: transform var(--transition-normal);
@@ -229,16 +221,16 @@ body {
   display: inline-flex;
   align-items: center;
   gap: 0.55rem;
-  font-size: 0.8rem;
+  font-size: 0.78rem;
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.08em;
-  padding: 0.45rem 1rem;
+  padding: 0.4rem 0.95rem;
   border-radius: var(--radius-full);
   background: rgba(249, 115, 22, 0.12);
   color: #fdba74;
   border: 1px solid rgba(249, 115, 22, 0.28);
-  margin-bottom: 1.5rem;
+  margin-bottom: 1.15rem;
   box-shadow: 0 4px 12px rgba(249, 115, 22, 0.08);
 }
 
@@ -256,13 +248,44 @@ body {
   50% { opacity: 0.35; transform: scale(0.85); }
 }
 
+/* ==========================================================================
+   3D Zoom Fly-Through Viewport
+   ========================================================================== */
+.zoom-viewport {
+  position: relative;
+  width: 100%;
+  min-height: 210px;
+  display: grid;
+  place-items: center;
+  perspective: 1000px;
+  perspective-origin: center center;
+  transform-style: preserve-3d;
+  margin-bottom: 0.75rem;
+}
+
+.zoom-layer {
+  grid-area: 1 / 1;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  transform-origin: center center;
+  will-change: transform, opacity, filter;
+  pointer-events: none;
+}
+
+.zoom-layer.active {
+  pointer-events: auto;
+}
+
 /* Headings & Text */
 .title {
-  font-size: clamp(2.1rem, 5.5vw, 2.9rem);
+  font-size: clamp(2rem, 5vw, 2.75rem);
   font-weight: 800;
   line-height: 1.18;
   letter-spacing: -0.03em;
-  margin-bottom: 1.15rem;
+  margin-bottom: 0.85rem;
 }
 
 .gradient-text {
@@ -272,18 +295,19 @@ body {
 }
 
 .description {
-  font-size: 1.1rem;
+  font-size: 1.05rem;
   color: var(--text-secondary);
   max-width: 520px;
-  margin-bottom: 2.25rem;
+  margin: 0 auto;
   font-weight: 400;
-  line-height: 1.65;
+  line-height: 1.6;
 }
 
 /* Progress bar */
 .progress-section {
   width: 100%;
   max-width: 440px;
+  margin-bottom: 0.6rem;
 }
 
 .progress-header {
@@ -291,7 +315,7 @@ body {
   justify-content: space-between;
   font-size: 0.85rem;
   color: var(--text-secondary);
-  margin-bottom: 0.65rem;
+  margin-bottom: 0.55rem;
   font-weight: 500;
 }
 
@@ -316,7 +340,40 @@ body {
   border-radius: var(--radius-full);
   box-shadow: 0 0 14px rgba(249, 115, 22, 0.45);
   position: relative;
-  transition: width 1.2s cubic-bezier(0.4, 0, 0.2, 1);
+  transition: width 0.3s ease-out;
+}
+
+
+
+/* Scroll Hint */
+.scroll-hint {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  margin-top: 0.5rem;
+  transition: opacity 0.4s ease, transform 0.4s ease;
+  animation: bounceHint 2.4s infinite;
+  user-select: none;
+}
+
+.scroll-hint.hidden {
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(10px);
+}
+
+@keyframes bounceHint {
+  0%, 20%, 50%, 80%, 100% {
+    transform: translateY(0);
+  }
+  40% {
+    transform: translateY(5px);
+  }
+  60% {
+    transform: translateY(2px);
+  }
 }
 
 /* Footer */
@@ -324,12 +381,11 @@ body {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 1.25rem;
-  margin-top: 1rem;
+  gap: 0.9rem;
 }
 
 .footer-copy {
-  font-size: 0.85rem;
+  font-size: 0.82rem;
   color: var(--text-muted);
 }
 
@@ -342,8 +398,8 @@ body {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 44px;
-  height: 44px;
+  width: 42px;
+  height: 42px;
   border-radius: 50%;
   background: rgba(255, 255, 255, 0.04);
   color: var(--text-secondary);
@@ -361,46 +417,54 @@ body {
 }
 
 /* Responsive adjustments */
-@media (max-width: 560px) {
-  body {
-    padding: 2rem 1rem;
+@media (max-width: 600px) {
+  .sticky-container {
+    padding: 1rem;
   }
 
   .container {
-    gap: 1.75rem;
+    gap: 1.15rem;
   }
 
   .brand-logo {
+    width: 90px;
+    height: 90px;
+  }
+
+  .brand-logo-wrapper::before {
     width: 100px;
     height: 100px;
   }
 
-  .brand-logo-wrapper::before {
-    width: 110px;
-    height: 110px;
+  .title {
+    font-size: clamp(1.65rem, 6vw, 2.1rem);
+  }
+
+  .zoom-viewport {
+    min-height: 230px;
   }
 
   .description {
-    font-size: 1rem;
+    font-size: 0.95rem;
   }
 
   .orb-coral {
+    width: 420px;
+    height: 420px;
+  }
+
+  .orb-pink {
     width: 450px;
     height: 450px;
   }
 
-  .orb-pink {
-    width: 480px;
-    height: 480px;
-  }
-
   .orb-gold {
-    width: 380px;
-    height: 380px;
+    width: 350px;
+    height: 350px;
   }
 
   .orb-purple {
-    width: 420px;
-    height: 420px;
+    width: 380px;
+    height: 380px;
   }
 }
