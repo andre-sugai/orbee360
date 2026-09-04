@@ -10,6 +10,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // Initialize 3D Interactive Logo Tilt
   initLogoTilt();
+
+  // Initialize Alternating CTA Service Phrases
+  initCtaPhraseRotation();
 });
 
 /* ==========================================================================
@@ -290,4 +293,81 @@ function initLogoTilt() {
   }
 
   updateTilt();
+}
+
+/* ==========================================================================
+   Rotating CTA Service Phrases
+   ========================================================================== */
+function initCtaPhraseRotation() {
+  const ctaBtn = document.getElementById('ctaBottomBtn');
+  const ctaQuestion = document.getElementById('ctaQuestion');
+  if (!ctaBtn || !ctaQuestion) return;
+
+  const servicePhrases = [
+    {
+      question: "Quer valorizar seu espaço com um Tour Virtual 360?",
+      waMessage: "Olá! Gostaria de saber mais sobre o Tour Virtual 360 da Orbee 360."
+    },
+    {
+      question: "Precisa otimizar seu Perfil do Google Meu Negócio?",
+      waMessage: "Olá! Gostaria de otimizar e destacar meu Perfil do Google Meu Negócio."
+    },
+    {
+      question: "Precisa criar ou modernizar o site da sua empresa?",
+      waMessage: "Olá! Gostaria de solicitar um orçamento para criação de site."
+    },
+    {
+      question: "Quer transformar seu networking com um Cartão Digital?",
+      waMessage: "Olá! Gostaria de conhecer e criar um Cartão Digital interativo."
+    }
+  ];
+
+  let currentIndex = 0;
+  let isHovered = false;
+  let rotationTimer = null;
+
+  function updatePhrase(index) {
+    const item = servicePhrases[index];
+
+    // Step 1: Fade out old phrase upwards
+    ctaQuestion.classList.add('fading-out');
+
+    setTimeout(() => {
+      // Step 2: Swap content & WhatsApp link
+      ctaQuestion.textContent = item.question;
+      ctaBtn.href = `https://wa.me/5511995313856?text=${encodeURIComponent(item.waMessage)}`;
+      ctaBtn.title = `${item.question} Fale conosco no WhatsApp`;
+
+      // Position new phrase downwards before fading in
+      ctaQuestion.classList.remove('fading-out');
+      ctaQuestion.classList.add('fading-in');
+
+      // Force browser reflow to apply new transform instantly
+      void ctaQuestion.offsetWidth;
+
+      // Smoothly transition into place
+      ctaQuestion.classList.remove('fading-in');
+    }, 300);
+  }
+
+  function scheduleNext() {
+    if (rotationTimer) clearInterval(rotationTimer);
+    rotationTimer = setInterval(() => {
+      if (!isHovered) {
+        currentIndex = (currentIndex + 1) % servicePhrases.length;
+        updatePhrase(currentIndex);
+      }
+    }, 4500);
+  }
+
+  // Pause alternation on user hover so it doesn't shift while reading or clicking
+  ctaBtn.addEventListener('mouseenter', () => {
+    isHovered = true;
+  });
+
+  ctaBtn.addEventListener('mouseleave', () => {
+    isHovered = false;
+  });
+
+  scheduleNext();
 }
