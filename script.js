@@ -7,8 +7,14 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // Initialize 3D Zoom Fly-Through Experience
   initZoomExperience();
+
+  // Initialize 3D Interactive Logo Tilt
+  initLogoTilt();
 });
 
+/* ==========================================================================
+   3D Zoom Fly-Through Experience
+   ========================================================================== */
 function initZoomExperience() {
   const scrollTrack = document.getElementById('scrollTrack');
   const layers = Array.from(document.querySelectorAll('.zoom-layer'));
@@ -47,29 +53,23 @@ function initZoomExperience() {
       const offset = currentP - i;
 
       if (Math.abs(offset) > 1.25) {
-        // Out of viewport / distance clipping
         layer.style.visibility = 'hidden';
         layer.style.opacity = '0';
-        layer.style.transform = 'translate3d(0, 0, -500px) scale(0.3)';
+        layer.style.transform = 'scale(0.3)';
         layer.classList.remove('active');
         return;
       }
 
       layer.style.visibility = 'visible';
+      layer.style.zIndex = '99';
 
       if (offset >= 0) {
-        // ===================================================================
-        // Case 1: Outgoing text zooming TOWARDS & THROUGH the screen (viewer)
-        // ===================================================================
-        // Scale explodes from 1x up to 7x as it breaches the camera
-        const scale = 1 + Math.pow(offset, 1.15) * 5.8;
-        const translateZ = offset * 500;
-        
-        // Fades out and blurs as it passes through the viewer's face
+        // Outgoing text zooming TOWARDS & THROUGH the screen (In front of everything)
+        const scale = 1 + Math.pow(offset, 1.15) * 6.5;
         const opacity = Math.max(0, 1 - Math.pow(offset * 1.5, 1.6));
         const blur = Math.min(25, Math.pow(offset, 1.1) * 22);
 
-        layer.style.transform = `translate3d(0, 0, ${translateZ.toFixed(1)}px) scale(${scale.toFixed(3)})`;
+        layer.style.transform = `scale(${scale.toFixed(3)})`;
         layer.style.opacity = opacity.toFixed(3);
         layer.style.filter = blur > 0.3 ? `blur(${blur.toFixed(1)}px)` : 'none';
 
@@ -79,20 +79,13 @@ function initZoomExperience() {
           layer.classList.remove('active');
         }
       } else {
-        // ===================================================================
-        // Case 2: Incoming text approaching from the deep background
-        // ===================================================================
-        const dist = -offset; // 0 (in focus) to 1+ (far in depth)
-        
-        // Emerges from depth: starts at ~0.4x and grows to 1x
+        // Incoming text approaching from the background
+        const dist = -offset;
         const scale = Math.max(0.35, 1 - dist * 0.58);
-        const translateZ = -dist * 420;
-        
-        // Starts soft/invisible and focuses sharply as it arrives
         const opacity = Math.max(0, 1 - Math.pow(dist * 1.35, 1.7));
         const blur = Math.min(20, dist * 14);
 
-        layer.style.transform = `translate3d(0, 0, ${translateZ.toFixed(1)}px) scale(${scale.toFixed(3)})`;
+        layer.style.transform = `scale(${scale.toFixed(3)})`;
         layer.style.opacity = opacity.toFixed(3);
         layer.style.filter = blur > 0.3 ? `blur(${blur.toFixed(1)}px)` : 'none';
 
@@ -112,9 +105,6 @@ function initZoomExperience() {
     requestAnimationFrame(renderLayers);
   }
 
-  // =========================================================================
-  // Scroll Sync (Continuous 1:1 control with trackpad, scrollbar or wheel)
-  // =========================================================================
   function onScroll() {
     const scrollY = window.scrollY;
     const maxScroll = getMaxScroll();
@@ -134,9 +124,7 @@ function initZoomExperience() {
 
   window.addEventListener('scroll', onScroll, { passive: true });
 
-  // =========================================================================
-  // Wheel Assistance (Immediate zoom transition on discrete mouse wheel flick)
-  // =========================================================================
+  // Mouse wheel step assistance
   window.addEventListener('wheel', (e) => {
     if (Math.abs(e.deltaY) < 14) return;
 
@@ -166,9 +154,7 @@ function initZoomExperience() {
     }
   }, { passive: false });
 
-  // =========================================================================
-  // Touch Gestures for Mobile
-  // =========================================================================
+  // Touch gestures for mobile
   let touchStartY = 0;
   window.addEventListener('touchstart', (e) => {
     if (e.touches && e.touches.length > 0) {
@@ -223,4 +209,83 @@ function initZoomExperience() {
   // Start animation loop & initial position
   onScroll();
   renderLayers();
+}
+
+/* ==========================================================================
+   3D Interactive Logo Tilt
+   ========================================================================== */
+function initLogoTilt() {
+  const logoWrapper = document.getElementById('brandLogoWrapper');
+  if (!logoWrapper) return;
+
+  let targetRotateX = 0;
+  let targetRotateY = 0;
+  let currentRotateX = 0;
+  let currentRotateY = 0;
+  let isHovering = false;
+
+  function updateTilt() {
+    currentRotateX += (targetRotateX - currentRotateX) * 0.12;
+    currentRotateY += (targetRotateY - currentRotateY) * 0.12;
+
+    const lift = isHovering ? 'scale(1.06) translateZ(30px)' : 'scale(1) translateZ(10px)';
+    logoWrapper.style.transform = `perspective(800px) rotateX(${currentRotateX.toFixed(2)}deg) rotateY(${currentRotateY.toFixed(2)}deg) ${lift}`;
+
+    // Dynamic Metallic Sheen Light Calculation
+    // When the metal disc tilts, specular light glides across the metallic surface & iridescent ring
+    const normX = currentRotateY / 24;  // [-1, 1]
+    const normY = -currentRotateX / 24; // [-1, 1]
+
+    const sheenX = 50 + normX * 44; // [6%, 94%]
+    const sheenY = 50 + normY * 44; // [6%, 94%]
+    const sheenAngle = 125 + normX * 40;
+    const tiltIntensity = Math.sqrt(normX * normX + normY * normY);
+    const baseOpacity = isHovering ? 0.75 : 0.45;
+    const sheenOpacity = Math.min(0.92, baseOpacity + tiltIntensity * 0.35);
+
+    logoWrapper.style.setProperty('--sheen-x', `${sheenX.toFixed(1)}%`);
+    logoWrapper.style.setProperty('--sheen-y', `${sheenY.toFixed(1)}%`);
+    logoWrapper.style.setProperty('--sheen-angle', `${sheenAngle.toFixed(1)}deg`);
+    logoWrapper.style.setProperty('--sheen-opacity', `${sheenOpacity.toFixed(2)}`);
+
+    requestAnimationFrame(updateTilt);
+  }
+
+  window.addEventListener('mousemove', (e) => {
+    const rect = logoWrapper.getBoundingClientRect();
+    const centerX = rect.left + rect.width / 2;
+    const centerY = rect.top + rect.height / 2;
+
+    const deltaX = (e.clientX - centerX) / (window.innerWidth / 2);
+    const deltaY = (e.clientY - centerY) / (window.innerHeight / 2);
+
+    targetRotateY = Math.max(-24, Math.min(24, deltaX * 24));
+    targetRotateX = Math.max(-24, Math.min(24, -deltaY * 24));
+  }, { passive: true });
+
+  logoWrapper.addEventListener('mouseenter', () => {
+    isHovering = true;
+  });
+
+  logoWrapper.addEventListener('mouseleave', () => {
+    isHovering = false;
+  });
+
+  document.addEventListener('mouseleave', () => {
+    targetRotateX = 0;
+    targetRotateY = 0;
+    isHovering = false;
+  });
+
+  // Mobile gyroscope support (if supported)
+  if (window.DeviceOrientationEvent && typeof window.DeviceOrientationEvent.requestPermission !== 'function') {
+    window.addEventListener('deviceorientation', (e) => {
+      if (e.gamma !== null && e.beta !== null) {
+        targetRotateY = Math.max(-20, Math.min(20, e.gamma * 0.6));
+        targetRotateX = Math.max(-20, Math.min(20, (e.beta - 45) * 0.6));
+      }
+    }, { passive: true });
+  }
+
+  updateTilt();
 }
