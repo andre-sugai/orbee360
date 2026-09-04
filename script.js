@@ -20,6 +20,7 @@ function initZoomExperience() {
   const layers = Array.from(document.querySelectorAll('.zoom-layer'));
   const progressFill = document.getElementById('progressFill');
   const progressPercentage = document.getElementById('progressPercentage');
+  const progressBar = document.getElementById('progressBar');
   const scrollHint = document.getElementById('scrollHint');
 
   if (!scrollTrack || layers.length === 0) return;
@@ -101,6 +102,7 @@ function initZoomExperience() {
     const pct = Math.round(85 + (currentP / maxStepIndex) * 15);
     if (progressFill) progressFill.style.width = `${pct}%`;
     if (progressPercentage) progressPercentage.textContent = `${pct}%`;
+    if (progressBar) progressBar.setAttribute('aria-valuenow', pct);
 
     requestAnimationFrame(renderLayers);
   }
