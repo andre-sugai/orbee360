@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard | Orbee 360</title>
+  
+  <!-- Meta & Branding -->
+  <meta name="theme-color" content="#090a0f">
+  <meta name="description" content="Dashboard da Orbee 360 com previsão meteorológica para São Paulo e visão operacional.">
+  <link rel="icon" type="image/png" href="../assets/logo.png">
+  <link rel="apple-touch-icon" href="../assets/logo.png">
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-time-period="tarde" data-weather-type="drizzle">
+  <!-- Ambient Dynamic Sky & Weather Background (Reflects Time of Day + Live Weather) -->
+  <div class="ambient-background" id="ambientBackground" aria-hidden="true">
+    <div class="sky-gradient-base" id="skyGradientBase"></div>
+    <div class="gradient-orb orb-coral" id="orb1"></div>
+    <div class="gradient-orb orb-pink" id="orb2"></div>
+    <div class="gradient-orb orb-gold" id="orb3"></div>
+    <div class="gradient-orb orb-purple" id="orb4"></div>
+    <canvas id="weatherSkyCanvas" class="weather-sky-canvas"></canvas>
+    <div class="weather-flash-overlay" id="weatherFlashOverlay"></div>
+    <div class="weather-mist-layer" id="weatherMistLayer"></div>
+    <div class="ambient-dark-vignette"></div>
+  </div>
+
+  <!-- Main App Shell -->
+  <div class="app-layout" id="appLayout">
+    <!-- Backdrop for mobile drawer -->
+    <div class="sidebar-backdrop" id="sidebarBackdrop" aria-hidden="true"></div>
+
+    <!-- Left Retractable Sidebar -->
+    <aside class="dashboard-sidebar" id="dashboardSidebar" aria-label="Menu lateral de navegação">
+      <div class="sidebar-header">
+        <a href="../index.html" class="sidebar-brand" title="Orbee 360">
+          <img src="../assets/logo.png" alt="Orbee 360" class="sidebar-logo" width="34" height="34">
+          <div class="sidebar-brand-text">
+            <span class="sidebar-brand-name">Orbee 360</span>
+            <span class="sidebar-brand-sub">Dashboard</span>
+          </div>
+        </a>
+        <button class="sidebar-toggle-btn" id="sidebarToggleBtn" aria-label="Recolher ou expandir menu lateral" title="Alternar modo do menu">
+          <svg class="toggle-icon toggle-icon-collapse" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="15 18 9 12 15 6"></polyline>
+          </svg>
+          <svg class="toggle-icon toggle-icon-expand" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="9 18 15 12 9 6"></polyline>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Navigation Links -->
+      <nav class="sidebar-nav" aria-label="Navegação do sistema">
+        <ul class="nav-list">
+          <li class="nav-item">
+            <a href="#overview" class="nav-link active" id="navLinkOverview" data-view="overview" data-tooltip="Visão Geral">
+              <div class="nav-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect width="7" height="9" x="3" y="3" rx="1"></rect>
+                  <rect width="7" height="5" x="14" y="3" rx="1"></rect>
+                  <rect width="7" height="9" x="14" y="12" rx="1"></rect>
+                  <rect width="7" height="5" x="3" y="16" rx="1"></rect>
+                </svg>
+              </div>
+              <span class="nav-text">Visão Geral</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="#forecast" class="nav-link" id="navLinkForecast" data-view="forecast" data-tooltip="Previsão 15 Dias">
+              <div class="nav-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 2v2"></path>
+                  <path d="m4.93 4.93 1.41 1.41"></path>
+                  <path d="M20 12h2"></path>
+                  <path d="m19.07 4.93-1.41 1.41"></path>
+                  <path d="M15.947 12.65a4 4 0 0 0-5.925-4.128"></path>
+                  <path d="M13 22H7a5 5 0 1 1 4.9-6H13a3 3 0 0 1 0 6Z"></path>
+                </svg>
+              </div>
+              <span class="nav-text">Previsão 15 Dias</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="#templates" class="nav-link" id="navLinkTemplates" data-view="templates" data-tooltip="Templates de Texto">
+              <div class="nav-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                  <polyline points="14 2 14 8 20 8"></polyline>
+                  <line x1="16" y1="13" x2="8" y2="13"></line>
+                  <line x1="16" y1="17" x2="8" y2="17"></line>
+                  <polyline points="10 9 9 9 8 9"></polyline>
+                </svg>
+              </div>
+              <span class="nav-text">Templates de Texto</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="../index.html#services" class="nav-link" data-tooltip="Serviços Orbee">
+              <div class="nav-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect width="20" height="14" x="2" y="7" rx="2" ry="2"></rect>
+                  <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path>
+                </svg>
+              </div>
+              <span class="nav-text">Serviços Orbee</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="#" class="nav-link" data-tooltip="Relatórios">
+              <div class="nav-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="12" y1="20" x2="12" y2="10"></line>
+                  <line x1="18" y1="20" x2="18" y2="4"></line>
+                  <line x1="6" y1="20" x2="6" y2="16"></line>
+                </svg>
+              </div>
+              <span class="nav-text">Relatórios</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="#" class="nav-link" data-tooltip="Configurações">
+              <div class="nav-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="3"></circle>
+                  <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+                </svg>
+              </div>
+              <span class="nav-text">Configurações</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+
+      <!-- Sidebar Footer (User Info & Return) -->
+      <div class="sidebar-footer">
+        <a href="../index.html" class="sidebar-back-link" title="Voltar ao site principal" data-tooltip="Voltar ao site">
+          <div class="nav-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="19" y1="12" x2="5" y2="12"></line>
+              <polyline points="12 19 5 12 12 5"></polyline>
+            </svg>
+          </div>
+          <span class="nav-text">Voltar ao site</span>
+        </a>
+
+        <div class="sidebar-user-card" data-tooltip="André (Admin)">
+          <div class="user-avatar">
+            <span>A</span>
+            <span class="user-status-dot"></span>
+          </div>
+          <div class="user-details">
+            <span class="user-name">André</span>
+            <span class="user-role">Administrador</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Area Wrapper -->
+    <div class="main-wrapper" id="mainWrapper">
+      <!-- Top Navigation Bar -->
+      <header class="top-nav">
+        <div class="top-nav-left">
+          <button class="mobile-toggle-btn" id="mobileMenuBtn" aria-label="Abrir menu lateral" title="Abrir menu">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="3" y1="12" x2="21" y2="12"></line>
+              <line x1="3" y1="6" x2="21" y2="6"></line>
+              <line x1="3" y1="18" x2="21" y2="18"></line>
+            </svg>
+          </button>
+          <div class="top-nav-breadcrumb">
+            <span class="breadcrumb-item">Orbee 360</span>
+            <span class="breadcrumb-separator">/</span>
+            <span class="breadcrumb-current" id="breadcrumbCurrent">Visão Geral</span>
+          </div>
+        </div>
+
+        <div class="nav-actions">
+          <!-- Live Clock -->
+          <div class="live-clock-card" aria-label="Horário de Brasília em tempo real">
+            <span class="pulse-indicator"></span>
+            <span id="liveClock">--:--:--</span>
+            <span class="timezone-tag">SP (BRT)</span>
+          </div>
+
+          <!-- Back to site link in top-nav -->
+          <a href="../index.html" class="nav-back-btn" title="Ir para a página inicial">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="19" y1="12" x2="5" y2="12"></line>
+              <polyline points="12 19 5 12 12 5"></polyline>
+            </svg>
+            <span>Voltar ao site</span>
+          </a>
+        </div>
+      </header>
+
+    <!-- Main Content Stage -->
+    <main class="dashboard-main">
+      <div class="content-container">
+        <!-- Personalized Greeting Banner -->
+        <section class="greeting-banner glass-panel">
+          <div class="greeting-content">
+            <div class="greeting-header">
+              <div class="greeting-icon" id="greetingIcon" aria-hidden="true"></div>
+              <h1 class="greeting-title" id="greetingTitle">Carregando saudação...</h1>
+            </div>
+            <p class="greeting-subtitle" id="currentDateFormatted">Atualizando data e horário...</p>
+          </div>
+          <div class="greeting-location-badge">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"></path>
+              <circle cx="12" cy="10" r="3"></circle>
+            </svg>
+            <span>São Paulo, SP • Brasil</span>
+          </div>
+        </section>
+
+        <!-- Weather Today Highlight Section -->
+        <section class="weather-hero-section glass-panel" id="weatherHeroSection" aria-label="Previsão do tempo de hoje em destaque">
+          <div class="section-topbar">
+            <div class="section-heading">
+              <span class="section-tag">Em Destaque</span>
+              <h2 class="section-title">Clima Hoje em São Paulo</h2>
+            </div>
+            <div class="section-topbar-actions">
+              <button class="view-tab-btn" id="btnGoToForecast" title="Ver previsão estendida de 15 dias">
+                <span>Previsão 15 Dias</span>
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M5 12h14"></path>
+                  <path d="m12 5 7 7-7 7"></path>
+                </svg>
+              </button>
+              <button class="refresh-btn" id="refreshWeatherBtn" title="Atualizar dados climáticos" aria-label="Atualizar dados climáticos">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"></path>
+                  <path d="M21 3v5h-5"></path>
+                  <path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"></path>
+                  <path d="M3 21v-5h5"></path>
+                </svg>
+                <span>Atualizar</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Loading state -->
+          <div class="weather-loading" id="weatherLoading">
+            <div class="loading-spinner"></div>
+            <p>Buscando previsão meteorológica em tempo real...</p>
+          </div>
+
+          <!-- Error state -->
+          <div class="weather-error" id="weatherError" style="display: none;">
+            <p id="weatherErrorMessage">Não foi possível carregar os dados climáticos.</p>
+            <button class="retry-btn" id="retryWeatherBtn">Tentar novamente</button>
+          </div>
+
+          <!-- Main Today Content -->
+          <div class="weather-hero-body" id="weatherHeroBody" style="display: none;">
+            <div class="weather-main-display">
+              <div class="weather-icon-large" id="todayWeatherIcon">
+                <!-- Dynamic SVG weather icon inserted via JS -->
+              </div>
+              <div class="weather-temp-group">
+                <div class="temp-row">
+                  <span class="current-temp" id="todayCurrentTemp">--</span>
+                  <span class="temp-unit">°C</span>
+                </div>
+                <div class="condition-badge" id="todayCondition">Carregando condição...</div>
+                <div class="feels-like-text">
+                  Sensação térmica: <strong id="todayFeelsLike">--°C</strong>
+                </div>
+              </div>
+            </div>
+
+            <!-- Highlights Metrics Grid -->
+            <div class="metrics-grid">
+              <!-- Min / Max Card -->
+              <div class="metric-card">
+                <div class="metric-icon metric-icon-temp">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M14 4v10.54a4 4 0 1 1-4 0V4a2 2 0 0 1 4 0Z"></path>
+                  </svg>
+                </div>
+                <div class="metric-info">
+                  <span class="metric-label">Mín / Máx</span>
+                  <span class="metric-value" id="todayMinMax">-- / --</span>
+                </div>
+              </div>
+
+              <!-- Precipitation Chance -->
+              <div class="metric-card">
+                <div class="metric-icon metric-icon-rain">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242"></path>
+                    <path d="M16 14v6"></path>
+                    <path d="M8 14v6"></path>
+                    <path d="M12 16v6"></path>
+                  </svg>
+                </div>
+                <div class="metric-info">
+                  <span class="metric-label">Prob. de Chuva</span>
+                  <span class="metric-value" id="todayRainProb">--%</span>
+                </div>
+              </div>
+
+              <!-- Humidity -->
+              <div class="metric-card">
+                <div class="metric-icon metric-icon-humidity">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7z"></path>
+                  </svg>
+                </div>
+                <div class="metric-info">
+                  <span class="metric-label">Umidade</span>
+                  <span class="metric-value" id="todayHumidity">--%</span>
+                </div>
+              </div>
+
+              <!-- Wind Speed -->
+              <div class="metric-card">
+                <div class="metric-icon metric-icon-wind">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M17.7 7.7a2.5 2.5 0 1 1 1.8 4.3H2"></path>
+                    <path d="M9.6 4.6A2 2 0 1 1 11 8H2"></path>
+                    <path d="M12.6 19.4A2 2 0 1 0 14 16H2"></path>
+                  </svg>
+                </div>
+                <div class="metric-info">
+                  <span class="metric-label">Vento</span>
+                  <span class="metric-value" id="todayWind">-- km/h</span>
+                </div>
+              </div>
+
+              <!-- UV Index -->
+              <div class="metric-card">
+                <div class="metric-icon metric-icon-uv">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="4"></circle>
+                    <path d="M12 2v2"></path>
+                    <path d="M12 20v2"></path>
+                    <path d="m4.93 4.93 1.41 1.41"></path>
+                    <path d="m17.66 17.66 1.41 1.41"></path>
+                    <path d="M2 12h2"></path>
+                    <path d="M20 12h2"></path>
+                    <path d="m6.34 17.66-1.41 1.41"></path>
+                    <path d="m19.07 4.93-1.41 1.41"></path>
+                  </svg>
+                </div>
+                <div class="metric-info">
+                  <span class="metric-label">Índice UV</span>
+                  <span class="metric-value" id="todayUv">--</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 15-Day Extended Forecast Section (Shown only when Previsão 15 dias is clicked) -->
+        <section class="forecast-section glass-panel" id="forecastSection" aria-label="Previsão estendida para os próximos 15 dias em São Paulo" style="display: none;">
+          <div class="section-topbar">
+            <div class="section-heading">
+              <span class="section-tag">Tendência Estendida</span>
+              <h2 class="section-title">Previsão para os Próximos 15 Dias</h2>
+              <p class="section-description">Acompanhamento climático contínuo para a capital paulista</p>
+            </div>
+            <div class="section-topbar-actions">
+              <button class="back-overview-btn" id="btnBackToOverview" title="Voltar ao Clima de Hoje">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="m12 19-7-7 7-7"></path>
+                  <path d="M19 12H5"></path>
+                </svg>
+                <span>Voltar ao Clima de Hoje</span>
+              </button>
+              <div class="forecast-count-badge">15 Dias</div>
+            </div>
+          </div>
+
+          <!-- 15 Days Grid Container -->
+          <div class="forecast-grid" id="forecastGrid">
+            <!-- Dynamic 15-day cards inserted via script.js -->
+            <div class="forecast-skeleton-container">
+              <div class="forecast-card skeleton"></div>
+              <div class="forecast-card skeleton"></div>
+              <div class="forecast-card skeleton"></div>
+              <div class="forecast-card skeleton"></div>
+              <div class="forecast-card skeleton"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Prospecting Text Templates Section -->
+        <section class="templates-section glass-panel" id="templatesSection" aria-label="Templates de textos para prospecção" style="display: none;">
+          <div class="section-topbar">
+            <div class="section-heading">
+              <span class="section-tag">Prospecção & Vendas</span>
+              <h2 class="section-title">Templates de Texto para Prospecção</h2>
+              <p class="section-description">Guarde, personalize e copie abordagens validadas para WhatsApp, E-mail e Redes Sociais</p>
+            </div>
+            <div class="section-topbar-actions">
+              <button class="new-template-btn" id="btnNewTemplate" title="Criar novo template de mensagem">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="12" y1="5" x2="12" y2="19"></line>
+                  <line x1="5" y1="12" x2="19" y2="12"></line>
+                </svg>
+                <span>Novo Template</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Controls Bar (Search + Channel Filters) -->
+          <div class="templates-controls">
+            <div class="search-box-wrapper">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+              <input type="text" id="templateSearchInput" class="template-search-input" placeholder="Buscar por título, canal, palavra-chave...">
+            </div>
+
+            <div class="template-channel-filters" id="templateChannelFilters">
+              <button class="channel-filter-chip active" data-channel="all">Todos</button>
+              <button class="channel-filter-chip" data-channel="WhatsApp">WhatsApp</button>
+              <button class="channel-filter-chip" data-channel="E-mail">E-mail</button>
+              <button class="channel-filter-chip" data-channel="Instagram">Instagram</button>
+              <button class="channel-filter-chip" data-channel="Follow-up">Follow-up</button>
+            </div>
+          </div>
+
+          <!-- Templates Grid -->
+          <div class="templates-grid" id="templatesGrid">
+            <!-- Dynamic Template Cards rendered via JS -->
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="dashboard-footer">
+      <div class="footer-container">
+        <p class="footer-copy">&copy; <span id="currentYear"></span> Orbee 360. Todos os direitos reservados.</p>
+        <p class="footer-attribution">
+          Dados meteorológicos obtidos em tempo real via 
+          <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo</a>.
+        </p>
+      </div>
+    </footer>
+  </div>
+</div>
+
+<!-- Template Modal (Create / Edit) -->
+<div class="template-modal-backdrop" id="templateModalBackdrop" style="display: none;" aria-hidden="true">
+  <div class="template-modal-card glass-panel" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-header">
+      <h3 class="modal-title" id="modalTitle">Novo Template de Texto</h3>
+      <button class="modal-close-btn" id="modalCloseBtn" aria-label="Fechar modal">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+    <form class="template-form" id="templateForm">
+      <input type="hidden" id="templateIdInput" value="">
+      
+      <div class="form-row">
+        <div class="form-group flex-2">
+          <label for="templateTitleInput" class="form-label">Título do Template</label>
+          <input type="text" id="templateTitleInput" class="form-input" placeholder="Ex: Apresentação de Redesign sem Preço" required>
+        </div>
+        <div class="form-group flex-1">
+          <label for="templateChannelSelect" class="form-label">Canal</label>
+          <select id="templateChannelSelect" class="form-select">
+            <option value="WhatsApp">WhatsApp</option>
+            <option value="E-mail">E-mail</option>
+            <option value="Instagram">Instagram</option>
+            <option value="Follow-up">Follow-up</option>
+            <option value="Geral">Geral</option>
+          </select>
+        </div>
+        <div class="form-group flex-1">
+          <label for="templateCategorySelect" class="form-label">Categoria</label>
+          <select id="templateCategorySelect" class="form-select">
+            <option value="Primeiro Contato">Primeiro Contato</option>
+            <option value="Apresentação Site">Apresentação Site</option>
+            <option value="Follow-up">Follow-up</option>
+            <option value="Fechamento">Fechamento</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <div class="label-with-hint">
+          <label for="templateBodyInput" class="form-label">Texto da Abordagem</label>
+          <span class="variables-hint">Variáveis: <code>{nome}</code> <code>{empresa}</code> <code>{cidade}</code> <code>{link_site}</code></span>
+        </div>
+        <textarea id="templateBodyInput" class="form-textarea" rows="8" placeholder="Escreva a mensagem aqui..." required></textarea>
+      </div>
+
+      <div class="modal-actions">
+        <button type="button" class="btn-cancel" id="btnCancelModal">Cancelar</button>
+        <button type="submit" class="btn-save" id="btnSaveTemplate">Salvar Template</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
