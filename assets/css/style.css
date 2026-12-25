@@ -3044,10 +3044,10 @@ a.cta-contact-card:hover {
 }
 .cta-contact-bottom {
   display: flex;
-  flex-wrap: wrap;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 14px 20px;
+  gap: 20px;
 }
 .cta-social-links {
   display: flex;

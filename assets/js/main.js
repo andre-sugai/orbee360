@@ -318,42 +318,53 @@
   });
 
   /* ---------- 8. Modal de Diagnóstico / Orçamento ---------- */
+  let modalInitialized = false;
   const initModal = () => {
+    if (modalInitialized) return;
     const dialog = $('#modalDiagnostico');
     if (!dialog) return;
+    modalInitialized = true;
 
-    $$('[data-open-modal]').forEach(btn => {
-      btn.addEventListener('click', e => {
-        e.preventDefault();
-        const plan = btn.dataset.plan;
-        if (plan) {
-          const select = $('#formServico', dialog);
-          if (select) {
-            let matched = false;
-            for (let opt of select.options) {
-              if (opt.value === plan || opt.text.includes(plan)) {
-                select.value = opt.value;
-                matched = true;
-                break;
-              }
-            }
-            if (!matched) {
-              const customOpt = document.createElement('option');
-              customOpt.value = plan;
-              customOpt.textContent = plan;
-              customOpt.selected = true;
-              select.appendChild(customOpt);
+    const openModalWithPlan = (plan) => {
+      if (plan) {
+        const select = $('#formServico', dialog);
+        if (select) {
+          let matched = false;
+          for (let opt of select.options) {
+            if (opt.value === plan || opt.text.includes(plan)) {
+              select.value = opt.value;
+              matched = true;
+              break;
             }
           }
+          if (!matched) {
+            const customOpt = document.createElement('option');
+            customOpt.value = plan;
+            customOpt.textContent = plan;
+            customOpt.selected = true;
+            select.appendChild(customOpt);
+          }
         }
+      }
+      if (!dialog.open) {
         dialog.showModal();
-        const firstInput = $('input', dialog);
-        if (firstInput) setTimeout(() => firstInput.focus(), 80);
-      });
+      }
+      const firstInput = $('input', dialog);
+      if (firstInput) setTimeout(() => firstInput.focus(), 80);
+    };
+
+    // Delegação global para garantir que qualquer [data-open-modal] abra o modal imediatamente
+    document.addEventListener('click', e => {
+      const btn = e.target.closest('[data-open-modal]');
+      if (!btn) return;
+      e.preventDefault();
+      openModalWithPlan(btn.dataset.plan || '');
     });
 
     $$('[data-close-modal]', dialog).forEach(btn => {
-      btn.addEventListener('click', () => dialog.close());
+      btn.addEventListener('click', () => {
+        if (dialog.open) dialog.close();
+      });
     });
 
     // Fechar ao clicar fora (backdrop)
@@ -366,7 +377,7 @@
         rect.left <= event.clientX &&
         event.clientX <= rect.width + rect.left
       );
-      if (!inDialog) dialog.close();
+      if (!inDialog && dialog.open) dialog.close();
     });
 
     // Submissão do modal -> WhatsApp
@@ -391,10 +402,13 @@
 
         window.open(`https://wa.me/5511995313856?text=${encodeURIComponent(msg)}`, '_blank');
         form.reset();
-        dialog.close();
+        if (dialog.open) dialog.close();
       });
     }
   };
+
+  // Inicializa o modal imediatamente sem depender do preloader/window.load
+  initModal();
 
   /* ---------- 9. Preloader Cinematográfico (Abertura de Portas) ---------- */
   let preloaderFinished = false;
