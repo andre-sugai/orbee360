@@ -1,0 +1,180 @@
+# robots.txt — Orbee 360
+# O portal privado (/portal/ e /dashboard/) é estritamente proibido para buscadores e crawlers de IA.
+
+User-agent: *
+Disallow: /portal/
+Disallow: /portal
+Disallow: /dashboard/
+Disallow: /dashboard
+Disallow: /supabaseClient.js
+
+# Bloqueio explícito de crawlers de Inteligência Artificial no portal e cliente de dados
+User-agent: GPTBot
+Disallow: /portal/
+Disallow: /portal
+Disallow: /dashboard/
+Disallow: /dashboard
+Disallow: /supabaseClient.js
+
+User-agent: OAI-SearchBot
+Disallow: /portal/
+Disallow: /portal
+Disallow: /dashboard/
+Disallow: /dashboard
+Disallow: /supabaseClient.js
+
+User-agent: ChatGPT-User
+Disallow: /portal/
+Disallow: /portal
+Disallow: /dashboard/
+Disallow: /dashboard
+Disallow: /supabaseClient.js
+
+User-agent: ClaudeBot
+Disallow: /portal/
+Disallow: /portal
+Disallow: /dashboard/
+Disallow: /dashboard
+Disallow: /supabaseClient.js
+
+User-agent: Claude-Web
+Disallow: /portal/
+Disallow: /portal
+Disallow: /dashboard/
+Disallow: /dashboard
+Disallow: /supabaseClient.js
+
+User-agent: anthropic-ai
+Disallow: /portal/
+Disallow: /portal
+Disallow: /dashboard/
+Disallow: /dashboard
+Disallow: /supabaseClient.js
+
+User-agent: Google-Extended
+Disallow: /portal/
+Disallow: /portal
+Disallow: /dashboard/
+Disallow: /dashboard
+Disallow: /supabaseClient.js
+
+User-agent: GoogleOther
+Disallow: /portal/
+Disallow: /portal
+Disallow: /dashboard/
+Disallow: /dashboard
+Disallow: /supabaseClient.js
+
+User-agent: PerplexityBot
+Disallow: /portal/
+Disallow: /portal
+Disallow: /dashboard/
+Disallow: /dashboard
+Disallow: /supabaseClient.js
+
+User-agent: Perplexity-User
+Disallow: /portal/
+Disallow: /portal
+Disallow: /dashboard/
+Disallow: /dashboard
+Disallow: /supabaseClient.js
+
+User-agent: CCBot
+Disallow: /portal/
+Disallow: /portal
+Disallow: /dashboard/
+Disallow: /dashboard
+Disallow: /supabaseClient.js
+
+User-agent: Bytespider
+Disallow: /portal/
+Disallow: /portal
+Disallow: /dashboard/
+Disallow: /dashboard
+Disallow: /supabaseClient.js
+
+User-agent: Applebot-Extended
+Disallow: /portal/
+Disallow: /portal
+Disallow: /dashboard/
+Disallow: /dashboard
+Disallow: /supabaseClient.js
+
+User-agent: Meta-ExternalAgent
+Disallow: /portal/
+Disallow: /portal
+Disallow: /dashboard/
+Disallow: /dashboard
+Disallow: /supabaseClient.js
+
+User-agent: Meta-ExternalFetcher
+Disallow: /portal/
+Disallow: /portal
+Disallow: /dashboard/
+Disallow: /dashboard
+Disallow: /supabaseClient.js
+
+User-agent: FacebookBot
+Disallow: /portal/
+Disallow: /portal
+Disallow: /dashboard/
+Disallow: /dashboard
+Disallow: /supabaseClient.js
+
+User-agent: Amazonbot
+Disallow: /portal/
+Disallow: /portal
+Disallow: /dashboard/
+Disallow: /dashboard
+Disallow: /supabaseClient.js
+
+User-agent: cohere-ai
+Disallow: /portal/
+Disallow: /portal
+Disallow: /dashboard/
+Disallow: /dashboard
+Disallow: /supabaseClient.js
+
+User-agent: Diffbot
+Disallow: /portal/
+Disallow: /portal
+Disallow: /dashboard/
+Disallow: /dashboard
+Disallow: /supabaseClient.js
+
+User-agent: YouBot
+Disallow: /portal/
+Disallow: /portal
+Disallow: /dashboard/
+Disallow: /dashboard
+Disallow: /supabaseClient.js
+
+User-agent: PetalBot
+Disallow: /portal/
+Disallow: /portal
+Disallow: /dashboard/
+Disallow: /dashboard
+Disallow: /supabaseClient.js
+
+User-agent: ImagesiftBot
+Disallow: /portal/
+Disallow: /portal
+Disallow: /dashboard/
+Disallow: /dashboard
+Disallow: /supabaseClient.js
+
+User-agent: Omgilibot
+Disallow: /portal/
+Disallow: /portal
+Disallow: /dashboard/
+Disallow: /dashboard
+Disallow: /supabaseClient.js
+
+User-agent: Timpibot
+Disallow: /portal/
+Disallow: /portal
+Disallow: /dashboard/
+Disallow: /dashboard
+Disallow: /supabaseClient.js
+
+Sitemap: https://orbee360.com.br/sitemap.xml

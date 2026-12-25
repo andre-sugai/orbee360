@@ -1,229 +1,602 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  
-  <!-- Primary Meta Tags -->
-  <title>Orbee 360 | Estamos Construindo o Futuro Digital</title>
-  <meta name="title" content="Orbee 360 | Estamos Construindo o Futuro Digital">
-  <meta name="description" content="A Orbee 360 conecta sua marca ao futuro digital com estratégias 360°, tecnologia de ponta e design de alto impacto. Em breve, uma nova experiência estará no ar.">
-  <meta name="keywords" content="Orbee 360, agência digital, estratégias 360, desenvolvimento web, tecnologia, branding, design, marketing digital">
-  <meta name="author" content="Orbee 360">
-  <meta name="theme-color" content="#090a0f">
-  
-  <!-- Open Graph / Facebook / WhatsApp / LinkedIn -->
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Orbee360 — Agência de Google Meu Negócio, Sites e SEO Local</title>
+  <meta name="description" content="A Orbee360 coloca sua empresa no topo do Google: otimização de perfil Google Meu Negócio, sites de alta conversão, SEO local e gestão de reputação.">
+  <meta name="theme-color" content="#0d0d0d">
+
+  <!-- Open Graph / Redes Sociais -->
   <meta property="og:type" content="website">
-  <meta property="og:url" content="https://orbee360.com.br/">
-  <meta property="og:title" content="Orbee 360 | Estamos Construindo o Futuro Digital">
-  <meta property="og:description" content="Conectando sua marca ao futuro digital. Soluções completas e inovadoras para transformar o seu negócio.">
-  <meta property="og:image" content="assets/logo.png">
-  <meta property="og:image:width" content="1024">
-  <meta property="og:image:height" content="1024">
   <meta property="og:locale" content="pt_BR">
-  <meta property="og:site_name" content="Orbee 360">
+  <meta property="og:site_name" content="Orbee360">
+  <meta property="og:title" content="Orbee360 — Agência de Google Meu Negócio, Sites e SEO Local">
+  <meta property="og:description" content="Coloque sua empresa no topo do Google Maps e buscas locais. Mais ligações, rotas e clientes qualificados.">
+  <meta property="og:image" content="https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=1200&h=630&q=80&auto=format&fit=crop">
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:url" content="https://orbee360.com.br/">
-  <meta name="twitter:title" content="Orbee 360 | Estamos Construindo o Futuro Digital">
-  <meta name="twitter:description" content="Conectando sua marca ao futuro digital. Soluções completas e inovadoras para transformar o seu negócio.">
-  <meta name="twitter:image" content="assets/logo.png">
-  
-  <!-- Google Fonts -->
+  <meta name="twitter:title" content="Orbee360 — Google Meu Negócio e SEO Local">
+  <meta name="twitter:description" content="Otimização de Google Meu Negócio e sites de alta conversão para negócios locais.">
+  <meta name="twitter:image" content="https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=1200&h=630&q=80&auto=format&fit=crop">
+
+  <!-- Schema.org Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ProfessionalService",
+    "name": "Orbee360 - Google Meu Negócio e SEO Local",
+    "description": "Agência especializada em posicionamento no Google Maps, otimização de Google Meu Negócio, SEO local e sites de alta conversão.",
+    "url": "https://orbee360.com.br",
+    "telephone": "+55-11-99531-3856",
+    "email": "contato@orbee360.com.br",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "São Paulo",
+      "addressRegion": "SP",
+      "addressCountry": "BR"
+    },
+    "priceRange": "$$",
+    "openingHours": "Mo-Fr 09:00-18:00"
+  }
+  </script>
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon.png">
+  <link rel="icon" type="image/webp" href="assets/img/favicon.webp">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-  
-  <!-- Favicon -->
-  <link rel="icon" type="image/png" href="assets/logo.png">
-  <link rel="apple-touch-icon" href="assets/logo.png">
-  
-  <!-- CSS Stylesheet -->
-  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300..700&family=Instrument+Sans:wght@400..700&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://images.unsplash.com">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <noscript>
+    <style>
+      #preloader { display: none !important; }
+      .fade-anim, .word-anim, .char-anim, .big-text { opacity: 1 !important; transform: none !important; }
+      body.is-loading { overflow: auto !important; }
+    </style>
+  </noscript>
 </head>
 <body>
-  <!-- Animated gradient background -->
-  <div class="gradient-background" aria-hidden="true">
-    <div class="gradient-orb orb-coral"></div>
-    <div class="gradient-orb orb-pink"></div>
-    <div class="gradient-orb orb-gold"></div>
-    <div class="gradient-orb orb-purple"></div>
+
+  <!-- Preloader -->
+  <div id="preloader" aria-hidden="true">
+    <div class="loader-section left"></div>
+    <div class="loader-section right"></div>
+    <div class="spinner"></div>
   </div>
 
-  <!-- Quick WhatsApp Action CTA (Bottom Right Fixed) -->
-  <aside class="cta-aside" aria-label="Atendimento rápido">
-    <a 
-      href="https://wa.me/5511995313856?text=Ol%C3%A1!%20Gostaria%20de%20saber%20mais%20sobre%20o%20Tour%20Virtual%20360%20da%20Orbee%20360." 
-      target="_blank" 
-      rel="noopener noreferrer" 
-      class="cta-bottom-btn" 
-      id="ctaBottomBtn"
-      title="Quer valorizar seu espaço com um Tour Virtual 360? Fale conosco no WhatsApp"
-    >
-      <div class="cta-pulse-icon">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
-        </svg>
-        <span class="cta-online-dot"></span>
-      </div>
-      <div class="cta-text-group">
-        <span class="cta-question" id="ctaQuestion">Quer valorizar seu espaço com um Tour Virtual 360?</span>
-        <span class="cta-action">
-          Fale conosco no WhatsApp
-          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-            <line x1="5" y1="12" x2="19" y2="12"></line>
-            <polyline points="12 5 19 12 12 19"></polyline>
-          </svg>
-        </span>
-      </div>
-    </a>
-  </aside>
+  <!-- Voltar ao topo -->
+  <button class="progress-wrap" aria-label="Voltar ao topo">
+    <svg viewBox="-1 -1 102 102"><path d="M50,1 a49,49 0 0,1 0,98 a49,49 0 0,1 0,-98"/></svg>
+    <span class="arrow">↑</span>
+  </button>
 
-  <!-- Scroll Track for Smooth Scroll Experience -->
-  <div class="scroll-track" id="scrollTrack">
-    <div class="sticky-container">
-      <main class="container">
-        <!-- Brand / Logo with 3D Mouse Tilt & Metallic Sheen -->
-        <header class="header">
-          <div class="brand-logo-wrapper" id="brandLogoWrapper">
-            <img src="assets/logo.png" alt="Orbee 360" class="brand-logo" id="brandLogo" width="115" height="115">
-            <div class="logo-metallic-sheen" id="logoMetallicSheen" aria-hidden="true"></div>
-          </div>
-        </header>
+  <!-- Cursor personalizado -->
+  <div class="cursor" aria-hidden="true"><span class="cursor-text"></span></div>
 
-        <!-- Main Hero Content -->
-        <section class="hero-content">
-          <div class="badge">
-            <span class="badge-dot"></span>
-            <span id="badgeText">Em Desenvolvimento</span>
-          </div>
-
-          <!-- 3D Zoom Fly-Through Viewport -->
-          <div class="zoom-viewport" id="zoomViewport">
-            <!-- Phrase 1 -->
-            <div class="zoom-layer active" data-index="0">
-              <h1 class="title">
-                Estamos construindo uma <span class="gradient-text">nova experiência</span>.
-              </h1>
-              <p class="description">
-                Nosso novo site está em fase final de preparação. Em breve você terá acesso a soluções completas e inovadoras para transformar o seu negócio.
-              </p>
-            </div>
-
-            <!-- Phrase 2 -->
-            <div class="zoom-layer" data-index="1">
-              <h2 class="title">
-                Conectando sua marca ao <span class="gradient-text">futuro digital</span>.
-              </h2>
-              <p class="description">
-                Estratégias 360°, tecnologia de ponta e soluções sob medida para acelerar a presença e a autoridade da sua empresa.
-              </p>
-            </div>
-
-            <!-- Phrase 3 -->
-            <div class="zoom-layer" data-index="2">
-              <h2 class="title">
-                Inovação contínua que gera <span class="gradient-text">resultados reais</span>.
-              </h2>
-              <p class="description">
-                Criatividade e performance integradas para elevar o posicionamento e o crescimento sustentável do seu negócio.
-              </p>
-            </div>
-
-            <!-- Phrase 4 -->
-            <div class="zoom-layer" data-index="3">
-              <h2 class="title">
-                O próximo nível começa <span class="gradient-text">muito em breve</span>.
-              </h2>
-              <p class="description">
-                Acompanhe nossos canais oficiais e prepare-se para transformar a forma como você se conecta ao mercado.
-              </p>
-            </div>
-          </div>
-
-          <!-- Progress bar synced with scroll/phrases -->
-          <div class="progress-section" aria-label="Progresso do lançamento">
-            <div class="progress-header">
-              <span>Progresso de desenvolvimento</span>
-              <span class="progress-percentage" id="progressPercentage">85%</span>
-            </div>
-            <div 
-              class="progress-bar" 
-              id="progressBar" 
-              role="progressbar" 
-              aria-valuenow="85" 
-              aria-valuemin="0" 
-              aria-valuemax="100" 
-              aria-label="Progresso de desenvolvimento do site"
-            >
-              <div class="progress-fill" id="progressFill" style="width: 85%;"></div>
-            </div>
-          </div>
-
-          <!-- Services / Core Pillars Pills -->
-          <ul class="services-pills" aria-label="Soluções da Orbee 360">
-            <li class="service-pill">Tour Virtual 360</li>
-            <li class="service-pill">Google Meu Negócio</li>
-            <li class="service-pill">Criação de Sites</li>
-            <li class="service-pill">Cartão Digital</li>
-          </ul>
-        </section>
-
-        <!-- Footer with Social / Contact Links -->
-        <footer class="footer">
-          <p class="footer-copy">&copy; <span id="currentYear"></span> Orbee 360. Todos os direitos reservados.</p>
-          <nav aria-label="Redes sociais e canais de contato">
-            <ul class="social-links">
-              <li>
-                <a href="mailto:contato@orbee360.com.br" class="social-link" title="E-mail: contato@orbee360.com.br" aria-label="E-mail">
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <rect width="20" height="16" x="2" y="4" rx="2"></rect>
-                    <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
-                  </svg>
-                </a>
-              </li>
-              <li>
-                <a href="https://www.instagram.com/orbee360" target="_blank" rel="noopener noreferrer" class="social-link" title="Instagram: @orbee360" aria-label="Instagram">
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <rect width="20" height="20" x="2" y="2" rx="5" ry="5"></rect>
-                    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
-                    <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
-                  </svg>
-                </a>
-              </li>
-              <li>
-                <a href="https://www.linkedin.com/company/orbee-360/" target="_blank" rel="noopener noreferrer" class="social-link" title="LinkedIn: Orbee 360" aria-label="LinkedIn">
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
-                    <rect width="4" height="12" x="2" y="9"></rect>
-                    <circle cx="4" cy="4" r="2"></circle>
-                  </svg>
-                </a>
-              </li>
-              <li>
-                <a href="https://wa.me/5511995313856" target="_blank" rel="noopener noreferrer" class="social-link" title="WhatsApp: (11) 99531-3856" aria-label="WhatsApp">
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
-                  </svg>
-                </a>
-              </li>
+  <!-- Header -->
+  <header class="header" id="header">
+    <div class="container header-inner">
+      <a href="#inicio" class="logo" aria-label="Orbee360 — início">
+        <span class="logo-mark"></span>orbee360
+      </a>
+      <nav class="main-nav" aria-label="Principal">
+        <ul>
+          <li><a href="#inicio">Início</a></li>
+          <li><a href="#sobre">Sobre</a></li>
+          <li class="has-dropdown">
+            <a href="#servicos">Serviços</a>
+            <ul class="submenu">
+              <li><a href="google-meu-negocio.html">Google Meu Negócio</a></li>
+              <li><a href="sites-alta-conversao.html">Sites de alta conversão</a></li>
+              <li><a href="seo-local.html">SEO Local</a></li>
+              <li><a href="reputacao-avaliacoes.html">Reputação &amp; Avaliações</a></li>
+              <li><a href="tour-virtual-360.html">Tour Virtual 360</a></li>
             </ul>
-          </nav>
-        </footer>
-
-        <!-- Scroll Hint Indicator -->
-        <div class="scroll-hint" id="scrollHint" aria-hidden="true">
-          <span>Role para explorar</span>
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-            <line x1="12" y1="5" x2="12" y2="19"></line>
-            <polyline points="19 12 12 19 5 12"></polyline>
-          </svg>
-        </div>
-      </main>
+          </li>
+          <li><a href="#cases">Cases</a></li>
+                    <li><a href="blog/">Blog</a></li>
+<li><a href="#contato">Contato</a></li>
+        </ul>
+      </nav>
+      <button type="button" class="btn btn-flip header-btn" data-open-modal>
+        <span class="btn-wrap"><span class="text-one">Vamos conversar</span><span class="text-two">Vamos conversar</span></span>
+      </button>
+      <button class="side-toggle" aria-label="Abrir menu" aria-controls="offcanvas" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
     </div>
-  </div>
+  </header>
 
-  <script src="script.js"></script>
+  <!-- Offcanvas mobile -->
+  <aside class="offcanvas" id="offcanvas" aria-hidden="true">
+    <div class="offcanvas-head">
+      <a href="#inicio" class="logo"><span class="logo-mark"></span>orbee360</a>
+      <button class="offcanvas-close" aria-label="Fechar menu">✕</button>
+    </div>
+    <nav class="offcanvas-nav" aria-label="Mobile">
+      <a href="index.html#inicio">Início</a>
+      <a href="index.html#sobre">Sobre</a>
+      <a href="google-meu-negocio.html">Google Meu Negócio</a>
+      <a href="sites-alta-conversao.html">Sites de Alta Conversão</a>
+      <a href="seo-local.html">SEO Local</a>
+      <a href="reputacao-avaliacoes.html">Reputação &amp; Avaliações</a>
+      <a href="tour-virtual-360.html">Tour Virtual 360</a>
+      <a href="index.html#cases">Cases</a>
+      <a href="blog/">Blog</a>
+      <a href="index.html#contato">Contato</a>
+    </nav>
+    <div class="offcanvas-contact">
+      <h3>Fale com a gente</h3>
+      <a href="#">📍 São Paulo — SP, Brasil</a>
+      <a href="mailto:contato@orbee360.com.br">✉ contato@orbee360.com.br</a>
+      <a href="https://wa.me/5511995313856">☎ (11) 99531-3856</a>
+    </div>
+  </aside>
+  <div class="offcanvas-overlay"></div>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero" id="inicio">
+      <div class="container">
+        <div class="award-wrapper fade-anim" data-direction="left" data-delay="0.9">
+          <div class="circle-text">
+            <svg class="text" viewBox="0 0 200 200" aria-hidden="true">
+              <defs><path id="circlePath" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0"/></defs>
+              <text><textPath href="#circlePath">• GMN • SITES • SEO LOCAL • REPUTAÇÃO • TOUR 360 </textPath></text>
+            </svg>
+            <span class="icon">✳</span>
+          </div>
+        </div>
+
+        <h2 class="hero-title char-anim" data-delay="0.45">
+          Vamos colocar sua empresa
+          <span class="title-shape fade-anim" data-direction="right" data-delay="1.8">
+            <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=400&q=70&auto=format&fit=crop" alt="" width="200" height="90">
+          </span>
+          no topo do Google
+        </h2>
+
+        <div class="hero-bottom">
+          <div class="hero-stats">
+            <div class="stat fade-anim">
+              <span class="stat-number">75%</span>
+              <p>dos cliques se concentram na 1ª página do Google</p>
+            </div>
+            <div class="stat fade-anim">
+              <span class="stat-number">70%</span>
+              <p>mais visitas e contatos com perfil e site otimizados</p>
+            </div>
+            <div class="stat fade-anim">
+              <span class="stat-number">84%</span>
+              <p>dos consumidores confiam mais em empresas com site próprio</p>
+            </div>
+            <div class="stat fade-anim">
+              <span class="stat-number">53%</span>
+              <p>das visitas perdidas se o site for lento ou desatualizado</p>
+            </div>
+          </div>
+          <p class="hero-desc fade-anim">Somos uma agência de presença digital local: Google Meu Negócio, sites e SEO que transformam buscas em clientes reais.</p>
+        </div>
+      </div>
+      <div class="big-text-wrapper">
+        <h1 class="big-text">ORBEE360</h1>
+      </div>
+    </section>
+
+    <!-- SOBRE -->
+    <section class="about" id="sobre">
+      <div class="container">
+        <div class="about-card">
+          <span class="shape shape-1"></span>
+          <span class="shape shape-2"></span>
+          <span class="shape shape-3"></span>
+          <span class="shape shape-4"></span>
+          <h2 class="about-mobile-title">ORBEE360</h2>
+          <div class="about-content">
+            <p class="word-anim">Somos uma agência especializada em fazer negócios locais serem encontrados. Otimizamos seu perfil no Google Meu Negócio, criamos sites rápidos e bonitos, cuidamos do SEO local e da sua reputação para que sua empresa apareça primeiro quando o cliente mais precisa.</p>
+            <a href="#servicos" class="btn btn-flip btn-light">
+              <span class="btn-wrap"><span class="text-one">Saiba mais</span><span class="text-two">Saiba mais</span></span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MÍDIA -->
+    <section class="media-full">
+      <div class="media-inner">
+        <img src="https://images.unsplash.com/photo-1556761175-5973dc0f32e7?w=1920&q=75&auto=format&fit=crop" alt="Equipe da Orbee360 em reunião de estratégia" loading="lazy" width="1920" height="1080">
+      </div>
+    </section>
+
+    <!-- MARQUEE DE SERVIÇOS ORBEE360 360 -->
+    <section class="marquee-section" aria-label="Serviços Orbee360">
+      <div class="marquee fade-anim">
+        <div class="marquee-track">
+          <div class="marquee-item"><span class="dot"></span>Google Meu Negócio</div>
+          <div class="marquee-item"><span class="dot"></span>Sites de Alta Conversão</div>
+          <div class="marquee-item"><span class="dot"></span>SEO Local &amp; Maps</div>
+          <div class="marquee-item"><span class="dot"></span>Reputação &amp; Avaliações 5★</div>
+          <div class="marquee-item"><span class="dot"></span>Landing Pages</div>
+          <div class="marquee-item"><span class="dot"></span>Tour Virtual 360°</div>
+          <div class="marquee-item"><span class="dot"></span>Site Express IA em 24h</div>
+          <div class="marquee-item"><span class="dot"></span>Redesign &amp; Plataforma</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CASES (DESATIVADO TEMPORARIAMENTE)
+    <section class="works" id="cases">
+      <div class="container">
+        <div class="works-head">
+          <h5 class="fade-anim">Trabalhos em destaque</h5>
+          <h5 class="fade-anim">Excelência em resultados locais</h5>
+          <h5 class="fade-anim">(26)</h5>
+        </div>
+
+        <div class="works-grid">
+          <article class="work-box fade-anim">
+            <a href="#contato" class="thumb" data-cursor-text="Ver projeto">
+              <img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=1100&q=70&auto=format&fit=crop" alt="Restaurante" loading="lazy">
+            </a>
+            <h4><a href="#contato">Cantina Bella Nonna</a></h4>
+            <span class="meta">Google Meu Negócio — 2026</span>
+          </article>
+          <article class="work-box fade-anim offset">
+            <a href="#contato" class="thumb" data-cursor-text="Ver projeto">
+              <img src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?w=1100&q=70&auto=format&fit=crop" alt="Clínica odontológica" loading="lazy">
+            </a>
+            <h4><a href="#contato">Clínica Sorriso Pleno</a></h4>
+            <span class="meta">Site + SEO Local — 2026</span>
+          </article>
+          <article class="work-box fade-anim">
+            <a href="#contato" class="thumb" data-cursor-text="Ver projeto">
+              <img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=1100&q=70&auto=format&fit=crop" alt="Academia" loading="lazy">
+            </a>
+            <h4><a href="#contato">Iron Fit Academia</a></h4>
+            <span class="meta">Reputação &amp; Avaliações — 2026</span>
+          </article>
+          <article class="work-box fade-anim offset">
+            <a href="#contato" class="thumb" data-cursor-text="Ver projeto">
+              <img src="https://images.unsplash.com/photo-1589829545856-d10d557cf95f?w=1100&q=70&auto=format&fit=crop" alt="Escritório de advocacia" loading="lazy">
+            </a>
+            <h4><a href="#contato">Martins Advocacia</a></h4>
+            <span class="meta">Site institucional — 2025</span>
+          </article>
+          <article class="work-box fade-anim">
+            <a href="#contato" class="thumb" data-cursor-text="Ver projeto">
+              <img src="https://images.unsplash.com/photo-1521590832167-7bcbfaa6381f?w=1100&q=70&auto=format&fit=crop" alt="Barbearia" loading="lazy">
+            </a>
+            <h4><a href="#contato">Barbearia Dom Corte</a></h4>
+            <span class="meta">Google Meu Negócio — 2025</span>
+          </article>
+          <article class="work-box fade-anim offset">
+            <a href="#contato" class="thumb" data-cursor-text="Ver projeto">
+              <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=1100&q=70&auto=format&fit=crop" alt="Imobiliária" loading="lazy">
+            </a>
+            <h4><a href="#contato">Prime Imóveis</a></h4>
+            <span class="meta">SEO Local — 2025</span>
+          </article>
+        </div>
+
+        <div class="works-cta fade-anim">
+          <button type="button" class="btn btn-flip btn-light" data-open-modal>
+            <span class="btn-wrap"><span class="text-one">Solicitar diagnóstico</span><span class="text-two">Solicitar diagnóstico</span></span>
+          </button>
+        </div>
+      </div>
+    </section>
+    FIM DE CASES -->
+
+    <!-- SERVIÇOS -->
+    <section class="services" id="servicos">
+      <div class="container">
+        <h2 class="head-xl word-anim" style="font-size: clamp(42px, 6.8vw, 120px); max-width: 1250px;">
+          Como colocamos sua empresa<br>no topo do Google
+        </h2>
+
+        <div class="service-list">
+          <div class="service-item">
+            <h4 class="service-num">(01)</h4>
+            <div class="service-body">
+              <h4 class="service-title"><a href="google-meu-negocio.html">Google Meu Negócio ➔</a></h4>
+              <ul>
+                <li>Criação e verificação de perfil</li>
+                <li>Otimização completa</li>
+                <li>Postagens semanais</li>
+                <li>Fotos e categorias</li>
+                <li>Relatórios mensais</li>
+              </ul>
+            </div>
+            <a href="google-meu-negocio.html" class="service-img grow" data-cursor-text="Ver página">
+              <img src="https://images.unsplash.com/photo-1524661135-423995f22d0b?w=700&q=70&auto=format&fit=crop" alt="Mapa" loading="lazy" width="545" height="265">
+            </a>
+          </div>
+          <div class="service-item">
+            <h4 class="service-num">(02)</h4>
+            <div class="service-body">
+              <h4 class="service-title"><a href="sites-alta-conversao.html">Sites de alta conversão ➔</a></h4>
+              <ul>
+                <li>Site Express com IA (Pronto em 1 dia por R$ 450)</li>
+                <li>Landing pages &amp; Institucionais</li>
+                <li>Redesign premium sob medida</li>
+                <li>Integração WhatsApp</li>
+                <li>6 meses de hospedagem gratuita</li>
+              </ul>
+            </div>
+            <a href="sites-alta-conversao.html" class="service-img grow" data-cursor-text="Ver página">
+              <img src="https://images.unsplash.com/photo-1467232004584-a241de8bcf5d?w=700&q=70&auto=format&fit=crop" alt="Desenvolvimento de site" loading="lazy" width="545" height="265">
+            </a>
+          </div>
+          <div class="service-item">
+            <h4 class="service-num">(03)</h4>
+            <div class="service-body">
+              <h4 class="service-title"><a href="seo-local.html">SEO Local ➔</a></h4>
+              <ul>
+                <li>Pesquisa de palavras-chave</li>
+                <li>SEO on-page</li>
+                <li>Citações locais (NAP)</li>
+                <li>Dados estruturados</li>
+                <li>Velocidade e Core Web Vitals</li>
+              </ul>
+            </div>
+            <a href="seo-local.html" class="service-img grow" data-cursor-text="Ver página">
+              <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=700&q=70&auto=format&fit=crop" alt="Análise de dados" loading="lazy" width="545" height="265">
+            </a>
+          </div>
+          <div class="service-item">
+            <h4 class="service-num">(04)</h4>
+            <div class="service-body">
+              <h4 class="service-title"><a href="reputacao-avaliacoes.html">Reputação &amp; Avaliações ➔</a></h4>
+              <ul>
+                <li>Estratégia de avaliações</li>
+                <li>Resposta a comentários</li>
+                <li>Monitoramento de marca</li>
+                <li>Gestão de crise</li>
+                <li>Tráfego pago local</li>
+              </ul>
+            </div>
+            <a href="reputacao-avaliacoes.html" class="service-img grow" data-cursor-text="Ver página">
+              <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=700&q=70&auto=format&fit=crop" alt="Painel de métricas" loading="lazy" width="545" height="265">
+            </a>
+          </div>
+          <div class="service-item">
+            <h4 class="service-num">(05)</h4>
+            <div class="service-body">
+              <h4 class="service-title"><a href="tour-virtual-360.html">Tour Virtual 360 ➔</a></h4>
+              <ul>
+                <li>Google Street View para empresas</li>
+                <li>Fotografia panorâmica 360° em HDR</li>
+                <li>Integração direta no Google Meu Negócio</li>
+                <li>Tour interativo incorporado no seu site</li>
+                <li>Aumento de 2x no engajamento e visitas reais</li>
+              </ul>
+            </div>
+            <a href="tour-virtual-360.html" class="service-img grow" data-cursor-text="Ver página">
+              <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=700&q=70&auto=format&fit=crop" alt="Tour Virtual 360" loading="lazy" width="545" height="265">
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- NÚMEROS (pin) -->
+    <section class="facts pin-area">
+      <div class="container facts-inner">
+        <div class="facts-left">
+          <h2 class="head-xl pin-element word-anim">Resultado<br>—real</h2>
+        </div>
+        <div class="facts-right">
+          <div class="fact-line">
+            <div class="fact">
+              <h2>3.2x</h2>
+              <p>Mais ligações em média após otimizar o perfil no Google.</p>
+            </div>
+            <div class="fact">
+              <h2>8+</h2>
+              <p>Anos ajudando negócios locais a crescerem online.</p>
+            </div>
+            <div class="fact">
+              <h2>99%</h2>
+              <p>De satisfação média dos clientes atendidos.</p>
+            </div>
+          </div>
+          <div class="fact-line">
+            <div class="fact">
+              <h2>260+</h2>
+              <p>Sites e landing pages responsivos entregues.</p>
+            </div>
+            <div class="fact">
+              <h2>15k+</h2>
+              <p>Avaliações 5 estrelas geradas para nossos clientes.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CLIENTES -->
+    <section class="clients">
+      <div class="container">
+        <div class="clients-head">
+          <h2 class="clients-title word-anim"><span>Clientes:</span> ajudamos marcas locais a crescer e contar suas histórias de sucesso para o mundo.</h2>
+        </div>
+        <div class="client-area">
+          <div class="client-text fade-anim">
+            <p>Somos um time criativo com fortes capacidades para ajudar negócios locais a alcançarem seus objetivos. Arraste as peças — tudo aqui é feito para ser encontrado.</p>
+          </div>
+          <div class="client-scene" id="clientScene">
+            <div class="lines-wrapper" aria-hidden="true">
+              <div class="line"></div><div class="line"></div><div class="line"></div><div class="line"></div>
+              <div class="line"></div><div class="line"></div><div class="line"></div><div class="line"></div>
+            </div>
+            <span class="capsule">Google Maps</span>
+            <span class="capsule alt">⭐ 4.9</span>
+            <span class="capsule">Restaurantes</span>
+            <span class="capsule alt">Clínicas</span>
+            <span class="capsule">Advocacia</span>
+            <span class="capsule">SEO Local</span>
+            <span class="capsule alt">WhatsApp</span>
+            <span class="capsule">Academias</span>
+            <span class="capsule">Imobiliárias</span>
+            <span class="capsule alt">Salões</span>
+            <span class="capsule">Pet Shops</span>
+            <span class="capsule">Oficinas</span>
+            <span class="capsule alt">Sites</span>
+            <span class="capsule">Reviews</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta" id="contato">
+      <div class="cta-bg"></div>
+      <div class="container">
+        <h2 class="cta-title"><a href="#contato" data-open-modal>Vamos conversar</a></h2>
+      </div>
+    </section>
+
+    <!-- PRODUTIVIDADE -->
+    <section class="productivity">
+      <div class="container">
+        <h2 class="productivity-title word-anim">
+          Tudo gira em torno de <br> um
+          <span class="pill"><img src="https://images.unsplash.com/photo-1552664730-d307ca884978?w=200&q=60&auto=format&fit=crop" alt="">pensamento único</span>
+          com
+          <span class="pill"><img src="https://images.unsplash.com/photo-1513542789411-b6a5d4f31634?w=200&q=60&auto=format&fit=crop" alt="">criatividade</span>
+          e
+          <span class="pill"><img src="https://images.unsplash.com/photo-1497366216548-37526070297c?w=200&q=60&auto=format&fit=crop" alt="">qualidade</span>
+          para resolver o complexo de <br> forma simples
+        </h2>
+      </div>
+    </section>
+
+    <!-- PARALLAX -->
+    <section class="parallax-section">
+      <div class="parallax-view">
+        <img src="https://images.unsplash.com/photo-1497366811353-6870744d04b2?w=1920&q=75&auto=format&fit=crop" alt="Escritório da Orbee360" loading="lazy">
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a href="#inicio" class="logo logo-lg"><span class="logo-mark"></span>orbee360</a>
+          <p>A Orbee360 é uma agência de presença digital local — Google Meu Negócio, sites e SEO para empresas que querem ser encontradas.</p>
+          <a class="footer-mail" href="mailto:contato@orbee360.com.br">contato@orbee360.com.br</a>
+        </div>
+        <div class="footer-right">
+          <form class="subscribe" onsubmit="event.preventDefault(); this.querySelector('button').textContent='Inscrito ✓'; this.reset();">
+            <label for="email" class="sr-only">Seu e-mail</label>
+            <input type="email" id="email" name="email" placeholder="Seu melhor e-mail" required autocomplete="email">
+            <button type="submit">Inscrever</button>
+          </form>
+          <p class="subscribe-note">Ao se inscrever você concorda com nossa <a href="politica-de-privacidade.html">Política de Privacidade</a></p>
+
+          <div class="footer-cols">
+            <div>
+              <h5>Soluções</h5>
+              <ul>
+                <li><a href="google-meu-negocio.html">Google Meu Negócio</a></li>
+                <li><a href="sites-alta-conversao.html">Sites de Alta Conversão</a></li>
+                <li><a href="seo-local.html">SEO Local</a></li>
+                <li><a href="reputacao-avaliacoes.html">Reputação &amp; Avaliações</a></li>
+                <li><a href="tour-virtual-360.html">Tour Virtual 360</a></li>
+                <li><a href="blog/">Blog</a></li>
+              </ul>
+            </div>
+            <div>
+              <h5>Social</h5>
+              <ul>
+                <li><a href="https://www.instagram.com/orbee360" target="_blank" rel="noopener noreferrer">Instagram</a></li>
+                <li><a href="https://www.linkedin.com/company/orbee-360/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+                <li><a href="https://wa.me/5511995313856" target="_blank" rel="noopener noreferrer">WhatsApp</a></li>
+              </ul>
+            </div>
+            <div>
+              <h5>Atendimento</h5>
+              <ul>
+                <li><a href="#">São Paulo</a></li>
+                <li><a href="#">Campinas</a></li>
+                <li><a href="#">Curitiba</a></li>
+                <li><a href="#">Todo o Brasil</a></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="container">
+        <p>© <span id="year"></span> Orbee360. Todos os direitos reservados.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- WhatsApp Floating Widget -->
+  <a href="https://wa.me/5511995313856?text=Ol%C3%A1%2C%20gostaria%20de%20um%20diagn%C3%B3stico%20do%20meu%20Google%20Meu%20Neg%C3%B3cio." class="whatsapp-float" target="_blank" rel="noopener" aria-label="Falar com especialista no WhatsApp">
+    <span class="pulse-dot" aria-hidden="true"></span>
+    <span class="whatsapp-icon" aria-hidden="true">💬</span>
+    <span class="whatsapp-label"><strong>Especialista Online</strong><span>Diagnóstico no WhatsApp</span></span>
+  </a>
+
+  <!-- Modal de Diagnóstico Gratuito (HTML5 Dialog nativo com closedby="any") -->
+  <dialog id="modalDiagnostico" closedby="any" aria-labelledby="dialogTitle">
+    <div class="dialog-card">
+      <button type="button" class="dialog-close" data-close-modal aria-label="Fechar modal">✕</button>
+      <div class="dialog-header">
+        <span class="dialog-badge">⚡ Diagnóstico Rápido</span>
+        <h3 id="dialogTitle">Coloque sua empresa no topo do Google</h3>
+        <p>Preencha os dados abaixo para receber uma análise gratuita do perfil da sua empresa e oportunidades no Google Maps.</p>
+      </div>
+
+      <form id="diagnosticoForm" class="dialog-form">
+        <div class="form-group">
+          <label for="formNome">Seu nome</label>
+          <input type="text" id="formNome" name="nome" placeholder="Ex: Lucas Silva" required autocomplete="name">
+        </div>
+        <div class="form-group">
+          <label for="formEmpresa">Nome da sua empresa</label>
+          <input type="text" id="formEmpresa" name="empresa" placeholder="Ex: Clínica Sorriso Pleno" required>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="formCidade">Cidade / Bairro</label>
+            <input type="text" id="formCidade" name="cidade" placeholder="Ex: São Paulo - Pinheiros" required>
+          </div>
+          <div class="form-group">
+            <label for="formWhats">Seu WhatsApp</label>
+            <input type="tel" id="formWhats" name="whatsapp" placeholder="(11) 99999-9999" required autocomplete="tel">
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="formServico">Objetivo principal</label>
+          <select id="formServico" name="servico">
+            <option value="Google Meu Negócio">Otimizar Google Meu Negócio / Maps</option>
+            <option value="Site Express IA - R$ 450 (1 dia)">Site por IA em 1 dia (R$ 450)</option>
+            <option value="Site de Alta Conversão">Criar ou refazer site profissional</option>
+            <option value="SEO Local Completo">SEO Local &amp; Topo das buscas</option>
+            <option value="Gestão de Avaliações">Mais avaliações 5 estrelas</option>
+          </select>
+        </div>
+
+        <button type="submit" class="btn btn-flip dialog-submit">
+          <span class="btn-wrap"><span class="text-one">Receber análise no WhatsApp ➔</span><span class="text-two">Receber análise no WhatsApp ➔</span></span>
+        </button>
+        <span class="dialog-privacy">🔒 Seus dados estão seguros. Não enviamos spam.</span>
+      </form>
+    </div>
+  </dialog>
+
+  <script src="https://cdn.jsdelivr.net/npm/matter-js@0.20.0/build/matter.min.js"></script>
+  <script src="assets/js/main.js"></script>
 </body>
 </html>

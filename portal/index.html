@@ -1,0 +1,1959 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Portal Orbee 360</title>
+  
+  <!-- Meta & Branding -->
+  <meta name="theme-color" content="#090a0f">
+  <meta name="description" content="Portal Orbee 360 — Área exclusiva de clientes e administração.">
+  <!-- Bloqueio total contra buscadores e crawlers de IA -->
+  <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex, nocache, noai, noimageai">
+  <meta name="googlebot" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
+  <meta name="googlebot-news" content="noindex, nofollow">
+  <meta name="google-extended" content="noindex, nofollow">
+  <meta name="bingbot" content="noindex, nofollow, noarchive, nosnippet">
+  <meta name="GPTBot" content="noindex, nofollow, noarchive">
+  <meta name="ClaudeBot" content="noindex, nofollow, noarchive">
+  <meta name="CCBot" content="noindex, nofollow, noarchive">
+  <meta name="referrer" content="no-referrer">
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon.png">
+  <link rel="icon" type="image/webp" href="../assets/favicon.webp">
+  <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-time-period="tarde" data-weather-type="drizzle">
+  <!-- Ambient Dynamic Sky & Weather Background (Reflects Time of Day + Live Weather) -->
+  <div class="ambient-background" id="ambientBackground" aria-hidden="true">
+    <div class="sky-gradient-base" id="skyGradientBase"></div>
+    <div class="gradient-orb orb-coral" id="orb1"></div>
+    <div class="gradient-orb orb-pink" id="orb2"></div>
+    <div class="gradient-orb orb-gold" id="orb3"></div>
+    <div class="gradient-orb orb-purple" id="orb4"></div>
+    <canvas id="weatherSkyCanvas" class="weather-sky-canvas"></canvas>
+    <div class="weather-flash-overlay" id="weatherFlashOverlay"></div>
+    <div class="weather-mist-layer" id="weatherMistLayer"></div>
+    <div class="ambient-dark-vignette"></div>
+  </div>
+
+  <!-- Portal Login Screen (Shown until authenticated) -->
+  <section class="portal-login-screen" id="portalLoginScreen" aria-label="Acesso ao Portal Orbee 360">
+    <div class="portal-login-card">
+      <div class="portal-login-brand">
+        <img src="../assets/logo.webp" alt="Orbee 360" width="48" height="48">
+        <div>
+          <h1 class="portal-login-title">Portal Orbee 360</h1>
+          <p class="portal-login-sub">Acesso exclusivo para clientes e administração</p>
+        </div>
+      </div>
+
+      <form class="portal-login-form" id="portalLoginForm" autocomplete="on">
+        <div class="form-group">
+          <label for="loginEmailInput" class="form-label">E-mail de acesso</label>
+          <input type="email" id="loginEmailInput" class="form-input" placeholder="seu@email.com.br" required autocomplete="email">
+        </div>
+
+        <div class="form-group">
+          <label for="loginPasswordInput" class="form-label">Senha</label>
+          <div class="password-field-wrap">
+            <input type="password" id="loginPasswordInput" class="form-input" placeholder="Digite sua senha" required autocomplete="current-password">
+            <button type="button" class="password-toggle-btn" id="toggleLoginPassword" aria-label="Mostrar ou ocultar senha" title="Mostrar/ocultar senha">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                <circle cx="12" cy="12" r="3"></circle>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Verificação de Segurança (Captcha Visual Anti-Bot) -->
+        <div class="portal-captcha-box" id="portalCaptchaBox">
+          <div class="portal-captcha-challenge" id="portalCaptchaChallenge">
+            <div class="portal-captcha-head">
+              <span class="portal-captcha-title">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                </svg>
+                <span class="captcha-label-desktop">Verificação: digite o código da imagem</span>
+                <span class="captcha-label-mobile">Digite o código:</span>
+              </span>
+              <button type="button" class="portal-captcha-refresh" id="btnPortalCaptchaRefresh" title="Gerar nova imagem">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="23 4 23 10 17 10"></polyline>
+                  <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path>
+                </svg>
+                <span class="captcha-label-desktop">Novo código</span>
+                <span class="captcha-label-mobile">Trocar</span>
+              </button>
+            </div>
+            <div class="portal-captcha-body">
+              <canvas id="portalCaptchaCanvas" class="portal-captcha-canvas" width="140" height="42" aria-label="Código de verificação"></canvas>
+              <div class="portal-captcha-controls">
+                <input type="text" id="portalCaptchaInput" class="portal-captcha-input" maxlength="5" inputmode="text" autocapitalize="characters" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="Código" aria-label="Digite o código exibido na imagem">
+                <button type="button" class="portal-captcha-ok" id="btnPortalCaptchaOk" title="Validar código">OK</button>
+              </div>
+            </div>
+            <p class="portal-captcha-error" id="portalCaptchaError" style="display: none;">Código incorreto. Tente novamente.</p>
+          </div>
+
+          <div class="portal-captcha-verified" id="portalCaptchaVerified" style="display: none;">
+            <div class="portal-captcha-check" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+            </div>
+            <div class="portal-captcha-verified-text">
+              <strong>Verificação concluída</strong>
+              <span>Código de segurança validado com sucesso</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="portal-login-error" id="loginErrorMsg" role="alert" style="display: none;"></div>
+
+        <button type="submit" class="btn-portal-login" id="btnLoginSubmit" disabled>
+          <span>Entrar no Portal</span>
+        </button>
+      </form>
+
+      <div class="portal-login-footer">
+        <p class="portal-lgpd-notice">
+          Ambiente restrito, não indexado e protegido pela <strong>LGPD (Lei nº 13.709/2018)</strong>. Acessos e downloads são registrados para segurança da sua conta. Consulte nossa <a href="../politica-de-privacidade.html" target="_blank" rel="noopener noreferrer">Política de Privacidade</a>.
+        </p>
+        <a href="../index.html" class="portal-login-back">← Voltar para o site da Orbee 360</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Loading Gate while checking active session -->
+  <div class="portal-auth-loading" id="portalAuthLoading" style="display: none;">
+    <div class="portal-spinner"></div>
+    <span>Carregando Portal Orbee 360...</span>
+  </div>
+
+  <!-- Main App Shell (Hidden until authenticated) -->
+  <div class="app-layout" id="appLayout" style="display: none;">
+    <!-- Backdrop for mobile drawer -->
+    <div class="sidebar-backdrop" id="sidebarBackdrop" aria-hidden="true"></div>
+
+    <!-- Left Retractable Sidebar -->
+    <aside class="dashboard-sidebar" id="dashboardSidebar" aria-label="Menu lateral de navegação">
+      <div class="sidebar-header">
+        <a href="../index.html" class="sidebar-brand" title="Orbee 360">
+          <img src="../assets/logo.webp" alt="Orbee 360" class="sidebar-logo" width="34" height="34">
+          <div class="sidebar-brand-text">
+            <span class="sidebar-brand-name">Orbee 360</span>
+            <span class="sidebar-brand-sub" id="sidebarBrandSub">Portal</span>
+          </div>
+        </a>
+        <button class="sidebar-toggle-btn" id="sidebarToggleBtn" aria-label="Recolher ou expandir menu lateral" title="Alternar modo do menu">
+          <svg class="toggle-icon toggle-icon-collapse" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="15 18 9 12 15 6"></polyline>
+          </svg>
+          <svg class="toggle-icon toggle-icon-expand" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="9 18 15 12 9 6"></polyline>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Navigation Links -->
+      <nav class="sidebar-nav" aria-label="Navegação do sistema">
+        <ul class="nav-list">
+          <!-- MASTER NAV -->
+          <li class="nav-item" data-role="master">
+            <a href="#overview" class="nav-link active" id="navLinkOverview" data-view="overview" data-tooltip="Visão Geral">
+              <div class="nav-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect width="7" height="9" x="3" y="3" rx="1"></rect>
+                  <rect width="7" height="5" x="14" y="3" rx="1"></rect>
+                  <rect width="7" height="9" x="14" y="12" rx="1"></rect>
+                  <rect width="7" height="5" x="3" y="16" rx="1"></rect>
+                </svg>
+              </div>
+              <span class="nav-text">Visão Geral</span>
+            </a>
+          </li>
+          <li class="nav-item" data-role="master">
+            <a href="#portal-users" class="nav-link" id="navLinkPortalUsers" data-view="portal-users" data-tooltip="Portal dos Clientes">
+              <div class="nav-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect width="18" height="11" x="3" y="11" rx="2" ry="2"></rect>
+                  <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                </svg>
+              </div>
+              <span class="nav-text">Portal dos Clientes</span>
+            </a>
+          </li>
+          <li class="nav-item" data-role="master">
+            <a href="#portal-logs" class="nav-link" id="navLinkPortalLogs" data-view="portal-logs" data-tooltip="Log de Atividades">
+              <div class="nav-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
+                </svg>
+              </div>
+              <span class="nav-text">Log de Atividades</span>
+            </a>
+          </li>
+          <li class="nav-item" data-role="master">
+            <a href="#portal-blog" class="nav-link" id="navLinkPortalBlog" data-view="portal-blog" data-tooltip="Blog / Publicações">
+              <div class="nav-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 20h9"></path>
+                  <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
+                </svg>
+              </div>
+              <span class="nav-text">Blog / Publicações</span>
+            </a>
+          </li>
+          <li class="nav-item" data-role="master">
+            <a href="#clients" class="nav-link" id="navLinkClients" data-view="clients" data-tooltip="Clientes">
+              <div class="nav-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
+                  <circle cx="9" cy="7" r="4"></circle>
+                  <path d="M22 21v-2a4 4 0 0 0-3-3.87"></path>
+                  <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                </svg>
+              </div>
+              <span class="nav-text">Clientes</span>
+            </a>
+          </li>
+          <li class="nav-item" data-role="master">
+            <a href="#templates" class="nav-link" id="navLinkTemplates" data-view="templates" data-tooltip="Templates de Texto">
+              <div class="nav-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                  <polyline points="14 2 14 8 20 8"></polyline>
+                  <line x1="16" y1="13" x2="8" y2="13"></line>
+                  <line x1="16" y1="17" x2="8" y2="17"></line>
+                  <polyline points="10 9 9 9 8 9"></polyline>
+                </svg>
+              </div>
+              <span class="nav-text">Templates de Texto</span>
+            </a>
+          </li>
+          <li class="nav-item" data-role="master">
+            <a href="#links" class="nav-link" id="navLinkLinks" data-view="links" data-tooltip="Registro de Links">
+              <div class="nav-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
+                  <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
+                </svg>
+              </div>
+              <span class="nav-text">Registro de Links</span>
+            </a>
+          </li>
+          <li class="nav-item" data-role="master">
+            <a href="#forecast" class="nav-link" id="navLinkForecast" data-view="forecast" data-tooltip="Previsão 15 Dias">
+              <div class="nav-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 2v2"></path>
+                  <path d="m4.93 4.93 1.41 1.41"></path>
+                  <path d="M20 12h2"></path>
+                  <path d="m19.07 4.93-1.41 1.41"></path>
+                  <path d="M15.947 12.65a4 4 0 0 0-5.925-4.128"></path>
+                  <path d="M13 22H7a5 5 0 1 1 4.9-6H13a3 3 0 0 1 0 6Z"></path>
+                </svg>
+              </div>
+              <span class="nav-text">Previsão 15 Dias</span>
+            </a>
+          </li>
+          <li class="nav-item" data-role="master">
+            <a href="../index.html#servicos" class="nav-link" data-tooltip="Serviços Orbee">
+              <div class="nav-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect width="20" height="14" x="2" y="7" rx="2" ry="2"></rect>
+                  <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path>
+                </svg>
+              </div>
+              <span class="nav-text">Serviços Orbee</span>
+            </a>
+          </li>
+
+          <!-- CLIENT NAV -->
+          <li class="nav-item" data-role="client" style="display: none;">
+            <a href="#client-home" class="nav-link" id="navLinkClientHome" data-view="client-home" data-tooltip="Resumo" data-track-manual="true">
+              <div class="nav-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect width="7" height="9" x="3" y="3" rx="1"></rect>
+                  <rect width="7" height="5" x="14" y="3" rx="1"></rect>
+                  <rect width="7" height="9" x="14" y="12" rx="1"></rect>
+                  <rect width="7" height="5" x="3" y="16" rx="1"></rect>
+                </svg>
+              </div>
+              <span class="nav-text">Resumo</span>
+            </a>
+          </li>
+          <li class="nav-item" data-role="client" style="display: none;">
+            <a href="#client-services" class="nav-link" id="navLinkClientServices" data-view="client-services" data-tooltip="Meus Serviços" data-track-manual="true">
+              <div class="nav-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect width="20" height="14" x="2" y="7" rx="2" ry="2"></rect>
+                  <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path>
+                </svg>
+              </div>
+              <span class="nav-text">Meus Serviços</span>
+            </a>
+          </li>
+          <li class="nav-item" data-role="client" style="display: none;">
+            <a href="#client-reports" class="nav-link" id="navLinkClientReports" data-view="client-reports" data-tooltip="Relatórios PDF" data-track-manual="true">
+              <div class="nav-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                  <polyline points="14 2 14 8 20 8"></polyline>
+                  <line x1="12" y1="18" x2="12" y2="12"></line>
+                  <polyline points="9 15 12 18 15 15"></polyline>
+                </svg>
+              </div>
+              <span class="nav-text">Relatórios PDF</span>
+            </a>
+          </li>
+          <li class="nav-item" data-role="client" style="display: none;">
+            <a href="#client-billing" class="nav-link" id="navLinkClientBilling" data-view="client-billing" data-tooltip="Pagamentos" data-track-manual="true">
+              <div class="nav-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect width="20" height="14" x="2" y="5" rx="2"></rect>
+                  <line x1="2" y1="10" x2="22" y2="10"></line>
+                </svg>
+              </div>
+              <span class="nav-text">Pagamentos</span>
+            </a>
+          </li>
+          <li class="nav-item" data-role="client" style="display: none;">
+            <a href="https://wa.me/5511995313856" target="_blank" rel="noopener noreferrer" class="nav-link" id="navLinkClientSupport" data-tooltip="Suporte WhatsApp" data-track="support-sidebar" data-track-type="click_support" data-track-label="Clicou em Suporte WhatsApp (menu lateral)">
+              <div class="nav-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+                </svg>
+              </div>
+              <span class="nav-text">Suporte WhatsApp</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+
+      <!-- Sidebar Footer (User Info, Logout & Return) -->
+      <div class="sidebar-footer">
+        <a href="../index.html" class="sidebar-back-link" title="Voltar ao site principal" data-tooltip="Voltar ao site">
+          <div class="nav-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="19" y1="12" x2="5" y2="12"></line>
+              <polyline points="12 19 5 12 12 5"></polyline>
+            </svg>
+          </div>
+          <span class="nav-text">Voltar ao site</span>
+        </a>
+
+        <button type="button" class="sidebar-logout-btn" id="btnLogout" title="Encerrar sessão" data-tooltip="Sair" data-track-manual="true">
+          <div class="nav-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+              <polyline points="16 17 21 12 16 7"></polyline>
+              <line x1="21" y1="12" x2="9" y2="12"></line>
+            </svg>
+          </div>
+          <span class="nav-text">Sair</span>
+        </button>
+
+        <div class="sidebar-user-card" id="sidebarUserCard" data-tooltip="Usuário">
+          <div class="user-avatar">
+            <span id="sidebarUserAvatar">A</span>
+            <span class="user-status-dot"></span>
+          </div>
+          <div class="user-details">
+            <span class="user-name" id="sidebarUserName">André</span>
+            <span class="user-role" id="sidebarUserRole">Master</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Area Wrapper -->
+    <div class="main-wrapper" id="mainWrapper">
+      <!-- Top Navigation Bar -->
+      <header class="top-nav">
+        <div class="top-nav-left">
+          <button class="mobile-toggle-btn" id="mobileMenuBtn" aria-label="Abrir menu lateral" title="Abrir menu">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="3" y1="12" x2="21" y2="12"></line>
+              <line x1="3" y1="6" x2="21" y2="6"></line>
+              <line x1="3" y1="18" x2="21" y2="18"></line>
+            </svg>
+          </button>
+          <div class="top-nav-breadcrumb">
+            <span class="breadcrumb-item">Orbee 360</span>
+            <span class="breadcrumb-separator">/</span>
+            <span class="breadcrumb-current" id="breadcrumbCurrent">Visão Geral</span>
+          </div>
+        </div>
+
+        <div class="nav-actions">
+          <!-- Supabase Connection Status Badge -->
+          <div class="supabase-status-card" id="supabaseStatusCard" title="Status da Conexão com o Supabase Cloud" aria-label="Status da conexão com o banco de dados Supabase">
+            <span class="supabase-pulse-dot" id="supabasePulseDot"></span>
+            <span class="supabase-label" id="supabaseStatusText">Supabase Conectando...</span>
+          </div>
+
+          <!-- Live Clock -->
+          <div class="live-clock-card" aria-label="Horário de Brasília em tempo real">
+            <span class="pulse-indicator"></span>
+            <span id="liveClock">--:--:--</span>
+            <span class="timezone-tag">SP (BRT)</span>
+          </div>
+
+          <!-- Back to site link in top-nav -->
+          <a href="../index.html" class="nav-back-btn" title="Ir para a página inicial">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="19" y1="12" x2="5" y2="12"></line>
+              <polyline points="12 19 5 12 12 5"></polyline>
+            </svg>
+            <span>Voltar ao site</span>
+          </a>
+        </div>
+      </header>
+
+    <!-- Main Content Stage -->
+    <main class="dashboard-main">
+      <div class="content-container is-fullwidth">
+        <!-- Impersonation Banner (Shown only when Master previews a client portal) -->
+        <div class="impersonate-banner" id="impersonateBanner" style="display: none;">
+          <div class="impersonate-info">
+            <span class="impersonate-dot"></span>
+            <span>Pré-visualizando o portal como: <strong id="impersonateClientName">—</strong></span>
+          </div>
+          <button type="button" class="btn-exit-impersonate" id="btnExitImpersonate">← Voltar ao Painel Master</button>
+        </div>
+
+        <!-- Personalized Greeting Banner (Frameless, Full-Width) -->
+        <section class="greeting-banner" id="greetingBanner">
+          <div class="greeting-content">
+            <div class="greeting-header">
+              <div class="greeting-icon" id="greetingIcon" aria-hidden="true"></div>
+              <h1 class="greeting-title" id="greetingTitle">Carregando saudação...</h1>
+            </div>
+            <p class="greeting-subtitle" id="currentDateFormatted">Atualizando data e horário...</p>
+          </div>
+          <div class="greeting-location-badge">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"></path>
+              <circle cx="12" cy="10" r="3"></circle>
+            </svg>
+            <span>São Paulo, SP • Brasil</span>
+          </div>
+        </section>
+
+        <!-- Weather Today Highlight Section (Frameless, Full-Width) -->
+        <section class="weather-hero-section" id="weatherHeroSection" aria-label="Previsão do tempo de hoje em destaque">
+          <div class="section-topbar">
+            <div class="section-heading">
+              <span class="section-tag">Em Destaque</span>
+              <h2 class="section-title">Clima Hoje em São Paulo</h2>
+            </div>
+            <div class="section-topbar-actions">
+              <button class="view-tab-btn" id="btnGoToForecast" title="Ver previsão estendida de 15 dias">
+                <span>Previsão 15 Dias</span>
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M5 12h14"></path>
+                  <path d="m12 5 7 7-7 7"></path>
+                </svg>
+              </button>
+              <button class="refresh-btn" id="refreshWeatherBtn" title="Atualizar dados climáticos" aria-label="Atualizar dados climáticos">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"></path>
+                  <path d="M21 3v5h-5"></path>
+                  <path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"></path>
+                  <path d="M3 21v-5h5"></path>
+                </svg>
+                <span>Atualizar</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Loading state -->
+          <div class="weather-loading" id="weatherLoading">
+            <div class="loading-spinner"></div>
+            <p>Buscando previsão meteorológica em tempo real...</p>
+          </div>
+
+          <!-- Error state -->
+          <div class="weather-error" id="weatherError" style="display: none;">
+            <p id="weatherErrorMessage">Não foi possível carregar os dados climáticos.</p>
+            <button class="retry-btn" id="retryWeatherBtn">Tentar novamente</button>
+          </div>
+
+          <!-- Main Today Content -->
+          <div class="weather-hero-body" id="weatherHeroBody" style="display: none;">
+            <div class="weather-main-display">
+              <div class="weather-icon-large" id="todayWeatherIcon">
+                <!-- Dynamic SVG weather icon inserted via JS -->
+              </div>
+              <div class="weather-temp-group">
+                <div class="temp-row">
+                  <span class="current-temp" id="todayCurrentTemp">--</span>
+                  <span class="temp-unit">°C</span>
+                </div>
+                <div class="condition-badge" id="todayCondition">Carregando condição...</div>
+                <div class="feels-like-text">
+                  Sensação térmica: <strong id="todayFeelsLike">--°C</strong>
+                </div>
+              </div>
+            </div>
+
+            <!-- Highlights Metrics Grid -->
+            <div class="metrics-grid">
+              <!-- Min / Max Card -->
+              <div class="metric-card">
+                <div class="metric-icon metric-icon-temp">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M14 4v10.54a4 4 0 1 1-4 0V4a2 2 0 0 1 4 0Z"></path>
+                  </svg>
+                </div>
+                <div class="metric-info">
+                  <span class="metric-label">Mín / Máx</span>
+                  <span class="metric-value" id="todayMinMax">-- / --</span>
+                </div>
+              </div>
+
+              <!-- Precipitation Chance -->
+              <div class="metric-card">
+                <div class="metric-icon metric-icon-rain">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242"></path>
+                    <path d="M16 14v6"></path>
+                    <path d="M8 14v6"></path>
+                    <path d="M12 16v6"></path>
+                  </svg>
+                </div>
+                <div class="metric-info">
+                  <span class="metric-label">Prob. de Chuva</span>
+                  <span class="metric-value" id="todayRainProb">--%</span>
+                </div>
+              </div>
+
+              <!-- Humidity -->
+              <div class="metric-card">
+                <div class="metric-icon metric-icon-humidity">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7z"></path>
+                  </svg>
+                </div>
+                <div class="metric-info">
+                  <span class="metric-label">Umidade</span>
+                  <span class="metric-value" id="todayHumidity">--%</span>
+                </div>
+              </div>
+
+              <!-- Wind Speed -->
+              <div class="metric-card">
+                <div class="metric-icon metric-icon-wind">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M17.7 7.7a2.5 2.5 0 1 1 1.8 4.3H2"></path>
+                    <path d="M9.6 4.6A2 2 0 1 1 11 8H2"></path>
+                    <path d="M12.6 19.4A2 2 0 1 0 14 16H2"></path>
+                  </svg>
+                </div>
+                <div class="metric-info">
+                  <span class="metric-label">Vento</span>
+                  <span class="metric-value" id="todayWind">-- km/h</span>
+                </div>
+              </div>
+
+              <!-- UV Index -->
+              <div class="metric-card">
+                <div class="metric-icon metric-icon-uv">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="4"></circle>
+                    <path d="M12 2v2"></path>
+                    <path d="M12 20v2"></path>
+                    <path d="m4.93 4.93 1.41 1.41"></path>
+                    <path d="m17.66 17.66 1.41 1.41"></path>
+                    <path d="M2 12h2"></path>
+                    <path d="M20 12h2"></path>
+                    <path d="m6.34 17.66-1.41 1.41"></path>
+                    <path d="m19.07 4.93-1.41 1.41"></path>
+                  </svg>
+                </div>
+                <div class="metric-info">
+                  <span class="metric-label">Índice UV</span>
+                  <span class="metric-value" id="todayUv">--</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 15-Day Extended Forecast Section (Frameless, Full-Width) -->
+        <section class="forecast-section" id="forecastSection" aria-label="Previsão estendida para os próximos 15 dias em São Paulo" style="display: none;">
+          <div class="section-topbar">
+            <div class="section-heading">
+              <span class="section-tag">Tendência Estendida</span>
+              <h2 class="section-title">Previsão para os Próximos 15 Dias</h2>
+              <p class="section-description">Acompanhamento climático contínuo para a capital paulista</p>
+            </div>
+            <div class="section-topbar-actions">
+              <button class="back-overview-btn" id="btnBackToOverview" title="Voltar ao Clima de Hoje">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="m12 19-7-7 7-7"></path>
+                  <path d="M19 12H5"></path>
+                </svg>
+                <span>Voltar ao Clima de Hoje</span>
+              </button>
+              <div class="forecast-count-badge">15 Dias</div>
+            </div>
+          </div>
+
+          <!-- 15 Days Grid Container -->
+          <div class="forecast-grid" id="forecastGrid">
+            <!-- Dynamic 15-day cards inserted via script.js -->
+            <div class="forecast-skeleton-container">
+              <div class="forecast-card skeleton"></div>
+              <div class="forecast-card skeleton"></div>
+              <div class="forecast-card skeleton"></div>
+              <div class="forecast-card skeleton"></div>
+              <div class="forecast-card skeleton"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Prospecting Text Templates Section -->
+        <section class="templates-section" id="templatesSection" aria-label="Templates de textos para prospecção" style="display: none;">
+          <div class="section-topbar">
+            <div class="section-heading">
+              <span class="section-tag">Prospecção & Vendas</span>
+              <h2 class="section-title">Templates de Texto para Prospecção</h2>
+              <p class="section-description">Guarde, personalize e copie abordagens validadas para WhatsApp, E-mail e Redes Sociais</p>
+            </div>
+            <div class="section-topbar-actions">
+              <button class="new-template-btn" id="btnNewTemplate" title="Criar novo template de mensagem">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="12" y1="5" x2="12" y2="19"></line>
+                  <line x1="5" y1="12" x2="19" y2="12"></line>
+                </svg>
+                <span>Novo Template</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Controls Bar (Search + Channel Filters) -->
+          <div class="templates-controls">
+            <div class="search-box-wrapper">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+              <input type="text" id="templateSearchInput" class="template-search-input" placeholder="Buscar por título, canal, palavra-chave...">
+            </div>
+
+            <div class="template-channel-filters" id="templateChannelFilters">
+              <button class="channel-filter-chip active" data-channel="all">Todos</button>
+              <button class="channel-filter-chip" data-channel="WhatsApp">WhatsApp</button>
+              <button class="channel-filter-chip" data-channel="E-mail">E-mail</button>
+              <button class="channel-filter-chip" data-channel="Instagram">Instagram</button>
+              <button class="channel-filter-chip" data-channel="Follow-up">Follow-up</button>
+            </div>
+          </div>
+
+          <!-- Templates Grid -->
+          <div class="templates-grid" id="templatesGrid">
+            <!-- Dynamic Template Cards rendered via JS -->
+          </div>
+        </section>
+
+        <!-- Clientes View (Frameless, Full-Width) -->
+        <section id="viewClients" class="dashboard-view clients-section" style="display: none;">
+          <div class="clients-header">
+            <div class="clients-title-group">
+              <div class="clients-title-row">
+                <div class="view-tag-chip clients-chip">
+                  <span class="view-tag-dot"></span>
+                  Carteira Ativa
+                </div>
+                <div class="clients-stats-badges">
+                  <span class="clients-badge" id="totalClientsBadge">0 Clientes</span>
+                  <span class="clients-badge active-badge" id="activeClientsBadge">0 Ativos</span>
+                </div>
+              </div>
+              <h2 class="view-main-title">Base de Clientes</h2>
+              <p class="view-subtitle">Gerencie contratos, datas de adesão, serviços prestados e contatos dos seus clientes.</p>
+            </div>
+            <div class="clients-header-actions">
+              <button class="btn-primary-action" id="btnNewClient">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="12" y1="5" x2="12" y2="19"></line>
+                  <line x1="5" y1="12" x2="19" y2="12"></line>
+                </svg>
+                <span>Novo Cliente</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Controls: Search & Status Filter Chips -->
+          <div class="clients-controls-bar">
+            <div class="clients-search-box">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+              <input type="text" id="clientsSearchInput" class="clients-search-input" placeholder="Buscar por cliente, serviço, telefone ou observações...">
+            </div>
+
+            <div class="clients-status-filters" id="clientsStatusFilters">
+              <button class="clients-filter-chip active" data-status="all">Todos os Clientes</button>
+              <button class="clients-filter-chip" data-status="ativo">Ativos</button>
+              <button class="clients-filter-chip" data-status="em_andamento">Em Andamento</button>
+              <button class="clients-filter-chip" data-status="concluido">Concluídos</button>
+              <button class="clients-filter-chip" data-status="pausado">Pausados</button>
+            </div>
+          </div>
+
+          <!-- Clients Grid -->
+          <div class="clients-grid" id="clientsGrid">
+            <!-- Cards rendered dynamically -->
+          </div>
+
+          <!-- Empty State -->
+          <div class="clients-empty-state" id="clientsEmptyState" style="display: none;">
+            <div class="empty-icon-wrap">
+              <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
+                <circle cx="9" cy="7" r="4"></circle>
+                <line x1="19" y1="8" x2="19" y2="14"></line>
+                <line x1="22" y1="11" x2="16" y2="11"></line>
+              </svg>
+            </div>
+            <h4 class="empty-title">Nenhum cliente encontrado</h4>
+            <p class="empty-desc">Tente ajustar a busca ou cadastre um novo cliente na sua base.</p>
+            <button class="btn-primary-action btn-sm" id="btnEmptyNewClient">+ Cadastrar Primeiro Cliente</button>
+          </div>
+        </section>
+
+        <!-- Links Importantes View (Frameless, Full-Width) -->
+        <section id="viewLinks" class="dashboard-view links-section" style="display: none;">
+          <div class="links-header">
+            <div class="links-title-group">
+              <div class="links-title-row">
+                <div class="view-tag-chip links-chip">
+                  <span class="view-tag-dot"></span>
+                  Central de Recursos
+                </div>
+                <div class="links-stats-badges">
+                  <span class="links-badge" id="totalLinksBadge">0 Links</span>
+                  <span class="links-badge categories-badge" id="totalCategoriesBadge">0 Categorias</span>
+                </div>
+              </div>
+              <h2 class="view-main-title">Links & Ferramentas Úteis</h2>
+              <p class="view-subtitle">Guarde, categorize e acesse rapidamente seus links essenciais de IA, desenvolvimento, prospecção e design.</p>
+            </div>
+            <div class="links-header-actions">
+              <button class="btn-primary-action" id="btnNewLink">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="12" y1="5" x2="12" y2="19"></line>
+                  <line x1="5" y1="12" x2="19" y2="12"></line>
+                </svg>
+                <span>Novo Link</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Controls: Search & Category Chips -->
+          <div class="links-controls-bar">
+            <div class="links-search-box">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+              <input type="text" id="linksSearchInput" class="links-search-input" placeholder="Buscar por título, categoria, URL ou descrição...">
+            </div>
+
+            <div class="links-category-filters" id="linksCategoryFilters">
+              <button class="links-filter-chip active" data-category="all">Todos os Links</button>
+            </div>
+          </div>
+
+          <!-- Links Grid -->
+          <div class="links-grid" id="linksGrid">
+            <!-- Cards rendered dynamically -->
+          </div>
+
+          <!-- Empty State -->
+          <div class="links-empty-state" id="linksEmptyState" style="display: none;">
+            <div class="empty-icon-wrap">
+              <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
+                <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
+              </svg>
+            </div>
+            <h4 class="empty-title">Nenhum link encontrado</h4>
+            <p class="empty-desc">Tente ajustar a busca ou adicione um novo link para sua central de recursos.</p>
+            <button class="btn-primary-action btn-sm" id="btnEmptyNewLink">+ Criar Primeiro Link</button>
+          </div>
+        </section>
+
+        <!-- MASTER VIEW: Portal dos Clientes (Workspace Inline por Cliente) -->
+        <section id="viewPortalUsers" class="dashboard-view portal-users-section" style="display: none;">
+          <div class="portal-section-header">
+            <div class="portal-title-group">
+              <div class="clients-title-row">
+                <div class="view-tag-chip portal-chip">
+                  <span class="view-tag-dot"></span>
+                  Controle Master
+                </div>
+                <span class="clients-badge" id="totalPortalUsersBadge">0 Clientes</span>
+              </div>
+              <h2 class="view-main-title">Portal dos Clientes</h2>
+              <p class="view-subtitle">Selecione um cliente abaixo para enviar relatórios em PDF, editar números, serviços, pagamentos e credenciais que aparecem no portal dele.</p>
+            </div>
+            <div class="clients-header-actions">
+              <button type="button" class="btn-primary-action" id="btnNewPortalUser">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="12" y1="5" x2="12" y2="19"></line>
+                  <line x1="5" y1="12" x2="19" y2="12"></line>
+                </svg>
+                <span>Novo Cliente</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Client Selector Pills -->
+          <div class="portal-selector-bar" id="portalClientSelectorBar" aria-label="Selecionar cliente">
+            <!-- Rendered dynamically -->
+          </div>
+
+          <!-- Empty State (no clients) -->
+          <div class="clients-empty-state" id="portalUsersEmptyState" style="display: none;">
+            <h4 class="empty-title">Nenhum cliente com acesso ao portal</h4>
+            <p class="empty-desc">Crie o primeiro acesso para liberar estatísticas, serviços e relatórios PDF para seus clientes.</p>
+            <button type="button" class="btn-primary-action btn-sm" id="btnEmptyNewPortalUser">+ Criar Acesso Cliente</button>
+          </div>
+
+          <!-- Active Client Workspace -->
+          <div class="portal-ws-shell" id="portalClientWorkspace" style="display: none;">
+            <div class="portal-ws-top-grid">
+              <!-- Card 1: Identity & Credentials -->
+              <div class="portal-ws-card" id="wsHeaderCard">
+                <div class="client-card-top">
+                  <div class="client-avatar-info">
+                    <div class="client-avatar" id="wsAvatar">CL</div>
+                    <div class="client-name-details">
+                      <h3 class="ws-company-title" id="wsCompanyName">—</h3>
+                      <span class="client-card-phone" id="wsContactText">Cliente Portal Orbee 360</span>
+                    </div>
+                  </div>
+                  <span class="portal-meta-pill ok" id="wsPayBadge">Em dia</span>
+                </div>
+
+                <div class="portal-cred-box">
+                  <div class="portal-cred-row">
+                    <span class="portal-cred-label">Login:</span>
+                    <span class="portal-cred-value">
+                      <span id="wsLoginEmail">—</span>
+                      <button type="button" class="btn-inline-icon" id="btnWsCopyEmail" title="Copiar e-mail">Copiar</button>
+                    </span>
+                  </div>
+                  <div class="portal-cred-row">
+                    <span class="portal-cred-label">Senha:</span>
+                    <span class="portal-cred-value">
+                      <span id="wsPwdDisplay" data-masked="true" data-pwd="">••••••••••</span>
+                      <button type="button" class="btn-inline-icon" id="btnWsTogglePwd" title="Mostrar ou ocultar senha">Ver</button>
+                      <button type="button" class="btn-inline-icon" id="btnWsCopyPwd" title="Copiar senha">Copiar</button>
+                    </span>
+                  </div>
+                </div>
+
+                <div class="portal-user-actions">
+                  <button type="button" class="btn-primary-action btn-sm" id="btnWsPreview">Ver como Cliente</button>
+                  <button type="button" class="btn-portal-action" id="btnWsViewLogs">Ver Logs</button>
+                  <button type="button" class="btn-portal-action" id="btnWsEditCreds">Alterar Login/Senha</button>
+                  <button type="button" class="btn-portal-action danger" id="btnWsDeleteClient">Excluir Acesso</button>
+                </div>
+              </div>
+
+              <!-- Card 2: Inline Monthly PDF Reports Uploader & List -->
+              <div class="portal-ws-card" id="wsReportsCard">
+                <div class="ws-card-head">
+                  <div>
+                    <h3 class="ws-card-title">Relatórios Mensais (PDF)</h3>
+                    <p class="ws-card-sub">Os PDFs enviados aqui aparecem imediatamente no portal deste cliente.</p>
+                  </div>
+                  <span class="portal-meta-pill ok" id="wsReportsCountBadge">0 PDF(s)</span>
+                </div>
+
+                <form class="ws-upload-form" id="wsReportUploadForm">
+                  <div class="form-row">
+                    <div class="form-group flex-2">
+                      <label for="wsRepTitle" class="form-label">Título *</label>
+                      <input type="text" id="wsRepTitle" class="form-input" placeholder="Ex: Relatório Mensal — Google Meu Negócio" required>
+                    </div>
+                    <div class="form-group flex-1">
+                      <label for="wsRepMonth" class="form-label">Mês *</label>
+                      <input type="text" id="wsRepMonth" class="form-input" placeholder="Ex: Dezembro/2026" required>
+                    </div>
+                  </div>
+                  <div class="form-row">
+                    <div class="form-group flex-2">
+                      <label for="wsRepSummary" class="form-label">Resumo curto (opcional)</label>
+                      <input type="text" id="wsRepSummary" class="form-input" placeholder="Ex: Alta de 24% nas visualizações e 64 avaliações respondidas.">
+                    </div>
+                    <div class="form-group flex-1">
+                      <label for="wsRepFile" class="form-label">Arquivo PDF *</label>
+                      <input type="file" id="wsRepFile" class="form-input form-file-input" accept="application/pdf,.pdf" required>
+                    </div>
+                  </div>
+                  <div class="ws-upload-actions">
+                    <span class="ws-feedback" id="wsUploadFeedback" aria-live="polite"></span>
+                    <button type="submit" class="btn-primary-action btn-sm" id="btnWsUploadReport">Enviar PDF</button>
+                  </div>
+                </form>
+
+                <div class="portal-reports-manage-list" id="wsReportsList"></div>
+              </div>
+            </div>
+
+            <!-- Card 3: Inline Portal Editor (KPIs, Services, Billing & Info) -->
+            <form class="portal-ws-card ws-editor-card" id="wsEditorForm">
+              <div class="ws-card-head">
+                <div>
+                  <h3 class="ws-card-title">Informações Exibidas no Portal deste Cliente</h3>
+                  <p class="ws-card-sub">Edite os números grandes, serviços contratados e dados de pagamento. Tudo é salvo diretamente no Supabase.</p>
+                </div>
+              </div>
+
+              <div class="portal-form-divider">
+                <span>Resumo em Números Grandes (Home do Cliente)</span>
+                <button type="button" class="btn-chip-add" id="btnWsAddMetric">+ Adicionar Métrica</button>
+              </div>
+              <div class="portal-dynamic-list" id="wsMetricsList"></div>
+
+              <div class="portal-form-divider">
+                <span>Serviços Contratados</span>
+                <button type="button" class="btn-chip-add" id="btnWsAddService">+ Adicionar Serviço</button>
+              </div>
+              <div class="portal-dynamic-list" id="wsServicesList"></div>
+
+              <div class="portal-form-divider">Dados da Empresa &amp; Pagamento</div>
+              <div class="form-row">
+                <div class="form-group flex-2">
+                  <label for="wsCompanyInput" class="form-label">Nome da Empresa *</label>
+                  <input type="text" id="wsCompanyInput" class="form-input" required>
+                </div>
+                <div class="form-group flex-1">
+                  <label for="wsContactInput" class="form-label">WhatsApp / Contato</label>
+                  <input type="text" id="wsContactInput" class="form-input" placeholder="(11) 99999-9999">
+                </div>
+                <div class="form-group flex-1">
+                  <label for="wsStatusSelect" class="form-label">Status</label>
+                  <select id="wsStatusSelect" class="form-select">
+                    <option value="ativo">Ativo</option>
+                    <option value="em_andamento">Em Andamento</option>
+                    <option value="concluido">Concluído</option>
+                    <option value="pausado">Pausado</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group flex-1">
+                  <label for="wsMonthlyValueInput" class="form-label">Valor Mensal (R$)</label>
+                  <input type="number" id="wsMonthlyValueInput" class="form-input" min="0" step="10">
+                </div>
+                <div class="form-group flex-1">
+                  <label for="wsPaymentDayInput" class="form-label">Dia do Pagamento</label>
+                  <input type="number" id="wsPaymentDayInput" class="form-input" min="1" max="31">
+                </div>
+                <div class="form-group flex-1">
+                  <label for="wsNextPaymentInput" class="form-label">Próximo Vencimento</label>
+                  <input type="date" id="wsNextPaymentInput" class="form-input">
+                </div>
+                <div class="form-group flex-1">
+                  <label for="wsJoinDateInput" class="form-label">Data de Adesão</label>
+                  <input type="date" id="wsJoinDateInput" class="form-input">
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group flex-1">
+                  <label for="wsPaymentMethodSelect" class="form-label">Forma de Pagamento</label>
+                  <select id="wsPaymentMethodSelect" class="form-select">
+                    <option value="Pix">Pix</option>
+                    <option value="Boleto">Boleto</option>
+                    <option value="Cartão de Crédito">Cartão de Crédito</option>
+                    <option value="Transferência">Transferência Bancária</option>
+                  </select>
+                </div>
+                <div class="form-group flex-1">
+                  <label for="wsPaymentStatusSelect" class="form-label">Status do Pagamento</label>
+                  <select id="wsPaymentStatusSelect" class="form-select">
+                    <option value="em_dia">Em dia</option>
+                    <option value="pendente">Pendente</option>
+                    <option value="atrasado">Atrasado</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="wsNotesInput" class="form-label">Observações Internas (visíveis apenas para o Master)</label>
+                <textarea id="wsNotesInput" class="form-textarea" rows="2" placeholder="Anotações internas sobre o cliente..."></textarea>
+              </div>
+
+              <div class="portal-ws-savebar">
+                <span class="ws-feedback" id="wsSaveFeedback" aria-live="polite"></span>
+                <button type="submit" class="btn-primary-action" id="btnWsSaveProfile">Salvar Alterações no Portal</button>
+              </div>
+            </form>
+          </div>
+        </section>
+
+        <!-- MASTER VIEW: Log de Atividades dos Clientes -->
+        <section id="viewPortalLogs" class="dashboard-view portal-logs-section" style="display: none;">
+          <div class="portal-section-header">
+            <div class="portal-title-group">
+              <div class="view-tag-chip portal-chip">
+                <span class="view-tag-dot"></span>
+                Auditoria Master
+              </div>
+              <h2 class="view-main-title">Log de Atividades dos Clientes</h2>
+              <p class="view-subtitle">Acompanhe cada login, aba visitada, download de PDF e clique feito pelos clientes. Qualquer novo recurso adicionado ao portal já nasce rastreável automaticamente.</p>
+            </div>
+            <div class="logs-header-actions">
+              <button type="button" class="btn-portal-action" id="btnRefreshPortalLogs">Atualizar</button>
+              <button type="button" class="btn-portal-action danger" id="btnClearPortalLogs">Limpar Logs</button>
+            </div>
+          </div>
+
+          <div class="logs-summary-grid">
+            <div class="logs-stat-card">
+              <span class="logs-stat-label">Total de Eventos</span>
+              <strong class="logs-stat-value" id="logsStatTotal">0</strong>
+            </div>
+            <div class="logs-stat-card">
+              <span class="logs-stat-label">Eventos Hoje</span>
+              <strong class="logs-stat-value" id="logsStatToday">0</strong>
+            </div>
+            <div class="logs-stat-card">
+              <span class="logs-stat-label">Downloads / Views PDF</span>
+              <strong class="logs-stat-value" id="logsStatPdfs">0</strong>
+            </div>
+            <div class="logs-stat-card">
+              <span class="logs-stat-label">Clientes Rastreados</span>
+              <strong class="logs-stat-value" id="logsStatClients">0</strong>
+            </div>
+          </div>
+
+          <div class="logs-filter-bar">
+            <select id="logsClientFilter" class="form-select logs-client-select" aria-label="Filtrar por cliente">
+              <option value="all">Todos os Clientes</option>
+            </select>
+
+            <div class="logs-type-pills" id="logsTypePills" role="group" aria-label="Filtrar por tipo de evento">
+              <button type="button" class="logs-type-pill active" data-log-type="all">Todos</button>
+              <button type="button" class="logs-type-pill" data-log-type="login">Logins</button>
+              <button type="button" class="logs-type-pill" data-log-type="view_tab">Abas</button>
+              <button type="button" class="logs-type-pill" data-log-type="pdf">Relatórios PDF</button>
+              <button type="button" class="logs-type-pill" data-log-type="click_support">Suporte</button>
+              <button type="button" class="logs-type-pill" data-log-type="click_element">Cliques</button>
+              <button type="button" class="logs-type-pill" data-log-type="logout">Saídas</button>
+            </div>
+
+            <input type="search" id="logsSearchInput" class="form-input logs-search-input" placeholder="Buscar por cliente, ação, aba ou arquivo...">
+          </div>
+
+          <div class="portal-logs-feed" id="portalLogsFeed"></div>
+
+          <div class="clients-empty-state" id="portalLogsEmpty" style="display: none;">
+            <h4 class="empty-title">Nenhuma atividade registrada</h4>
+            <p class="empty-desc">Assim que um cliente acessar o portal, clicar em alguma seção ou baixar relatórios em PDF, os passos aparecerão aqui em tempo real.</p>
+          </div>
+        </section>
+
+        <!-- MASTER VIEW: Blog / Publicações (WordPress-style CMS + SEO & GEO) -->
+        <section id="viewPortalBlog" class="dashboard-view portal-blog-section" style="display: none;">
+          <!-- Subtela 1: Lista de Publicações -->
+          <div id="blogAdminListView">
+            <div class="portal-section-header">
+              <div class="portal-title-group">
+                <div class="view-tag-chip portal-chip">
+                  <span class="view-tag-dot"></span>
+                  CMS Editorial • SEO &amp; GEO
+                </div>
+                <h2 class="view-main-title">Blog / Publicações</h2>
+                <p class="view-subtitle">Publique artigos direto no site com renderização SSR na Netlify, Schema JSON-LD automático, Open Graph, sitemap.xml e llms.txt.</p>
+              </div>
+              <div class="logs-header-actions">
+                <button type="button" class="btn-portal-action" id="btnBlogManageCats">Gerenciar Categorias</button>
+                <button type="button" class="btn-primary-action" id="btnBlogNewPost">+ Nova Publicação</button>
+              </div>
+            </div>
+
+            <div class="logs-summary-grid">
+              <div class="logs-stat-card">
+                <span class="logs-stat-label">Total de Posts</span>
+                <strong class="logs-stat-value" id="blogStatTotal">0</strong>
+              </div>
+              <div class="logs-stat-card">
+                <span class="logs-stat-label">Publicados</span>
+                <strong class="logs-stat-value" id="blogStatPublished">0</strong>
+              </div>
+              <div class="logs-stat-card">
+                <span class="logs-stat-label">Rascunhos / Agendados</span>
+                <strong class="logs-stat-value" id="blogStatDrafts">0</strong>
+              </div>
+              <div class="logs-stat-card">
+                <span class="logs-stat-label">Visualizações</span>
+                <strong class="logs-stat-value" id="blogStatViews">0</strong>
+              </div>
+            </div>
+
+            <div class="logs-filter-bar">
+              <select id="blogAdminStatusFilter" class="form-select logs-client-select" aria-label="Filtrar por status">
+                <option value="all">Todos os Status</option>
+                <option value="published">Publicados</option>
+                <option value="draft">Rascunhos</option>
+                <option value="scheduled">Agendados</option>
+                <option value="archived">Arquivados</option>
+              </select>
+              <select id="blogAdminCatFilter" class="form-select logs-client-select" aria-label="Filtrar por categoria">
+                <option value="all">Todas as Categorias</option>
+              </select>
+              <input type="search" id="blogAdminSearch" class="form-input logs-search-input" placeholder="Buscar por título, slug ou palavra-chave...">
+            </div>
+
+            <div class="blog-admin-list" id="blogAdminPostsList"></div>
+          </div>
+
+          <!-- Subtela 2: Editor Estilo WordPress -->
+          <div id="blogAdminEditorView" style="display: none;">
+            <div class="portal-section-header">
+              <div class="portal-title-group">
+                <button type="button" class="btn-portal-action btn-sm" id="btnBlogBackToList">← Voltar para Publicações</button>
+                <h2 class="view-main-title" id="blogEditorHeading" style="margin-top:0.5rem;">Nova Publicação</h2>
+              </div>
+              <span class="ws-feedback" id="blogEditorFeedback" aria-live="polite"></span>
+            </div>
+
+            <form id="blogEditorForm" class="blog-editor-grid">
+              <input type="hidden" id="blogPostIdInput" value="">
+
+              <!-- Coluna Esquerda: Conteúdo + FAQ + SEO + GEO -->
+              <div class="blog-editor-main">
+                <div class="portal-ws-card">
+                  <div class="form-group">
+                    <div class="label-with-hint">
+                      <label for="blogTitleInput" class="form-label">Título (H1) *</label>
+                      <span class="blog-char-counter" id="blogTitleCounter">0 / 65</span>
+                    </div>
+                    <input type="text" id="blogTitleInput" class="form-input blog-title-input" placeholder="Ex: Como Otimizar o Google Meu Negócio para Atrair Clientes" required>
+                  </div>
+
+                  <div class="form-group">
+                    <label for="blogSlugInput" class="form-label">URL Amigável (Slug) *</label>
+                    <div class="blog-slug-row">
+                      <span class="blog-slug-prefix">orbee360.com.br/blog/</span>
+                      <input type="text" id="blogSlugInput" class="form-input" placeholder="meu-artigo-seo" required>
+                    </div>
+                  </div>
+
+                  <div class="form-group">
+                    <label for="blogTldrInput" class="form-label">Resposta Direta / TL;DR (Foco em GEO / IAs)</label>
+                    <textarea id="blogTldrInput" class="form-textarea" rows="3" placeholder="Resumo direto de 2–3 frases respondendo à pergunta principal do artigo (usado por Google AI Overviews, ChatGPT, Perplexity)..."></textarea>
+                  </div>
+
+                  <div class="portal-form-divider">
+                    <span>Principais Pontos (Key Takeaways)</span>
+                    <button type="button" class="btn-chip-add" id="btnBlogAddTakeaway">+ Ponto</button>
+                  </div>
+                  <div class="portal-dynamic-list" id="blogTakeawaysList"></div>
+
+                  <div class="portal-form-divider">
+                    <span>Conteúdo do Artigo</span>
+                    <button type="button" class="btn-chip-add" id="btnBlogToggleSource">Ver HTML</button>
+                  </div>
+
+                  <div class="blog-wysiwyg-toolbar" id="blogEditorToolbar" role="toolbar" aria-label="Formatação do artigo">
+                    <button type="button" data-bcmd="block" data-bval="H2">H2</button>
+                    <button type="button" data-bcmd="block" data-bval="H3">H3</button>
+                    <button type="button" data-bcmd="block" data-bval="H4">H4</button>
+                    <button type="button" data-bcmd="exec" data-bval="bold"><strong>B</strong></button>
+                    <button type="button" data-bcmd="exec" data-bval="italic"><em>I</em></button>
+                    <button type="button" data-bcmd="exec" data-bval="underline"><u>U</u></button>
+                    <button type="button" data-bcmd="exec" data-bval="insertUnorderedList">• Lista</button>
+                    <button type="button" data-bcmd="exec" data-bval="insertOrderedList">1. Num.</button>
+                    <button type="button" data-bcmd="block" data-bval="BLOCKQUOTE">Citação</button>
+                    <button type="button" data-bcmd="link">Link</button>
+                    <button type="button" data-bcmd="image">Imagem (WebP)</button>
+                    <button type="button" data-bcmd="table">Tabela</button>
+                    <button type="button" data-bcmd="tip">Dica Orbee</button>
+                    <button type="button" data-bcmd="cta">CTA WhatsApp</button>
+                  </div>
+                  <input type="file" id="blogInlineImgFile" accept="image/*" style="display:none;">
+
+                  <div id="blogVisualEditor" class="blog-visual-editor" contenteditable="true" aria-label="Editor visual do artigo"></div>
+                  <textarea id="blogHtmlEditor" class="form-textarea blog-html-editor" rows="12" style="display:none;" placeholder="<p>Escreva o HTML do artigo...</p>"></textarea>
+
+                  <div class="form-group">
+                    <label for="blogExcerptInput" class="form-label">Resumo do Card (Excerpt)</label>
+                    <textarea id="blogExcerptInput" class="form-textarea" rows="2" placeholder="Texto curto exibido na listagem /blog/..."></textarea>
+                  </div>
+                </div>
+
+                <!-- FAQ & Referências -->
+                <div class="portal-ws-card">
+                  <div class="portal-form-divider">
+                    <span>Construtor de FAQ (gera Schema JSON-LD FAQPage)</span>
+                    <button type="button" class="btn-chip-add" id="btnBlogAddFaq">+ Pergunta FAQ</button>
+                  </div>
+                  <div class="portal-dynamic-list" id="blogFaqList"></div>
+
+                  <div class="portal-form-divider">
+                    <span>Fontes &amp; Referências (E-E-A-T / GEO)</span>
+                    <button type="button" class="btn-chip-add" id="btnBlogAddRef">+ Fonte</button>
+                  </div>
+                  <div class="portal-dynamic-list" id="blogRefsList"></div>
+                </div>
+
+                <!-- Painel SEO (Yoast-style) -->
+                <div class="portal-ws-card">
+                  <div class="ws-card-head">
+                    <div>
+                      <h3 class="ws-card-title">Otimização SEO (Google)</h3>
+                      <p class="ws-card-sub">Pré-visualização nos resultados e semáforo em tempo real.</p>
+                    </div>
+                    <span class="portal-meta-pill ok" id="blogSeoScorePill">0/8</span>
+                  </div>
+
+                  <div class="form-row">
+                    <div class="form-group flex-1">
+                      <label for="blogFocusKwInput" class="form-label">Palavra-chave foco</label>
+                      <input type="text" id="blogFocusKwInput" class="form-input" placeholder="Ex: Google Meu Negócio">
+                    </div>
+                    <div class="form-group flex-1">
+                      <label for="blogSecondaryKwInput" class="form-label">Palavras secundárias (vírgula)</label>
+                      <input type="text" id="blogSecondaryKwInput" class="form-input" placeholder="SEO Local, Google Maps">
+                    </div>
+                  </div>
+
+                  <div class="form-group">
+                    <div class="label-with-hint">
+                      <label for="blogMetaTitleInput" class="form-label">Meta Title</label>
+                      <span class="blog-char-counter" id="blogMetaTitleCounter">0 / 60</span>
+                    </div>
+                    <input type="text" id="blogMetaTitleInput" class="form-input" placeholder="Se vazio, usa o título do artigo">
+                  </div>
+
+                  <div class="form-group">
+                    <div class="label-with-hint">
+                      <label for="blogMetaDescInput" class="form-label">Meta Description</label>
+                      <span class="blog-char-counter" id="blogMetaDescCounter">0 / 160</span>
+                    </div>
+                    <textarea id="blogMetaDescInput" class="form-textarea" rows="2" placeholder="Descrição atrativa entre 140 e 160 caracteres..."></textarea>
+                  </div>
+
+                  <div class="blog-serp-preview">
+                    <span class="serp-url" id="blogSerpUrl">orbee360.com.br › blog › meu-artigo</span>
+                    <strong class="serp-title" id="blogSerpTitle">Título do artigo | Orbee360</strong>
+                    <p class="serp-desc" id="blogSerpDesc">A meta description aparecerá aqui nos resultados de busca do Google.</p>
+                  </div>
+
+                  <div class="form-row">
+                    <div class="form-group flex-1">
+                      <label for="blogOgTitleInput" class="form-label">Open Graph Title (WhatsApp/LinkedIn)</label>
+                      <input type="text" id="blogOgTitleInput" class="form-input" placeholder="Opcional">
+                    </div>
+                    <div class="form-group flex-1">
+                      <label for="blogOgImageInput" class="form-label">Open Graph Image URL</label>
+                      <input type="url" id="blogOgImageInput" class="form-input" placeholder="Usa imagem destacada se vazio">
+                    </div>
+                  </div>
+                  <div class="form-group">
+                    <label for="blogOgDescInput" class="form-label">Open Graph Description</label>
+                    <input type="text" id="blogOgDescInput" class="form-input" placeholder="Opcional">
+                  </div>
+
+                  <div class="form-row">
+                    <div class="form-group flex-2">
+                      <label for="blogCanonicalInput" class="form-label">URL Canônica</label>
+                      <input type="url" id="blogCanonicalInput" class="form-input" placeholder="Automática">
+                    </div>
+                    <div class="form-group flex-1">
+                      <label for="blogRobotsSelect" class="form-label">Indexação</label>
+                      <select id="blogRobotsSelect" class="form-select">
+                        <option value="index, follow">index, follow (Padrão)</option>
+                        <option value="noindex, nofollow">noindex, nofollow (Oculto)</option>
+                      </select>
+                    </div>
+                  </div>
+
+                  <ul class="blog-checklist" id="blogSeoChecklist"></ul>
+                </div>
+
+                <!-- Painel GEO (IAs Generativas) -->
+                <div class="portal-ws-card">
+                  <div class="ws-card-head">
+                    <div>
+                      <h3 class="ws-card-title">Otimização GEO (IAs &amp; Busca Generativa)</h3>
+                      <p class="ws-card-sub">Dados estruturados para Google AI Overviews, ChatGPT, Claude e Perplexity.</p>
+                    </div>
+                    <span class="portal-meta-pill ok" id="blogGeoScorePill">0/5</span>
+                  </div>
+
+                  <div class="form-row">
+                    <div class="form-group flex-1">
+                      <label for="blogSchemaTypeSelect" class="form-label">Tipo de Schema JSON-LD</label>
+                      <select id="blogSchemaTypeSelect" class="form-select">
+                        <option value="BlogPosting">BlogPosting (Artigo de Blog)</option>
+                        <option value="Article">Article (Guia/Estudo)</option>
+                        <option value="HowTo">HowTo (Passo a passo)</option>
+                      </select>
+                    </div>
+                    <div class="form-group flex-1">
+                      <label for="blogGeoRegionInput" class="form-label">Região / Foco Local</label>
+                      <input type="text" id="blogGeoRegionInput" class="form-input" value="São Paulo, SP — Brasil">
+                    </div>
+                    <div class="form-group flex-1">
+                      <label for="blogRelatedServiceSelect" class="form-label">Serviço Orbee360</label>
+                      <select id="blogRelatedServiceSelect" class="form-select">
+                        <option value="">Nenhum</option>
+                        <option value="google-meu-negocio.html">Google Meu Negócio</option>
+                        <option value="sites-alta-conversao.html">Sites de Alta Conversão</option>
+                        <option value="seo-local.html">SEO Local</option>
+                        <option value="reputacao-avaliacoes.html">Reputação &amp; Avaliações</option>
+                        <option value="tour-virtual-360.html">Tour Virtual 360°</option>
+                      </select>
+                    </div>
+                  </div>
+
+                  <ul class="blog-checklist" id="blogGeoChecklist"></ul>
+                </div>
+              </div>
+
+              <!-- Coluna Direita: Sidebar de Publicação (Estilo WordPress) -->
+              <aside class="blog-editor-sidebar">
+                <div class="portal-ws-card">
+                  <h3 class="ws-card-title">Publicação</h3>
+                  <div class="form-group">
+                    <label for="blogStatusSelect" class="form-label">Status</label>
+                    <select id="blogStatusSelect" class="form-select">
+                      <option value="draft">Rascunho</option>
+                      <option value="published">Publicado</option>
+                      <option value="scheduled">Agendado</option>
+                      <option value="archived">Arquivado</option>
+                    </select>
+                  </div>
+                  <div class="form-group">
+                    <label for="blogPublishedAtInput" class="form-label">Data / Hora de Publicação</label>
+                    <input type="datetime-local" id="blogPublishedAtInput" class="form-input">
+                  </div>
+                  <label class="blog-checkbox-row">
+                    <input type="checkbox" id="blogIsFeaturedCheck">
+                    <span>Fixar como Post em Destaque</span>
+                  </label>
+                  <div class="blog-live-metrics" id="blogLiveMetrics">0 palavras • 1 min de leitura</div>
+                  <div class="blog-publish-actions">
+                    <button type="submit" class="btn-primary-action" id="btnBlogPublishSave">Salvar Publicação</button>
+                    <button type="button" class="btn-portal-action" id="btnBlogSaveDraft">Salvar Rascunho</button>
+                    <button type="button" class="btn-portal-action" id="btnBlogPreviewPost">Pré-visualizar</button>
+                  </div>
+                </div>
+
+                <div class="portal-ws-card">
+                  <h3 class="ws-card-title">Categoria &amp; Tags</h3>
+                  <div class="form-group">
+                    <label for="blogCategorySelect" class="form-label">Categoria</label>
+                    <select id="blogCategorySelect" class="form-select"></select>
+                  </div>
+                  <div class="form-group">
+                    <label for="blogTagsInput" class="form-label">Tags (separadas por vírgula)</label>
+                    <input type="text" id="blogTagsInput" class="form-input" placeholder="Google Maps, SEO Local, Reviews">
+                  </div>
+                </div>
+
+                <div class="portal-ws-card">
+                  <h3 class="ws-card-title">Imagem Destacada (Auto-WebP)</h3>
+                  <div id="blogFeaturedPreview" class="blog-featured-preview" style="display:none;"></div>
+                  <div class="form-group">
+                    <label for="blogFeaturedFile" class="form-label">Enviar Imagem</label>
+                    <input type="file" id="blogFeaturedFile" class="form-input form-file-input" accept="image/*">
+                  </div>
+                  <div class="form-group">
+                    <label for="blogFeaturedUrlInput" class="form-label">Ou cole a URL</label>
+                    <input type="url" id="blogFeaturedUrlInput" class="form-input" placeholder="https://...">
+                  </div>
+                  <div class="form-group">
+                    <label for="blogFeaturedAltInput" class="form-label">Alt Text (SEO obrigatório)</label>
+                    <input type="text" id="blogFeaturedAltInput" class="form-input" placeholder="Descreva a imagem para Google e leitores">
+                  </div>
+                  <div class="form-group">
+                    <label for="blogFeaturedCaptionInput" class="form-label">Legenda (opcional)</label>
+                    <input type="text" id="blogFeaturedCaptionInput" class="form-input" placeholder="Legenda abaixo da capa">
+                  </div>
+                </div>
+
+                <div class="portal-ws-card">
+                  <h3 class="ws-card-title">Autoria (E-E-A-T)</h3>
+                  <div class="form-group">
+                    <label for="blogAuthorNameInput" class="form-label">Autor</label>
+                    <input type="text" id="blogAuthorNameInput" class="form-input" value="André Sugai">
+                  </div>
+                  <div class="form-group">
+                    <label for="blogAuthorRoleInput" class="form-label">Cargo</label>
+                    <input type="text" id="blogAuthorRoleInput" class="form-input" value="Especialista em Presença Digital Local • Orbee360">
+                  </div>
+                  <div class="form-group">
+                    <label for="blogAuthorBioInput" class="form-label">Minibio</label>
+                    <textarea id="blogAuthorBioInput" class="form-textarea" rows="3">Especialista em posicionamento no Google, Google Meu Negócio, SEO Local e sites de alta conversão para negócios locais.</textarea>
+                  </div>
+                </div>
+              </aside>
+            </form>
+          </div>
+        </section>
+
+        <!-- CLIENT VIEW 1: Resumo (Números Grandes + Últimos Relatórios + Plano) -->
+        <section id="viewClientHome" class="dashboard-view client-portal-section" style="display: none;">
+          <div class="client-welcome-header">
+            <div>
+              <div class="view-tag-chip client-portal-chip">
+                <span class="view-tag-dot"></span>
+                Portal do Cliente
+              </div>
+              <h2 class="client-welcome-title" id="clientWelcomeTitle">Olá!</h2>
+              <p class="view-subtitle" id="clientWelcomeSub">Acompanhe os resultados, serviços contratados e relatórios mensais da sua empresa.</p>
+            </div>
+            <a href="https://wa.me/5511995313856" target="_blank" rel="noopener noreferrer" class="btn-client-wa-support" id="clientSupportHeaderBtn" data-track="support-header" data-track-type="click_support" data-track-label="Clicou em Falar com Especialista (WhatsApp)">
+              Falar com Especialista
+            </a>
+          </div>
+
+          <!-- Big Numbers KPI Grid -->
+          <div class="client-kpi-grid" id="clientKpiGrid">
+            <!-- Rendered dynamically -->
+          </div>
+
+          <!-- Bottom 2-column Summary -->
+          <div class="client-home-split">
+            <div class="client-panel">
+              <div class="client-panel-head">
+                <h3>Últimos Relatórios em PDF</h3>
+                <button type="button" class="btn-text-link" id="btnClientGoReports" data-track="home-go-reports" data-track-label="Clicou em Ver todos os relatórios (Resumo)">Ver todos →</button>
+              </div>
+              <div class="client-mini-reports" id="clientHomeReportsList">
+                <!-- Rendered dynamically -->
+              </div>
+            </div>
+
+            <div class="client-panel">
+              <div class="client-panel-head">
+                <h3>Plano &amp; Pagamento</h3>
+                <button type="button" class="btn-text-link" id="btnClientGoBilling" data-track="home-go-billing" data-track-label="Clicou em Detalhes do pagamento (Resumo)">Detalhes →</button>
+              </div>
+              <div class="client-home-billing" id="clientHomeBillingSummary">
+                <!-- Rendered dynamically -->
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- CLIENT VIEW 2: Meus Serviços Contratados -->
+        <section id="viewClientServices" class="dashboard-view client-portal-section" style="display: none;">
+          <div class="portal-section-header">
+            <div class="portal-title-group">
+              <div class="view-tag-chip client-portal-chip">
+                <span class="view-tag-dot"></span>
+                Escopo Ativo
+              </div>
+              <h2 class="view-main-title">Meus Serviços Contratados</h2>
+              <p class="view-subtitle">Soluções da Orbee 360 ativas e em andamento para a sua empresa.</p>
+            </div>
+          </div>
+          <div class="client-services-grid" id="clientServicesGrid"></div>
+        </section>
+
+        <!-- CLIENT VIEW 3: Relatórios Mensais em PDF -->
+        <section id="viewClientReports" class="dashboard-view client-portal-section" style="display: none;">
+          <div class="portal-section-header">
+            <div class="portal-title-group">
+              <div class="view-tag-chip client-portal-chip">
+                <span class="view-tag-dot"></span>
+                Histórico Mensal
+              </div>
+              <h2 class="view-main-title">Relatórios Mensais em PDF</h2>
+              <p class="view-subtitle">Visualize ou baixe seus relatórios enviados pela equipe Orbee 360 quando quiser.</p>
+            </div>
+          </div>
+          <div class="client-reports-grid" id="clientReportsGrid"></div>
+        </section>
+
+        <!-- CLIENT VIEW 4: Pagamentos & Plano -->
+        <section id="viewClientBilling" class="dashboard-view client-portal-section" style="display: none;">
+          <div class="portal-section-header">
+            <div class="portal-title-group">
+              <div class="view-tag-chip client-portal-chip">
+                <span class="view-tag-dot"></span>
+                Financeiro
+              </div>
+              <h2 class="view-main-title">Pagamentos &amp; Condições</h2>
+              <p class="view-subtitle">Confira o valor, vencimento, forma de pagamento e status da sua assinatura.</p>
+            </div>
+          </div>
+          <div class="client-billing-grid" id="clientBillingGrid"></div>
+        </section>
+      </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="dashboard-footer">
+      <div class="footer-container">
+        <p class="footer-copy">&copy; <span id="currentYear"></span> Orbee 360. Todos os direitos reservados. &bull; <a href="../politica-de-privacidade.html" target="_blank" rel="noopener noreferrer" class="footer-lgpd-link">Privacidade &amp; LGPD</a></p>
+        <p class="footer-attribution">
+          Dados meteorológicos obtidos em tempo real via 
+          <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo</a>.
+        </p>
+      </div>
+    </footer>
+  </div>
+</div>
+
+<!-- Template Modal (Create / Edit) -->
+<div class="template-modal-backdrop" id="templateModalBackdrop" style="display: none;" aria-hidden="true">
+  <div class="template-modal-card glass-panel" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-header">
+      <h3 class="modal-title" id="modalTitle">Novo Template de Texto</h3>
+      <button class="modal-close-btn" id="modalCloseBtn" aria-label="Fechar modal">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+    <form class="template-form" id="templateForm">
+      <input type="hidden" id="templateIdInput" value="">
+      
+      <div class="form-row">
+        <div class="form-group flex-2">
+          <label for="templateTitleInput" class="form-label">Título do Template</label>
+          <input type="text" id="templateTitleInput" class="form-input" placeholder="Ex: Apresentação de Redesign sem Preço" required>
+        </div>
+        <div class="form-group flex-1">
+          <label for="templateChannelSelect" class="form-label">Canal</label>
+          <select id="templateChannelSelect" class="form-select">
+            <option value="WhatsApp">WhatsApp</option>
+            <option value="E-mail">E-mail</option>
+            <option value="Instagram">Instagram</option>
+            <option value="Follow-up">Follow-up</option>
+            <option value="Geral">Geral</option>
+          </select>
+        </div>
+        <div class="form-group flex-1">
+          <label for="templateCategorySelect" class="form-label">Categoria</label>
+          <select id="templateCategorySelect" class="form-select">
+            <option value="Primeiro Contato">Primeiro Contato</option>
+            <option value="Apresentação Site">Apresentação Site</option>
+            <option value="Follow-up">Follow-up</option>
+            <option value="Fechamento">Fechamento</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <div class="label-with-hint">
+          <label for="templateBodyInput" class="form-label">Texto da Abordagem</label>
+          <span class="variables-hint">Variáveis: <code>{nome}</code> <code>{empresa}</code> <code>{cidade}</code> <code>{link_site}</code></span>
+        </div>
+        <textarea id="templateBodyInput" class="form-textarea" rows="8" placeholder="Escreva a mensagem aqui..." required></textarea>
+      </div>
+
+      <div class="modal-actions">
+        <button type="button" class="btn-cancel" id="btnCancelModal">Cancelar</button>
+        <button type="submit" class="btn-save" id="btnSaveTemplate">Salvar Template</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Important Link Modal (Create / Edit) -->
+<div class="link-modal-backdrop" id="linkModalBackdrop" style="display: none;" aria-hidden="true">
+  <div class="link-modal-card glass-panel" role="dialog" aria-modal="true" aria-labelledby="linkModalTitle">
+    <div class="modal-header">
+      <h3 class="modal-title" id="linkModalTitle">Novo Link Importante</h3>
+      <button class="modal-close-btn" id="linkModalCloseBtn" aria-label="Fechar modal">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+    <form class="link-form" id="linkForm">
+      <input type="hidden" id="linkIdInput" value="">
+      
+      <div class="form-row">
+        <div class="form-group flex-2">
+          <label for="linkTitleInput" class="form-label">Título do Link / Ferramenta *</label>
+          <input type="text" id="linkTitleInput" class="form-input" placeholder="Ex: Supabase Dashboard" required>
+        </div>
+        <div class="form-group flex-1">
+          <label for="linkCategorySelect" class="form-label">Categoria *</label>
+          <select id="linkCategorySelect" class="form-select" required>
+            <option value="Ferramentas & IA">Ferramentas & IA</option>
+            <option value="Hospedagem & Deploy">Hospedagem & Deploy</option>
+            <option value="Prospecção & Vendas">Prospecção & Vendas</option>
+            <option value="Design & Inspiração">Design & Inspiração</option>
+            <option value="Documentação & APIs">Documentação & APIs</option>
+            <option value="Utilitários">Utilitários</option>
+            <option value="Outro">Outro...</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-row" id="customCategoryRow" style="display: none;">
+        <div class="form-group flex-1">
+          <label for="linkCustomCategoryInput" class="form-label">Nome da Nova Categoria</label>
+          <input type="text" id="linkCustomCategoryInput" class="form-input" placeholder="Ex: Finanças & Faturamento">
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group flex-2">
+          <label for="linkUrlInput" class="form-label">Endereço Web (URL) *</label>
+          <input type="url" id="linkUrlInput" class="form-input" placeholder="https://..." required>
+        </div>
+        <div class="form-group flex-1">
+          <label for="linkIconInput" class="form-label">Ícone / Emoji (Opcional)</label>
+          <input type="text" id="linkIconInput" class="form-input" placeholder="Ex: ⚡, 🌐, 🚀, ou deixe vazio para favicon">
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="linkDescriptionInput" class="form-label">Descrição / Utilidade do Link</label>
+        <textarea id="linkDescriptionInput" class="form-textarea" rows="3" placeholder="Para que serve este link, anotações de acesso ou dicas úteis..."></textarea>
+      </div>
+
+      <div class="modal-actions">
+        <button type="button" class="btn-cancel" id="btnCancelLinkModal">Cancelar</button>
+        <button type="submit" class="btn-save" id="btnSaveLink">Salvar Link</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Client Modal (Create / Edit) -->
+<div class="client-modal-backdrop" id="clientModalBackdrop" style="display: none;" aria-hidden="true">
+  <div class="client-modal-card glass-panel" role="dialog" aria-modal="true" aria-labelledby="clientModalTitle">
+    <div class="modal-header">
+      <h3 class="modal-title" id="clientModalTitle">Cadastrar Novo Cliente</h3>
+      <button class="modal-close-btn" id="clientModalCloseBtn" aria-label="Fechar modal">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+    <form class="client-form" id="clientForm">
+      <input type="hidden" id="clientIdInput" value="">
+      
+      <div class="form-row">
+        <div class="form-group flex-2">
+          <label for="clientNameInput" class="form-label">Nome do Cliente / Empresa *</label>
+          <input type="text" id="clientNameInput" class="form-input" placeholder="Ex: Dra. Juliana Costa - Odontologia Avançada" required>
+        </div>
+        <div class="form-group flex-1">
+          <label for="clientJoinDateInput" class="form-label">Data de Adesão *</label>
+          <input type="date" id="clientJoinDateInput" class="form-input" required>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group flex-2">
+          <label for="clientServiceSelect" class="form-label">Serviço Prestado *</label>
+          <select id="clientServiceSelect" class="form-select" required>
+            <option value="Redesign de Site & SEO">Redesign de Site & SEO</option>
+            <option value="Criação de Site Institucional">Criação de Site Institucional</option>
+            <option value="Landing Page de Alta Conversão">Landing Page de Alta Conversão</option>
+            <option value="Manutenção & Hospedagem">Manutenção & Hospedagem</option>
+            <option value="Otimização de SEO / Performance">Otimização de SEO / Performance</option>
+            <option value="Consultoria Digital & Tráfego">Consultoria Digital & Tráfego</option>
+            <option value="Outro">Outro...</option>
+          </select>
+        </div>
+        <div class="form-group flex-1">
+          <label for="clientStatusSelect" class="form-label">Status do Cliente *</label>
+          <select id="clientStatusSelect" class="form-select" required>
+            <option value="ativo">🟢 Ativo</option>
+            <option value="em_andamento">🟡 Em Andamento</option>
+            <option value="concluido">🔵 Concluído</option>
+            <option value="pausado">⏸️ Pausado</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-row" id="customClientServiceRow" style="display: none;">
+        <div class="form-group flex-1">
+          <label for="clientCustomServiceInput" class="form-label">Especifique o Serviço Prestado</label>
+          <input type="text" id="clientCustomServiceInput" class="form-input" placeholder="Ex: Gestão de Mídias & Tráfego Pago">
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group flex-1">
+          <label for="clientContactInput" class="form-label">WhatsApp / Telefone de Contato</label>
+          <input type="text" id="clientContactInput" class="form-input" placeholder="(11) 98765-4321">
+        </div>
+        <div class="form-group flex-1">
+          <label for="clientValueInput" class="form-label">Valor do Contrato / Mensalidade (R$)</label>
+          <input type="number" id="clientValueInput" class="form-input" placeholder="0.00" min="0" step="50">
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="clientNotesInput" class="form-label">Observações / Detalhes do Projeto</label>
+        <textarea id="clientNotesInput" class="form-textarea" rows="3" placeholder="Informações de acesso, escopo contratado, data de renovação..."></textarea>
+      </div>
+
+      <div class="modal-actions">
+        <button type="button" class="btn-cancel" id="btnCancelClientModal">Cancelar</button>
+        <button type="submit" class="btn-save" id="btnSaveClient">Salvar Cliente</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- PORTAL USER MODAL (Create / Edit Profile, Services, Billing & KPIs) -->
+<div class="client-modal-backdrop" id="portalUserModalBackdrop" style="display: none;" aria-hidden="true">
+  <div class="client-modal-card glass-panel portal-modal-lg" role="dialog" aria-modal="true" aria-labelledby="portalUserModalTitle">
+    <div class="modal-header">
+      <h3 class="modal-title" id="portalUserModalTitle">Novo Acesso Cliente</h3>
+      <button type="button" class="modal-close-btn" id="portalUserModalCloseBtn" aria-label="Fechar modal">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+    <form class="client-form" id="portalUserForm">
+      <input type="hidden" id="puUserIdInput" value="">
+
+      <div class="form-row">
+        <div class="form-group flex-2">
+          <label for="puCompanyInput" class="form-label">Nome da Empresa / Cliente *</label>
+          <input type="text" id="puCompanyInput" class="form-input" placeholder="Ex: Mr. Cheesecake" required>
+        </div>
+        <div class="form-group flex-1">
+          <label for="puStatusSelect" class="form-label">Status</label>
+          <select id="puStatusSelect" class="form-select">
+            <option value="ativo">Ativo</option>
+            <option value="em_andamento">Em Andamento</option>
+            <option value="concluido">Concluído</option>
+            <option value="pausado">Pausado</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-row" id="puAuthFieldsRow">
+        <div class="form-group flex-1">
+          <label for="puEmailInput" class="form-label">E-mail de Login *</label>
+          <input type="email" id="puEmailInput" class="form-input" placeholder="cliente@orbee360.com.br">
+        </div>
+        <div class="form-group flex-1">
+          <label for="puPasswordInput" class="form-label">Senha Inicial *</label>
+          <input type="text" id="puPasswordInput" class="form-input" placeholder="Mín. 6 caracteres">
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group flex-1">
+          <label for="puContactInput" class="form-label">WhatsApp / Contato</label>
+          <input type="text" id="puContactInput" class="form-input" placeholder="(11) 99999-9999">
+        </div>
+        <div class="form-group flex-1">
+          <label for="puJoinDateInput" class="form-label">Data de Adesão</label>
+          <input type="date" id="puJoinDateInput" class="form-input">
+        </div>
+      </div>
+
+      <div class="portal-form-divider">Pagamento &amp; Plano</div>
+      <div class="form-row">
+        <div class="form-group flex-1">
+          <label for="puMonthlyValueInput" class="form-label">Valor Mensal (R$)</label>
+          <input type="number" id="puMonthlyValueInput" class="form-input" min="0" step="10" placeholder="1290">
+        </div>
+        <div class="form-group flex-1">
+          <label for="puPaymentDayInput" class="form-label">Dia do Pagamento</label>
+          <input type="number" id="puPaymentDayInput" class="form-input" min="1" max="31" placeholder="10">
+        </div>
+        <div class="form-group flex-1">
+          <label for="puNextPaymentInput" class="form-label">Próximo Vencimento</label>
+          <input type="date" id="puNextPaymentInput" class="form-input">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group flex-1">
+          <label for="puPaymentMethodSelect" class="form-label">Forma de Pagamento</label>
+          <select id="puPaymentMethodSelect" class="form-select">
+            <option value="Pix">Pix</option>
+            <option value="Boleto">Boleto</option>
+            <option value="Cartão de Crédito">Cartão de Crédito</option>
+            <option value="Transferência">Transferência Bancária</option>
+          </select>
+        </div>
+        <div class="form-group flex-1">
+          <label for="puPaymentStatusSelect" class="form-label">Status do Pagamento</label>
+          <select id="puPaymentStatusSelect" class="form-select">
+            <option value="em_dia">Em dia</option>
+            <option value="pendente">Pendente</option>
+            <option value="atrasado">Atrasado</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="portal-form-divider">
+        <span>Serviços Contratados</span>
+        <button type="button" class="btn-chip-add" id="btnAddServiceRow">+ Adicionar Serviço</button>
+      </div>
+      <div class="portal-dynamic-list" id="puServicesList"></div>
+
+      <div class="portal-form-divider">
+        <span>Resumo em Números Grandes (Home do Cliente)</span>
+        <button type="button" class="btn-chip-add" id="btnAddMetricRow">+ Adicionar Métrica</button>
+      </div>
+      <div class="portal-dynamic-list" id="puMetricsList"></div>
+
+      <div class="form-group">
+        <label for="puNotesInput" class="form-label">Observações Internas (somente Master)</label>
+        <textarea id="puNotesInput" class="form-textarea" rows="2" placeholder="Notas visíveis apenas na sua conta Master..."></textarea>
+      </div>
+
+      <div class="modal-actions">
+        <button type="button" class="btn-cancel" id="btnCancelPortalUserModal">Cancelar</button>
+        <button type="submit" class="btn-save" id="btnSavePortalUser">Salvar Acesso</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- PORTAL CREDENTIALS MODAL (View & Edit Login / Password) -->
+<div class="client-modal-backdrop" id="portalCredsModalBackdrop" style="display: none;" aria-hidden="true">
+  <div class="client-modal-card glass-panel" role="dialog" aria-modal="true" aria-labelledby="portalCredsModalTitle">
+    <div class="modal-header">
+      <h3 class="modal-title" id="portalCredsModalTitle">Alterar Login &amp; Senha</h3>
+      <button type="button" class="modal-close-btn" id="portalCredsModalCloseBtn" aria-label="Fechar modal">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+    <form class="client-form" id="portalCredsForm">
+      <input type="hidden" id="pcUserIdInput" value="">
+      <p class="portal-modal-note">Editando credenciais de <strong id="pcCompanyLabel">—</strong>. A alteração atualiza imediatamente o login real e o cofre exclusivo do Master.</p>
+
+      <div class="form-group">
+        <label for="pcEmailInput" class="form-label">E-mail de Login *</label>
+        <input type="email" id="pcEmailInput" class="form-input" required>
+      </div>
+      <div class="form-group">
+        <div class="label-with-hint">
+          <label for="pcPasswordInput" class="form-label">Nova Senha (ou atual)</label>
+          <button type="button" class="btn-text-link" id="btnGeneratePassword">Gerar senha forte</button>
+        </div>
+        <input type="text" id="pcPasswordInput" class="form-input" placeholder="Mínimo 6 caracteres" minlength="6" required>
+      </div>
+
+      <div class="modal-actions">
+        <button type="button" class="btn-secondary-outline" id="btnCopyCredsFromModal">Copiar para WhatsApp</button>
+        <button type="button" class="btn-cancel" id="btnCancelCredsModal">Cancelar</button>
+        <button type="submit" class="btn-save" id="btnSaveCreds">Atualizar Credenciais</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- PORTAL REPORTS MODAL (Upload & Manage Monthly PDFs) -->
+<div class="client-modal-backdrop" id="portalReportsModalBackdrop" style="display: none;" aria-hidden="true">
+  <div class="client-modal-card glass-panel portal-modal-lg" role="dialog" aria-modal="true" aria-labelledby="portalReportsModalTitle">
+    <div class="modal-header">
+      <h3 class="modal-title" id="portalReportsModalTitle">Relatórios Mensais (PDF)</h3>
+      <button type="button" class="modal-close-btn" id="portalReportsModalCloseBtn" aria-label="Fechar modal">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+
+    <form class="client-form portal-upload-form" id="portalReportUploadForm">
+      <input type="hidden" id="prClientUserIdInput" value="">
+      <p class="portal-modal-note">Enviando PDFs para <strong id="prCompanyLabel">—</strong>. Apenas esse cliente e você (Master) têm acesso aos arquivos.</p>
+
+      <div class="form-row">
+        <div class="form-group flex-2">
+          <label for="prTitleInput" class="form-label">Título do Relatório *</label>
+          <input type="text" id="prTitleInput" class="form-input" placeholder="Ex: Relatório Mensal — Google Meu Negócio" required>
+        </div>
+        <div class="form-group flex-1">
+          <label for="prMonthInput" class="form-label">Mês de Referência *</label>
+          <input type="text" id="prMonthInput" class="form-input" placeholder="Ex: Dezembro/2026" required>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group flex-2">
+          <label for="prSummaryInput" class="form-label">Resumo curto (opcional)</label>
+          <input type="text" id="prSummaryInput" class="form-input" placeholder="Ex: Crescimento de 24% nas visualizações e 64 avaliações respondidas.">
+        </div>
+        <div class="form-group flex-1">
+          <label for="prFileInput" class="form-label">Arquivo PDF (máx. 20 MB) *</label>
+          <input type="file" id="prFileInput" class="form-input form-file-input" accept="application/pdf,.pdf" required>
+        </div>
+      </div>
+
+      <div class="modal-actions">
+        <button type="submit" class="btn-save" id="btnUploadReport">Enviar PDF</button>
+      </div>
+    </form>
+
+    <div class="portal-form-divider">Relatórios Enviados</div>
+    <div class="portal-reports-manage-list" id="prManageList">
+      <!-- Rendered dynamically -->
+    </div>
+  </div>
+</div>
+
+<!-- BLOG CATEGORIES MODAL -->
+<div class="client-modal-backdrop" id="blogCategoriesModal" style="display: none;" aria-hidden="true">
+  <div class="client-modal-card glass-panel" role="dialog" aria-modal="true" aria-labelledby="blogCatsModalTitle">
+    <div class="modal-header">
+      <h3 class="modal-title" id="blogCatsModalTitle">Gerenciar Categorias do Blog</h3>
+      <button type="button" class="modal-close-btn" id="blogCatsModalClose" aria-label="Fechar modal">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+    <form class="client-form" id="blogNewCatForm">
+      <div class="form-row">
+        <div class="form-group flex-2">
+          <label for="blogNewCatName" class="form-label">Nova Categoria *</label>
+          <input type="text" id="blogNewCatName" class="form-input" placeholder="Ex: Tráfego Pago Local" required>
+        </div>
+        <div class="form-group flex-1" style="justify-content:flex-end;">
+          <button type="submit" class="btn-primary-action btn-sm" style="margin-top:auto;">Adicionar</button>
+        </div>
+      </div>
+    </form>
+    <div class="portal-reports-manage-list" id="blogCatsManageList"></div>
+  </div>
+</div>
+
+<!-- Supabase Client & SDK -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script src="../supabaseClient.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
