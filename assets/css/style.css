@@ -354,7 +354,7 @@ h1, h2, h3, h4, h5 { font-family: var(--font-head); font-weight: 500; line-heigh
 .client-scene:not(.physics) .capsule { position: relative; }
 
 /* ---------- CTA ---------- */
-.cta { position: relative; overflow: visible; padding: clamp(80px, 10vw, 180px) 0; text-align: center; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+.cta { position: relative; overflow: visible; padding: clamp(80px, 10vw, 180px) 0; text-align: center; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); scroll-margin-top: 90px; }
 .cta-bg { position: absolute; inset: 0; background: radial-gradient(ellipse at center, rgba(212,255,63,0.14), transparent 60%); pointer-events: none; }
 .cta-title {
   position: relative;
@@ -2987,6 +2987,108 @@ dialog#modalDiagnostico .dialog-card {
   color: var(--muted);
   margin: 0;
   max-width: 600px;
+}
+
+/* ---------- Formas de Contato dentro da Seção #contato (.cta) ---------- */
+.cta-contact-wrap {
+  position: relative;
+  z-index: 1;
+  margin-top: clamp(32px, 4vw, 56px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+}
+.cta-contact-grid {
+  width: 100%;
+  max-width: 1040px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+.cta-contact-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 6px;
+  padding: 24px 20px;
+  border-radius: 18px;
+  border: 1px solid var(--border);
+  background: var(--bg-2);
+  color: var(--text);
+  transition: border-color 0.22s ease, transform 0.22s ease;
+}
+a.cta-contact-card:hover {
+  border-color: var(--accent);
+  transform: translateY(-3px);
+}
+.cta-contact-label {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.cta-contact-value {
+  font-family: var(--font-head);
+  font-size: clamp(16px, 1.4vw, 20px);
+  font-weight: 600;
+  color: var(--text);
+  word-break: break-word;
+}
+.cta-contact-sub {
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.45;
+}
+.cta-contact-bottom {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 14px 20px;
+}
+.cta-social-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+.cta-social-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 18px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--bg-2);
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 600;
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+.cta-social-pill:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+@media (max-width: 767px) {
+  .cta-contact-grid {
+    grid-template-columns: 1fr;
+  }
+}
+html[data-a11y-contrast="high-dark"] .cta-contact-card,
+html[data-a11y-contrast="high-dark"] .cta-social-pill {
+  background: #0a0a0a !important;
+  border-color: #ffffff !important;
+}
+html[data-a11y-contrast="high-light"] .cta-contact-card,
+html[data-a11y-contrast="high-light"] .cta-social-pill {
+  background: #ffffff !important;
+  color: #000000 !important;
+  border-color: #000000 !important;
 }
 
 

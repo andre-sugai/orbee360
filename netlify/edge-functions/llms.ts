@@ -41,6 +41,7 @@ export default async () => {
 - E-mail: contato@orbee360.com.br
 - WhatsApp: +55 11 99531-3856
 - Instagram: https://www.instagram.com/orbee360
+- Facebook: https://www.facebook.com/orbee360?locale=pt_BR
 - LinkedIn: https://www.linkedin.com/company/orbee-360/
 
 ## Área Atendida
