@@ -506,6 +506,7 @@ function initDashboardTabs(role = 'master') {
   const viewPortalUsers = document.getElementById('viewPortalUsers');
   const viewPortalLogs = document.getElementById('viewPortalLogs');
   const viewPortalBlog = document.getElementById('viewPortalBlog');
+  const viewPortalToolLeads = document.getElementById('viewPortalToolLeads');
   const viewClientHome = document.getElementById('viewClientHome');
   const viewClientServices = document.getElementById('viewClientServices');
   const viewClientReports = document.getElementById('viewClientReports');
@@ -519,6 +520,7 @@ function initDashboardTabs(role = 'master') {
   const navLinkPortalUsers = document.getElementById('navLinkPortalUsers');
   const navLinkPortalLogs = document.getElementById('navLinkPortalLogs');
   const navLinkPortalBlog = document.getElementById('navLinkPortalBlog');
+  const navLinkPortalToolLeads = document.getElementById('navLinkPortalToolLeads');
   const navLinkClientHome = document.getElementById('navLinkClientHome');
   const navLinkClientServices = document.getElementById('navLinkClientServices');
   const navLinkClientReports = document.getElementById('navLinkClientReports');
@@ -530,13 +532,13 @@ function initDashboardTabs(role = 'master') {
 
   const allViews = [
     weatherHeroSection, forecastSection, templatesSection,
-    viewClients, viewLinks, viewPortalUsers, viewPortalLogs, viewPortalBlog,
+    viewClients, viewLinks, viewPortalUsers, viewPortalLogs, viewPortalBlog, viewPortalToolLeads,
     viewClientHome, viewClientServices, viewClientReports, viewClientBilling
   ].filter(Boolean);
 
   const allNavLinks = [
     navLinkOverview, navLinkForecast, navLinkTemplates,
-    navLinkClients, navLinkLinks, navLinkPortalUsers, navLinkPortalLogs, navLinkPortalBlog,
+    navLinkClients, navLinkLinks, navLinkPortalUsers, navLinkPortalLogs, navLinkPortalBlog, navLinkPortalToolLeads,
     navLinkClientHome, navLinkClientServices, navLinkClientReports, navLinkClientBilling
   ].filter(Boolean);
 
@@ -571,6 +573,7 @@ function initDashboardTabs(role = 'master') {
       'portal-users': { el: viewPortalUsers, nav: navLinkPortalUsers, title: 'Portal dos Clientes', hash: '#portal-users' },
       'portal-logs': { el: viewPortalLogs, nav: navLinkPortalLogs, title: 'Log de Atividades', hash: '#portal-logs' },
       'portal-blog': { el: viewPortalBlog, nav: navLinkPortalBlog, title: 'Blog / Publicações', hash: '#portal-blog' },
+      'portal-tool-leads': { el: viewPortalToolLeads, nav: navLinkPortalToolLeads, title: 'Leads Ferramentas', hash: '#portal-tool-leads' },
       'client-home': { el: viewClientHome, nav: navLinkClientHome, title: 'Resumo', hash: '#client-home' },
       'client-services': { el: viewClientServices, nav: navLinkClientServices, title: 'Meus Serviços', hash: '#client-services' },
       'client-reports': { el: viewClientReports, nav: navLinkClientReports, title: 'Relatórios PDF', hash: '#client-reports' },
@@ -588,6 +591,9 @@ function initDashboardTabs(role = 'master') {
     }
     if (tabName === 'portal-blog' && window.refreshPortalBlog) {
       window.refreshPortalBlog();
+    }
+    if (tabName === 'portal-tool-leads' && window.refreshPortalToolLeads) {
+      window.refreshPortalToolLeads();
     }
 
     if (isClientView && window.OrbeeTracker && window.OrbeeTracker.canTrack()) {
@@ -611,6 +617,7 @@ function initDashboardTabs(role = 'master') {
   bindNav(navLinkPortalUsers, 'portal-users');
   bindNav(navLinkPortalLogs, 'portal-logs');
   bindNav(navLinkPortalBlog, 'portal-blog');
+  bindNav(navLinkPortalToolLeads, 'portal-tool-leads');
   bindNav(navLinkClientHome, 'client-home');
   bindNav(navLinkClientServices, 'client-services');
   bindNav(navLinkClientReports, 'client-reports');
@@ -631,7 +638,7 @@ function initDashboardTabs(role = 'master') {
 
   const validHashTab = () => {
     const h = window.location.hash.replace('#', '');
-    const masterTabs = ['overview', 'forecast', 'templates', 'clients', 'links', 'portal-users', 'portal-logs', 'portal-blog'];
+    const masterTabs = ['overview', 'forecast', 'templates', 'clients', 'links', 'portal-users', 'portal-logs', 'portal-blog', 'portal-tool-leads'];
     const clientTabs = ['client-home', 'client-services', 'client-reports', 'client-billing'];
     const activeRole = window.__portalCurrentRole || role;
     if (activeRole === 'client') {
@@ -3250,6 +3257,7 @@ async function bootPortalForProfile(profile, options = {}) {
       initPortalUsersManager();
       initPortalLogsManager();
       initPortalBlogManager();
+      initPortalToolLeadsManager();
     } else if (window.refreshPortalUsersList) {
       window.refreshPortalUsersList();
     }
@@ -4726,7 +4734,7 @@ function initPortalBlogManager() {
     const firstParagraph = plain.slice(0, 320).toLowerCase();
     const hasH2 = /<h2[\s>]/i.test(html);
     const hasKwH2 = kw ? Array.from(html.matchAll(/<h2[^>]*>([\s\S]*?)<\/h2>/gi)).some(m => m[1].toLowerCase().includes(kw)) : false;
-    const hasInternalLink = /orbee360\.com\.br|google-meu-negocio\.html|sites-alta-conversao\.html|seo-local\.html|reputacao-avaliacoes\.html|tour-virtual-360\.html/i.test(html) || Boolean(relatedServiceSelect.value);
+    const hasInternalLink = /orbee360\.com\.br|google-meu-negocio\.html|sites-alta-conversao\.html|seo-local\.html|gestao-de-avaliacoes\.html|tour-virtual-360\.html/i.test(html) || Boolean(relatedServiceSelect.value);
     const imgsInHtml = Array.from(html.matchAll(/<img[^>]*>/gi)).map(m => m[0]);
     const allImgsHaveAlt = imgsInHtml.every(tag => /alt="[^"]+"/i.test(tag)) && (!featuredUrlInput.value.trim() || Boolean(featuredAltInput.value.trim()));
 
@@ -5195,6 +5203,206 @@ function initPortalBlogManager() {
       }
     });
   }
+}
+
+/* ==========================================================================
+   MASTER MODULE: Leads das Ferramentas Gratuitas (SEO & Perfil no Google)
+   ========================================================================== */
+function initPortalToolLeadsManager() {
+  const listEl = document.getElementById('portalToolLeadsList');
+  const emptyEl = document.getElementById('portalToolLeadsEmpty');
+  const typeFilter = document.getElementById('toolLeadsTypeFilter');
+  const statusFilter = document.getElementById('toolLeadsStatusFilter');
+  const searchInput = document.getElementById('toolLeadsSearchInput');
+  const btnRefresh = document.getElementById('btnRefreshToolLeads');
+  const btnExport = document.getElementById('btnExportToolLeadsCsv');
+  const statTotal = document.getElementById('toolLeadsStatTotal');
+  const statSeo = document.getElementById('toolLeadsStatSeo');
+  const statGmn = document.getElementById('toolLeadsStatGmn');
+  const statAvg = document.getElementById('toolLeadsStatAvg');
+  if (!listEl || !window.OrbeeSupabase) return;
+
+  let leadsCache = [];
+
+  const esc = (v) => String(v ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+
+  const formatDt = (iso) => {
+    try {
+      return new Intl.DateTimeFormat('pt-BR', {
+        day: '2-digit', month: '2-digit', year: 'numeric',
+        hour: '2-digit', minute: '2-digit'
+      }).format(new Date(iso));
+    } catch (_) {
+      return '';
+    }
+  };
+
+  function renderLeads() {
+    const t = typeFilter ? typeFilter.value : 'all';
+    const st = statusFilter ? statusFilter.value : 'all';
+    const term = (searchInput ? searchInput.value : '').trim().toLowerCase();
+
+    const filtered = leadsCache.filter((item) => {
+      if (t !== 'all' && item.tool_type !== t) return false;
+      if (st !== 'all' && item.status !== st) return false;
+      if (term) {
+        const hay = `${item.email || ''} ${item.business_name || ''} ${item.target_url || ''} ${item.summary || ''} ${item.whatsapp || ''}`.toLowerCase();
+        if (!hay.includes(term)) return false;
+      }
+      return true;
+    });
+
+    if (statTotal) statTotal.textContent = String(leadsCache.length);
+    if (statSeo) statSeo.textContent = String(leadsCache.filter(x => x.tool_type === 'seo_audit').length);
+    if (statGmn) statGmn.textContent = String(leadsCache.filter(x => x.tool_type === 'gmn_score').length);
+    if (statAvg) {
+      if (leadsCache.length === 0) statAvg.textContent = '—';
+      else {
+        const avg = Math.round(leadsCache.reduce((s, x) => s + (Number(x.score) || 0), 0) / leadsCache.length);
+        statAvg.textContent = `${avg}/100`;
+      }
+    }
+
+    if (filtered.length === 0) {
+      listEl.innerHTML = '';
+      if (emptyEl) emptyEl.style.display = 'block';
+      return;
+    }
+    if (emptyEl) emptyEl.style.display = 'none';
+
+    listEl.innerHTML = filtered.map((lead) => {
+      const score = Number(lead.score) || 0;
+      const scoreCls = score >= 75 ? 'good' : score >= 50 ? 'warn' : 'bad';
+      const toolLabel = lead.tool_type === 'seo_audit' ? 'Análise de SEO' : 'Perfil no Google';
+      const digits = String(lead.whatsapp || '').replace(/\D/g, '');
+      const waHref = digits.length >= 10
+        ? `https://wa.me/55${digits.startsWith('55') ? digits.slice(2) : digits}?text=${encodeURIComponent(`Olá! Vi que você realizou a ${toolLabel} gratuita no site da Orbee360 (nota ${score}/100). Posso te ajudar com os próximos passos?`)}`
+        : '';
+
+      const detailItems = lead.tool_type === 'seo_audit'
+        ? (Array.isArray(lead.details?.checks) ? lead.details.checks : [])
+        : (Array.isArray(lead.details?.items) ? lead.details.items : []);
+
+      return `
+        <div class="tool-lead-card" data-lead-id="${esc(lead.id)}">
+          <div class="tool-lead-top">
+            <div class="tool-lead-main">
+              <div class="tool-lead-title">
+                <span>${esc(lead.business_name || lead.target_url || lead.email)}</span>
+                <span class="portal-meta-pill">${esc(toolLabel)}</span>
+                <span class="tool-lead-score ${scoreCls}">${score}/100</span>
+              </div>
+              <div class="tool-lead-meta">
+                <span>E-mail: <a href="mailto:${esc(lead.email)}">${esc(lead.email)}</a></span>
+                ${waHref ? `<span>WhatsApp: <a href="${esc(waHref)}" target="_blank" rel="noopener noreferrer">${esc(lead.whatsapp)}</a></span>` : ''}
+                ${lead.target_url ? `<span>URL: <a href="${esc(lead.target_url)}" target="_blank" rel="noopener noreferrer">${esc(lead.target_url)}</a></span>` : ''}
+                <span>${esc(formatDt(lead.created_at))}</span>
+              </div>
+              ${lead.summary ? `<p class="tool-lead-summary">${esc(lead.summary)}</p>` : ''}
+            </div>
+            <div class="tool-lead-actions">
+              <select class="form-select" style="width: auto; min-width: 130px;" data-lead-status="${esc(lead.id)}" aria-label="Status do lead">
+                <option value="novo" ${lead.status === 'novo' ? 'selected' : ''}>Novo</option>
+                <option value="contatado" ${lead.status === 'contatado' ? 'selected' : ''}>Contatado</option>
+                <option value="convertido" ${lead.status === 'convertido' ? 'selected' : ''}>Convertido</option>
+                <option value="descartado" ${lead.status === 'descartado' ? 'selected' : ''}>Descartado</option>
+              </select>
+              <button type="button" class="btn-portal-action" data-lead-toggle="${esc(lead.id)}">Detalhes</button>
+              <button type="button" class="btn-portal-action danger" data-lead-del="${esc(lead.id)}">Excluir</button>
+            </div>
+          </div>
+          <div class="tool-lead-details" id="leadDetails-${esc(lead.id)}">
+            ${detailItems.length > 0
+              ? detailItems.map(d => `<div class="tool-lead-detail-row"><span><strong>${esc(d.label)}</strong> (${esc(d.answer || d.value || '')})</span><span>${esc(d.points)}/${esc(d.maxPoints)} pts</span></div>`).join('')
+              : '<div>Sem detalhes adicionais registrados.</div>'}
+          </div>
+        </div>
+      `;
+    }).join('');
+
+    listEl.querySelectorAll('[data-lead-status]').forEach((sel) => {
+      sel.addEventListener('change', async () => {
+        const id = sel.getAttribute('data-lead-status');
+        try {
+          await window.OrbeeSupabase.updateToolLeadStatus(id, sel.value);
+          const found = leadsCache.find(x => x.id === id);
+          if (found) found.status = sel.value;
+        } catch (err) {
+          alert('Erro ao atualizar status: ' + (err?.message || err));
+        }
+      });
+    });
+
+    listEl.querySelectorAll('[data-lead-toggle]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const id = btn.getAttribute('data-lead-toggle');
+        const box = document.getElementById(`leadDetails-${id}`);
+        if (box) box.classList.toggle('is-open');
+      });
+    });
+
+    listEl.querySelectorAll('[data-lead-del]').forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        const id = btn.getAttribute('data-lead-del');
+        if (!confirm('Deseja excluir este lead permanentemente?')) return;
+        try {
+          await window.OrbeeSupabase.deleteToolLead(id);
+          leadsCache = leadsCache.filter(x => x.id !== id);
+          renderLeads();
+        } catch (err) {
+          alert('Erro ao excluir lead: ' + (err?.message || err));
+        }
+      });
+    });
+  }
+
+  async function loadToolLeads() {
+    listEl.innerHTML = `<div class="client-empty-inline">Carregando leads...</div>`;
+    try {
+      leadsCache = await window.OrbeeSupabase.fetchToolLeads({ limit: 500 });
+      renderLeads();
+    } catch (err) {
+      listEl.innerHTML = `<div class="client-empty-inline">Erro ao carregar leads: ${esc(err?.message || err)}</div>`;
+    }
+  }
+
+  if (typeFilter) typeFilter.addEventListener('change', renderLeads);
+  if (statusFilter) statusFilter.addEventListener('change', renderLeads);
+  if (searchInput) searchInput.addEventListener('input', renderLeads);
+  if (btnRefresh) btnRefresh.addEventListener('click', loadToolLeads);
+  if (btnExport) {
+    btnExport.addEventListener('click', () => {
+      if (!leadsCache.length) return alert('Nenhum lead para exportar.');
+      const csvEsc = (v) => `"${String(v ?? '').replace(/"/g, '""')}"`;
+      const header = ['Data', 'Ferramenta', 'E-mail', 'WhatsApp', 'Empresa', 'URL', 'Nota', 'Status', 'Resumo'].join(';');
+      const rows = leadsCache.map(l => [
+        formatDt(l.created_at),
+        l.tool_type === 'seo_audit' ? 'Análise de SEO' : 'Perfil no Google',
+        l.email,
+        l.whatsapp || '',
+        l.business_name || '',
+        l.target_url || '',
+        l.score,
+        l.status,
+        l.summary || ''
+      ].map(csvEsc).join(';'));
+      const blob = new Blob([`\uFEFF${header}\n${rows.join('\n')}`], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `orbee360-leads-ferramentas-${new Date().toISOString().slice(0, 10)}.csv`;
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+  }
+
+  window.refreshPortalToolLeads = loadToolLeads;
+  loadToolLeads();
 }
 
 

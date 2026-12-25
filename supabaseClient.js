@@ -896,6 +896,82 @@
     return { publicUrl: data?.publicUrl || '', path: filePath, mime: converted.mime };
   }
 
+  /* ---------- Tool Leads (Análise de SEO & Perfil no Google) ---------- */
+  async function saveToolLead(payload) {
+    const client = getClient();
+    if (!client) return false;
+
+    try {
+      const row = {
+        tool_type: payload.tool_type,
+        email: String(payload.email || '').trim().toLowerCase(),
+        whatsapp: payload.whatsapp ? String(payload.whatsapp).trim() : null,
+        target_url: payload.target_url ? String(payload.target_url).trim() : null,
+        business_name: payload.business_name ? String(payload.business_name).trim() : null,
+        score: Math.max(0, Math.min(100, Math.round(Number(payload.score) || 0))),
+        summary: payload.summary ? String(payload.summary).trim() : null,
+        details: payload.details && typeof payload.details === 'object' ? payload.details : {},
+        lgpd_consent: payload.lgpd_consent === true
+      };
+
+      const { error } = await client.from('tool_leads').insert([row]);
+      if (error) {
+        console.warn('[OrbeeSupabase] Erro ao salvar lead da ferramenta:', error);
+        return false;
+      }
+      return true;
+    } catch (err) {
+      console.warn('[OrbeeSupabase] Falha ao enviar lead da ferramenta:', err);
+      return false;
+    }
+  }
+
+  async function fetchToolLeads({ toolType = 'all', status = 'all', limit = 300 } = {}) {
+    const client = getClient();
+    if (!client) throw new Error('Supabase não inicializado.');
+
+    let query = client
+      .from('tool_leads')
+      .select('*')
+      .order('created_at', { ascending: false })
+      .limit(limit);
+
+    if (toolType && toolType !== 'all') {
+      query = query.eq('tool_type', toolType);
+    }
+    if (status && status !== 'all') {
+      query = query.eq('status', status);
+    }
+
+    const { data, error } = await query;
+    if (error) throw error;
+    return data || [];
+  }
+
+  async function updateToolLeadStatus(id, status) {
+    const client = getClient();
+    if (!client) throw new Error('Supabase não inicializado.');
+    const { data, error } = await client
+      .from('tool_leads')
+      .update({ status })
+      .eq('id', id)
+      .select()
+      .single();
+    if (error) throw error;
+    return data;
+  }
+
+  async function deleteToolLead(id) {
+    const client = getClient();
+    if (!client) throw new Error('Supabase não inicializado.');
+    const { error } = await client
+      .from('tool_leads')
+      .delete()
+      .eq('id', id);
+    if (error) throw error;
+    return true;
+  }
+
   return {
     config: SUPABASE_CONFIG,
     getClient,
@@ -936,6 +1012,10 @@
     deleteBlogPost,
     incrementBlogView,
     uploadBlogImage,
+    saveToolLead,
+    fetchToolLeads,
+    updateToolLeadStatus,
+    deleteToolLead,
     slugifyText
   };
 });

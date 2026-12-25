@@ -34,19 +34,35 @@ export default async () => {
 
   const body = `# Orbee360
 
-> Agência de presença digital local sediada em São Paulo — SP, Brasil. Especializada em Google Meu Negócio, SEO Local, sites de alta conversão, gestão de reputação e Tour Virtual 360°.
+> Agência de presença digital local sediada em São Paulo — SP, Brasil. Especialista certificada pelo Google em Google Meu Negócio e fotografia 360° (Google Street View) — não parceira oficial do Google.
 
 ## Contato Oficial
 - Site: ${SITE_URL}
 - E-mail: contato@orbee360.com.br
 - WhatsApp: +55 11 99531-3856
+- Instagram: https://www.instagram.com/orbee360
+- LinkedIn: https://www.linkedin.com/company/orbee-360/
 
-## Serviços Principais
-- [Google Meu Negócio](${SITE_URL}/google-meu-negocio.html): Otimização completa do Perfil da Empresa no Google e Google Maps.
-- [Sites de Alta Conversão](${SITE_URL}/sites-alta-conversao.html): Sites institucionais, landing pages, redesign e Site Express IA.
-- [SEO Local](${SITE_URL}/seo-local.html): Estratégia para melhorar a posição de empresas locais nas buscas orgânicas.
-- [Reputação & Avaliações](${SITE_URL}/reputacao-avaliacoes.html): Gestão e resposta profissional de avaliações de clientes.
-- [Tour Virtual 360°](${SITE_URL}/tour-virtual-360.html): Experiência imersiva 360° integrada ao Google Street View.
+## Área Atendida
+- Tour Virtual 360°: somente São Paulo capital.
+- Perfil no Google, Gestão de Avaliações, SEO Local, Sites, Cardápio Digital QR Code e Google Ads: atendimento remoto para todo o Brasil.
+
+## Serviços e Preços Oficiais
+- [Google Meu Negócio](${SITE_URL}/google-meu-negocio.html): Análise completa (R$ 140 único, com cartilha), Otimização completa (R$ 350 único, prazo 2–3 dias úteis), Gestão de Avaliações (R$ 190/mês), Gestão Essencial (R$ 350/mês, sem postagens), Gestão Completo (R$ 500/mês, com 3 atualizações/dia, vitrine e SEO do site).
+- [Sites de Alta Conversão](${SITE_URL}/sites-alta-conversao.html): Básico (a partir de R$ 650), Padrão/Institucional (R$ 1.300), Premium (R$ 2.600). Loja virtual, redesign e plataforma sob consulta. Manutenção técnica: R$ 200/mês (sem SEO). Pacotes: Essencial + manutenção R$ 550/mês; Completo + manutenção R$ 700/mês.
+- [Cardápio Digital com QR Code](${SITE_URL}/sites-alta-conversao.html#cardapio-digital): Atualizado pela Orbee360 (R$ 300 + R$ 90/mês) ou autogerenciável pelo cliente (R$ 650 pagamento único).
+- [SEO Local](${SITE_URL}/seo-local.html): Diagnóstico de SEO Local (R$ 190 único), Essencial (R$ 350/mês), Completo (R$ 500/mês).
+- [Gestão de Avaliações](${SITE_URL}/gestao-de-avaliacoes.html): Respostas profissionais às avaliações, estratégia para pedir avaliações e relatório — R$ 190/mês (só avaliações), R$ 350/mês (Essencial) e R$ 500/mês (Completo).
+- [Tour Virtual 360°](${SITE_URL}/tour-virtual-360.html): R$ 650 por unidade; 2 unidades por R$ 550 cada (R$ 1.100). Somente São Paulo capital, sessão 20–30 min, entrega em até 1 semana com cortesias (fotos da sessão, 2 vídeos horizontal e vertical, análise do perfil e Drive por 1 ano).
+- Google Ads / Tráfego Pago: Campanha curta/sazonal (setup R$ 300); gestão contínua (R$ 350 a R$ 500/mês). Verba de mídia separada do cliente.
+
+## Condições de Pagamento
+- Valores únicos: Pix ou cartão em até 12x (com juros).
+- Mensalidades: Pix mensal antecipado, sem fidelidade.
+
+## Ferramentas Gratuitas
+- [Análise de SEO de Página](${SITE_URL}/analise-seo.html): Pré-análise técnica gratuita de SEO on-page com pontuação de 0 a 100.
+- [Análise do Perfil no Google](${SITE_URL}/analise-perfil-google.html): Diagnóstico guiado gratuito para descobrir a pontuação do perfil da sua empresa no Google.
 
 ## Blog Orbee360
 - [Índice do Blog](${SITE_URL}/blog/)

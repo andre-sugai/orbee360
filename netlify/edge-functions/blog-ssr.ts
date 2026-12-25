@@ -234,7 +234,8 @@ export default async (request: Request, context: Context) => {
     "google-meu-negocio.html": { label: "Google Meu Negócio", href: "/google-meu-negocio.html" },
     "sites-alta-conversao.html": { label: "Sites de Alta Conversão", href: "/sites-alta-conversao.html" },
     "seo-local.html": { label: "SEO Local", href: "/seo-local.html" },
-    "reputacao-avaliacoes.html": { label: "Reputação & Avaliações", href: "/reputacao-avaliacoes.html" },
+    "gestao-de-avaliacoes.html": { label: "Gestão de Avaliações", href: "/gestao-de-avaliacoes.html" },
+    "reputacao-avaliacoes.html": { label: "Gestão de Avaliações", href: "/gestao-de-avaliacoes.html" },
     "tour-virtual-360.html": { label: "Tour Virtual 360°", href: "/tour-virtual-360.html" },
   };
   const relService = serviceMap[post.related_service_slug || ""];
@@ -290,11 +291,17 @@ export default async (request: Request, context: Context) => {
               <li><a href="/google-meu-negocio.html">Google Meu Negócio</a></li>
               <li><a href="/sites-alta-conversao.html">Sites de alta conversão</a></li>
               <li><a href="/seo-local.html">SEO Local</a></li>
-              <li><a href="/reputacao-avaliacoes.html">Reputação &amp; Avaliações</a></li>
+              <li><a href="/gestao-de-avaliacoes.html">Gestão de Avaliações</a></li>
               <li><a href="/tour-virtual-360.html">Tour Virtual 360</a></li>
             </ul>
           </li>
-          <li><a href="/index.html#cases">Cases</a></li>
+          <li class="has-dropdown">
+            <a href="/index.html#ferramentas">Ferramentas</a>
+            <ul class="submenu">
+              <li><a href="/analise-seo.html">Análise de SEO</a></li>
+              <li><a href="/analise-perfil-google.html">Pontuação do Perfil no Google</a></li>
+            </ul>
+          </li>
           <li><a href="/blog/" aria-current="page">Blog</a></li>
           <li><a href="/index.html#contato">Contato</a></li>
         </ul>
@@ -316,8 +323,10 @@ export default async (request: Request, context: Context) => {
       <a href="/google-meu-negocio.html">Google Meu Negócio</a>
       <a href="/sites-alta-conversao.html">Sites de Alta Conversão</a>
       <a href="/seo-local.html">SEO Local</a>
-      <a href="/reputacao-avaliacoes.html">Reputação &amp; Avaliações</a>
+      <a href="/gestao-de-avaliacoes.html">Gestão de Avaliações</a>
       <a href="/tour-virtual-360.html">Tour Virtual 360</a>
+      <a href="/analise-seo.html">Análise de SEO</a>
+      <a href="/analise-perfil-google.html">Pontuação do Perfil no Google</a>
       <a href="/blog/">Blog</a>
       <a href="/index.html#contato">Contato</a>
     </nav>

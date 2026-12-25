@@ -214,6 +214,17 @@
             </a>
           </li>
           <li class="nav-item" data-role="master">
+            <a href="#portal-tool-leads" class="nav-link" id="navLinkPortalToolLeads" data-view="portal-tool-leads" data-tooltip="Leads Ferramentas">
+              <div class="nav-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                  <polyline points="22 4 12 14.01 9 11.01"></polyline>
+                </svg>
+              </div>
+              <span class="nav-text">Leads Ferramentas</span>
+            </a>
+          </li>
+          <li class="nav-item" data-role="master">
             <a href="#clients" class="nav-link" id="navLinkClients" data-view="clients" data-tooltip="Clientes">
               <div class="nav-icon">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -1073,6 +1084,65 @@
           </div>
         </section>
 
+        <!-- MASTER VIEW: Leads das Ferramentas Gratuitas (SEO & Perfil no Google) -->
+        <section id="viewPortalToolLeads" class="dashboard-view portal-tool-leads-section" style="display: none;">
+          <div class="portal-section-header">
+            <div class="portal-title-group">
+              <div class="view-tag-chip portal-chip">
+                <span>Captação • Ferramentas Gratuitas</span>
+              </div>
+              <h2 class="section-heading">Leads das Ferramentas</h2>
+              <p class="section-subheading">Contatos capturados pelas páginas gratuitas de Análise de SEO e Pontuação do Perfil no Google, com nota, resumo e status comercial.</p>
+            </div>
+            <div class="portal-header-actions">
+              <button type="button" class="btn-secondary-action" id="btnRefreshToolLeads">↻ Atualizar</button>
+              <button type="button" class="btn-primary-action" id="btnExportToolLeadsCsv">↓ Exportar CSV</button>
+            </div>
+          </div>
+
+          <div class="portal-stats-row">
+            <div class="portal-stat-card">
+              <span class="portal-stat-label">Total de Leads</span>
+              <strong class="portal-stat-value" id="toolLeadsStatTotal">0</strong>
+            </div>
+            <div class="portal-stat-card">
+              <span class="portal-stat-label">Análise de SEO</span>
+              <strong class="portal-stat-value" id="toolLeadsStatSeo">0</strong>
+            </div>
+            <div class="portal-stat-card">
+              <span class="portal-stat-label">Perfil no Google</span>
+              <strong class="portal-stat-value" id="toolLeadsStatGmn">0</strong>
+            </div>
+            <div class="portal-stat-card">
+              <span class="portal-stat-label">Nota Média</span>
+              <strong class="portal-stat-value" id="toolLeadsStatAvg">—</strong>
+            </div>
+          </div>
+
+          <div class="portal-logs-toolbar">
+            <select id="toolLeadsTypeFilter" class="form-select" style="max-width: 220px;">
+              <option value="all">Todas as ferramentas</option>
+              <option value="seo_audit">Análise de SEO</option>
+              <option value="gmn_score">Perfil no Google</option>
+            </select>
+            <select id="toolLeadsStatusFilter" class="form-select" style="max-width: 190px;">
+              <option value="all">Todos os status</option>
+              <option value="novo">Novo</option>
+              <option value="contatado">Contatado</option>
+              <option value="convertido">Convertido</option>
+              <option value="descartado">Descartado</option>
+            </select>
+            <input type="search" id="toolLeadsSearchInput" class="form-input logs-search-input" placeholder="Buscar por e-mail, empresa, URL ou alerta...">
+          </div>
+
+          <div class="tool-leads-list" id="portalToolLeadsList"></div>
+
+          <div class="clients-empty-state" id="portalToolLeadsEmpty" style="display: none;">
+            <h4 class="empty-title">Nenhum lead encontrado</h4>
+            <p class="empty-desc">Assim que visitantes usarem as ferramentas gratuitas de SEO ou Perfil no Google e informarem o e-mail, eles aparecerão aqui.</p>
+          </div>
+        </section>
+
         <!-- MASTER VIEW: Blog / Publicações (WordPress-style CMS + SEO & GEO) -->
         <section id="viewPortalBlog" class="dashboard-view portal-blog-section" style="display: none;">
           <!-- Subtela 1: Lista de Publicações -->
@@ -1323,7 +1393,7 @@
                         <option value="google-meu-negocio.html">Google Meu Negócio</option>
                         <option value="sites-alta-conversao.html">Sites de Alta Conversão</option>
                         <option value="seo-local.html">SEO Local</option>
-                        <option value="reputacao-avaliacoes.html">Reputação &amp; Avaliações</option>
+                        <option value="gestao-de-avaliacoes.html">Gestão de Avaliações</option>
                         <option value="tour-virtual-360.html">Tour Virtual 360°</option>
                       </select>
                     </div>

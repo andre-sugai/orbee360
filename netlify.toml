@@ -2,3 +2,63 @@
 
 [build]
   publish = "."
+
+[[redirects]]
+  from = "/reputacao-avaliacoes.html"
+  to = "/gestao-de-avaliacoes.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/reputacao-avaliacoes"
+  to = "/gestao-de-avaliacoes.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/site-express-ia.html"
+  to = "/sites-alta-conversao.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/site-express-ia"
+  to = "/sites-alta-conversao.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/landing-page.html"
+  to = "/sites-alta-conversao.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/landing-page"
+  to = "/sites-alta-conversao.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/site-institucional-pro.html"
+  to = "/sites-alta-conversao.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/site-institucional-pro"
+  to = "/sites-alta-conversao.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/redesign-plataforma.html"
+  to = "/sites-alta-conversao.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/redesign-plataforma"
+  to = "/sites-alta-conversao.html"
+  status = 301
+  force = true

@@ -54,7 +54,8 @@
     'google-meu-negocio.html': { label: 'Google Meu Negócio', href: '../google-meu-negocio.html' },
     'sites-alta-conversao.html': { label: 'Sites de Alta Conversão', href: '../sites-alta-conversao.html' },
     'seo-local.html': { label: 'SEO Local', href: '../seo-local.html' },
-    'reputacao-avaliacoes.html': { label: 'Reputação & Avaliações', href: '../reputacao-avaliacoes.html' },
+    'gestao-de-avaliacoes.html': { label: 'Gestão de Avaliações', href: '../gestao-de-avaliacoes.html' },
+    'reputacao-avaliacoes.html': { label: 'Gestão de Avaliações', href: '../gestao-de-avaliacoes.html' },
     'tour-virtual-360.html': { label: 'Tour Virtual 360°', href: '../tour-virtual-360.html' }
   };
 

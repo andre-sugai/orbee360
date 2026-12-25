@@ -429,33 +429,39 @@
     const SERVICES = [
       {
         id: 'gmn',
-        label: '📍 Google Meu Negócio',
+        label: 'Google Meu Negócio',
         name: 'Google Meu Negócio',
-        summary: 'Melhoramos o posicionamento da sua empresa nas <strong>buscas do Google e no Google Maps</strong> com otimização completa, postagens semanais e relatórios de ligações e rotas. Planos a partir de <strong>R$ 790/mês</strong>.'
+        summary: 'Melhoramos o posicionamento da sua empresa nas <strong>buscas do Google e no Google Maps</strong>. Análise completa: <strong>R$ 140</strong> (único, com cartilha). Otimização completa: <strong>R$ 350</strong> (2–3 dias úteis). Gestão mensal: Avaliações <strong>R$ 190/mês</strong>, Essencial <strong>R$ 350/mês</strong> (sem postagens) e Completo <strong>R$ 500/mês</strong> (3 atualizações/dia + vitrine + SEO do site).'
       },
       {
         id: 'sites',
-        label: '💻 Sites de Alta Conversão',
-        name: 'Sites de Alta Conversão',
-        summary: 'Desenvolvemos sites rápidos e focados em gerar contatos no WhatsApp: <strong>Site Express IA (R$ 450 em 24h)</strong>, <strong>Landing Page (R$ 1.490)</strong>, <strong>Institucional Pro (R$ 2.790)</strong> e <strong>Redesign &amp; Plataforma (R$ 4.490)</strong>.'
+        label: 'Sites & Cardápio QR Code',
+        name: 'Sites e Cardápio Digital',
+        summary: 'Sites sob medida: <strong>Básico a partir de R$ 650</strong>, <strong>Padrão/Institucional R$ 1.300</strong> e <strong>Premium R$ 2.600</strong> (loja virtual e redesign sob consulta). Manutenção técnica: <strong>R$ 200/mês</strong>. Cardápio Digital com QR Code: <strong>R$ 300 + R$ 90/mês</strong> (atualizado pela Orbee360) ou <strong>R$ 650</strong> (cliente atualiza sozinho).'
       },
       {
         id: 'seo',
-        label: '📈 SEO Local',
+        label: 'SEO Local',
         name: 'SEO Local',
-        summary: 'Posicionamos sua empresa nas buscas orgânicas da sua cidade para atrair clientes qualificados todos os dias sem depender apenas de anúncios pagos.'
+        summary: 'Otimização orgânica para buscas da sua cidade: <strong>Diagnóstico de SEO Local R$ 190</strong> (único), <strong>Essencial R$ 350/mês</strong> e <strong>Completo R$ 500/mês</strong>. Atendimento remoto para todo o Brasil.'
       },
       {
-        id: 'reputacao',
-        label: '⭐ Reputação & Avaliações',
-        name: 'Reputação & Avaliações',
-        summary: 'Implantamos um funil inteligente com <strong>QR Code, NFC</strong> e automações pós-atendimento no WhatsApp para multiplicar suas avaliações 5 estrelas no Google.'
+        id: 'avaliacoes',
+        label: 'Gestão de Avaliações',
+        name: 'Gestão de Avaliações',
+        summary: 'Respostas profissionais às avaliações novas e estratégia para pedir avaliações aos clientes: <strong>R$ 190/mês</strong> (só avaliações), ou incluído nos planos <strong>Essencial (R$ 350/mês)</strong> e <strong>Completo (R$ 500/mês)</strong> do Perfil no Google.'
       },
       {
         id: 'tour360',
-        label: '🌐 Tour Virtual 360°',
+        label: 'Tour Virtual 360° (SP)',
         name: 'Tour Virtual 360°',
-        summary: 'Produzimos um Tour interativo integrado ao <strong>Google Street View</strong> e ao seu site para o cliente conhecer seu espaço antes mesmo de visitar.'
+        summary: '<strong>R$ 650 por unidade</strong> (ou 2 unidades por <strong>R$ 550 cada — R$ 1.100</strong>). Exclusivo para <strong>São Paulo capital</strong>. Sessão de 20–30 min, entrega em até 1 semana com fotos, 2 vídeos, análise do perfil e Drive por 1 ano.'
+      },
+      {
+        id: 'ads',
+        label: 'Google Ads / Tráfego Pago',
+        name: 'Google Ads / Tráfego Pago',
+        summary: 'Campanha curta ou sazonal com <strong>setup de R$ 300</strong> ou gestão contínua de <strong>R$ 350 a R$ 500/mês</strong>. A verba de mídia é separada, paga diretamente ao Google.'
       }
     ];
 
@@ -464,12 +470,10 @@
       'google-meu-negocio.html': 'Google Meu Negócio',
       'sites-alta-conversao.html': 'Sites de Alta Conversão',
       'seo-local.html': 'SEO Local',
-      'reputacao-avaliacoes.html': 'Reputação & Avaliações',
+      'gestao-de-avaliacoes.html': 'Gestão de Avaliações',
       'tour-virtual-360.html': 'Tour Virtual 360°',
-      'site-express-ia.html': 'Site Express IA',
-      'landing-page.html': 'Landing Page',
-      'site-institucional-pro.html': 'Site Institucional Pro',
-      'redesign-plataforma.html': 'Redesign & Plataforma',
+      'analise-seo.html': 'Análise de SEO Gratuita',
+      'analise-perfil-google.html': 'Pontuação do Perfil no Google',
       'politica-de-privacidade.html': 'Política de Privacidade'
     };
 
@@ -516,7 +520,7 @@
 
     const SPAM_RE = /(https?:\/\/|www\.|bit\.ly|tinyurl\.com|t\.me\/|wa\.me\/|tigrinho|cassin+o|casin+o|blaze|pix\s+premiado|ganhe\s+dinheiro\s+facil|renda\s+extra\s+garantida|forex|cripto\s+garantid|aposta\s+esportiva)/i;
 
-    const ON_TOPIC_RE = /\b(site|sites|google|maps|gmn|perfil|seo|avaliac\w*|estrela\w*|reputac\w*|tour|360|street\s*view|orcamento|preco|valor|valores|plano|planos|empresa|negocio|loja|clinica|consultorio|restaurante|barbearia|salao|academia|oficina|escritorio|advogad\w*|dentist\w*|medic\w*|arquitet\w*|agencia|cliente\w*|venda\w*|whatsapp|landing|pagina\w*|redesign|diagnostico|divulgar|aparecer|topo|ranque\w*|busca\w*|trafego|anuncio\w*|lead\w*|contato|ajud\w*|servic\w*|duvida\w*|falar|atendimento|especialista|contrat\w*|quanto\s+custa|quero|preciso|gostaria|tenho\s+um)\b/i;
+    const ON_TOPIC_RE = /\b(site|sites|google|maps|gmn|perfil|seo|avaliac\w*|estrela\w*|reputac\w*|tour|360|street\s*view|cardapio|qr\s*code|ads|manutencao|vitrine|galeria|postagem|postagens|orcamento|preco|valor|valores|plano|planos|empresa|negocio|loja|clinica|consultorio|restaurante|barbearia|salao|academia|oficina|escritorio|advogad\w*|dentist\w*|medic\w*|arquitet\w*|agencia|cliente\w*|venda\w*|whatsapp|landing|pagina\w*|redesign|diagnostico|divulgar|aparecer|ranque\w*|busca\w*|trafego|anuncio\w*|lead\w*|contato|ajud\w*|servic\w*|duvida\w*|falar|atendimento|especialista|contrat\w*|quanto\s+custa|quero|preciso|gostaria|tenho\s+um)\b/i;
 
     const OFF_TOPIC_RE = /\b(receita|bolo|brigadeiro|feijoada|macarrao|pizza\s+caseira|futebol|flamengo|corinthians|palmeiras|sao\s+paulo\s+fc|brasileirao|copa\s+do\s+mundo|loteria|mega[\s-]?sena|jogo\s+do\s+bicho|bet365|dever\s+de\s+casa|enem|redacao|trabalho\s+escolar|resumo\s+de\s+livro|equacao|bhaskara|politica|eleicao|eleicoes|presidente|deputado|partido|piada|namorar|namorad\w*|horoscopo|signo|emprestimo|financiamento|curriculo|vaga\s+de\s+emprego|vendo\s+carro|vendo\s+moto|alugo\s+apartamento|previsao\s+do\s+tempo|clima\s+hoje)\b/i;
 
