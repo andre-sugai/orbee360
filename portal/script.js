@@ -500,7 +500,6 @@ function initDashboardTabs(role = 'master') {
   const greetingBanner = document.getElementById('greetingBanner');
   const weatherHeroSection = document.getElementById('weatherHeroSection');
   const forecastSection = document.getElementById('forecastSection');
-  const templatesSection = document.getElementById('templatesSection');
   const viewClients = document.getElementById('viewClients');
   const viewLinks = document.getElementById('viewLinks');
   const viewPortalUsers = document.getElementById('viewPortalUsers');
@@ -513,7 +512,6 @@ function initDashboardTabs(role = 'master') {
 
   const navLinkOverview = document.getElementById('navLinkOverview');
   const navLinkForecast = document.getElementById('navLinkForecast');
-  const navLinkTemplates = document.getElementById('navLinkTemplates');
   const navLinkClients = document.getElementById('navLinkClients');
   const navLinkLinks = document.getElementById('navLinkLinks');
   const navLinkPortalUsers = document.getElementById('navLinkPortalUsers');
@@ -529,13 +527,13 @@ function initDashboardTabs(role = 'master') {
   const breadcrumbCurrent = document.getElementById('breadcrumbCurrent');
 
   const allViews = [
-    weatherHeroSection, forecastSection, templatesSection,
+    weatherHeroSection, forecastSection,
     viewClients, viewLinks, viewPortalUsers, viewPortalLogs, viewPortalBlog,
     viewClientHome, viewClientServices, viewClientReports, viewClientBilling
   ].filter(Boolean);
 
   const allNavLinks = [
-    navLinkOverview, navLinkForecast, navLinkTemplates,
+    navLinkOverview, navLinkForecast,
     navLinkClients, navLinkLinks, navLinkPortalUsers, navLinkPortalLogs, navLinkPortalBlog,
     navLinkClientHome, navLinkClientServices, navLinkClientReports, navLinkClientBilling
   ].filter(Boolean);
@@ -565,7 +563,6 @@ function initDashboardTabs(role = 'master') {
     const map = {
       'overview': { el: weatherHeroSection, nav: navLinkOverview, title: 'Visão Geral', hash: '#overview' },
       'forecast': { el: forecastSection, nav: navLinkForecast, title: 'Previsão 15 Dias', hash: '#forecast' },
-      'templates': { el: templatesSection, nav: navLinkTemplates, title: 'Templates de Prospecção', hash: '#templates' },
       'clients': { el: viewClients, nav: navLinkClients, title: 'Clientes', hash: '#clients' },
       'links': { el: viewLinks, nav: navLinkLinks, title: 'Registro de Links', hash: '#links' },
       'portal-users': { el: viewPortalUsers, nav: navLinkPortalUsers, title: 'Portal dos Clientes', hash: '#portal-users' },
@@ -605,7 +602,6 @@ function initDashboardTabs(role = 'master') {
 
   bindNav(navLinkOverview, 'overview');
   bindNav(navLinkForecast, 'forecast');
-  bindNav(navLinkTemplates, 'templates');
   bindNav(navLinkClients, 'clients');
   bindNav(navLinkLinks, 'links');
   bindNav(navLinkPortalUsers, 'portal-users');
@@ -631,7 +627,7 @@ function initDashboardTabs(role = 'master') {
 
   const validHashTab = () => {
     const h = window.location.hash.replace('#', '');
-    const masterTabs = ['overview', 'forecast', 'templates', 'clients', 'links', 'portal-users', 'portal-logs', 'portal-blog'];
+    const masterTabs = ['overview', 'forecast', 'clients', 'links', 'portal-users', 'portal-logs', 'portal-blog'];
     const clientTabs = ['client-home', 'client-services', 'client-reports', 'client-billing'];
     const activeRole = window.__portalCurrentRole || role;
     if (activeRole === 'client') {
@@ -691,430 +687,6 @@ async function initSupabaseConnection() {
 
   // Periodic health check every 45s
   setInterval(check, 45000);
-}
-
-/* ==========================================================================
-   6. Prospecting Text Templates Management
-   ========================================================================== */
-const DEFAULT_PROSPECT_TEMPLATES = [
-  {
-    id: 'tpl-1',
-    title: 'Apresentação de Redesign sem Preço',
-    channel: 'WhatsApp',
-    category: 'Apresentação Site',
-    body: `Olá, {nome}! Tudo bem?
-
-Meu nome é André, sou especialista em experiência digital e desenvolvimento web na Orbee 360 aqui em São Paulo.
-
-Estive pesquisando empresas de destaque no setor em {cidade} e encontrei a {empresa}. Achei o trabalho de vocês excelente!
-
-Notei que o site atual de vocês tem um potencial enorme para converter muito mais clientes pelo celular. Como gosto de mostrar na prática em vez de só falar, montei uma demonstração exclusiva de redesign para a {empresa}:
-
-👉 {link_site}
-
-Ficou bem mais veloz, moderno e focado em gerar contatos diretos no WhatsApp. Dê uma olhada quando puder! Gostaria muito de saber o que achou da nova cara.
-
-Um abraço!`
-  },
-  {
-    id: 'tpl-2',
-    title: 'Abordagem Elogio + Oportunidade',
-    channel: 'WhatsApp',
-    category: 'Primeiro Contato',
-    body: `Oi, {nome}! Tudo ótimo?
-
-Parabéns pela reputação da {empresa} no Google, as avaliações dos clientes são impecáveis!
-
-Estava analisando a presença online do setor e vi que a maioria das pessoas hoje acessa pelo smartphone. Desenvolvemos uma versão atualizada da página de vocês para carregar em menos de 1 segundo e multiplicar os orçamentos:
-
-👉 {link_site}
-
-Não tem compromisso algum, preparei como cortesia para vocês conhecerem nosso padrão de entrega. O que achou?`
-  },
-  {
-    id: 'tpl-3',
-    title: 'Follow-up Rápido 48h',
-    channel: 'Follow-up',
-    category: 'Follow-up',
-    body: `Olá, {nome}! Tudo bem por aí?
-
-Passando só para saber se você conseguiu dar uma olhada na demonstração do novo site que preparei para a {empresa}:
-
-👉 {link_site}
-
-Se tiver 5 minutinhos hoje ou amanhã, posso te mostrar como colocamos essa versão no ar sem nenhuma interrupção nas suas operações atuais!`
-  },
-  {
-    id: 'tpl-4',
-    title: 'Proposta Executiva por E-mail',
-    channel: 'E-mail',
-    category: 'Apresentação Site',
-    body: `Assunto: Uma nova versão moderna e veloz para o site da {empresa}
-
-Olá, {nome},
-
-Espero que este e-mail o encontre bem.
-
-Meu nome é André e faço parte da equipe de tecnologia e experiência digital da Orbee 360.
-
-Estivemos acompanhando o crescimento da {empresa} e identificamos ótimas oportunidades para modernizar a experiência de navegação dos seus clientes, especialmente nos dispositivos móveis.
-
-Para ilustrar o que queremos dizer, nossa equipe preparou uma demonstração funcional de redesign para a sua página:
-
-🔗 Link de visualização: {link_site}
-
-Destaques da nova versão:
-• Velocidade de carregamento ultrarrápida (menos de 1.5s).
-• Layout responsivo adaptado aos padrões de 2026.
-• Botões estratégicos de conversão imediata para atendimento.
-
-Gostaríamos de conversar brevemente para coletar o seu feedback sobre o projeto. Qual o melhor dia e horário para um bate-papo de 10 minutos esta semana?
-
-Atenciosamente,
-André Sugai
-Orbee 360 • Soluções Digitais`
-  },
-  {
-    id: 'tpl-5',
-    title: 'Fechamento e Próximos Passos',
-    channel: 'WhatsApp',
-    category: 'Fechamento',
-    body: `Oi, {nome}! Como estão as coisas?
-
-Que bom que gostou do layout! Para darmos o próximo passo e colocar o novo site da {empresa} no ar com domínio próprio, segurança SSL e alta performance, preparei o resumo com as condições e prazos:
-
-Podemos ativar a publicação esta semana e você já começa a receber os novos visitantes com essa experiência premium.
-
-Quer que eu te envie o link para confirmarmos os detalhes?`
-  }
-];
-
-function initTemplateManager() {
-  const STORAGE_KEY = 'orbee_prospect_templates';
-  const grid = document.getElementById('templatesGrid');
-  const searchInput = document.getElementById('templateSearchInput');
-  const filterChips = document.querySelectorAll('.channel-filter-chip');
-  const btnNewTemplate = document.getElementById('btnNewTemplate');
-
-  // Modal elements
-  const modalBackdrop = document.getElementById('templateModalBackdrop');
-  const modalCloseBtn = document.getElementById('modalCloseBtn');
-  const btnCancelModal = document.getElementById('btnCancelModal');
-  const templateForm = document.getElementById('templateForm');
-  const modalTitle = document.getElementById('modalTitle');
-  const templateIdInput = document.getElementById('templateIdInput');
-  const templateTitleInput = document.getElementById('templateTitleInput');
-  const templateChannelSelect = document.getElementById('templateChannelSelect');
-  const templateCategorySelect = document.getElementById('templateCategorySelect');
-  const templateBodyInput = document.getElementById('templateBodyInput');
-
-  let activeChannel = 'all';
-  let searchTerm = '';
-
-  // Read templates
-  function getTemplates() {
-    try {
-      const stored = localStorage.getItem(STORAGE_KEY);
-      if (stored) {
-        const parsed = JSON.parse(stored);
-        if (Array.isArray(parsed) && parsed.length > 0) return parsed;
-      }
-    } catch (e) {
-      console.warn('Erro ao ler templates do localStorage:', e);
-    }
-    saveTemplates(DEFAULT_PROSPECT_TEMPLATES);
-    return DEFAULT_PROSPECT_TEMPLATES;
-  }
-
-  function saveTemplates(templates) {
-    try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(templates));
-    } catch (e) {
-      console.warn('Erro ao salvar templates no localStorage:', e);
-    }
-  }
-
-  function highlightVariables(text) {
-    const escaped = text
-      .replace(/&/g, '&amp;')
-      .replace(/</g, '&lt;')
-      .replace(/>/g, '&gt;');
-    return escaped.replace(/(\{[\w_]+\})/g, '<mark>$1</mark>');
-  }
-
-  function getChannelClass(channel) {
-    const map = {
-      'WhatsApp': 'whatsapp',
-      'E-mail': 'email',
-      'Instagram': 'instagram',
-      'Follow-up': 'follow-up'
-    };
-    return map[channel] || 'geral';
-  }
-
-  function renderTemplates() {
-    if (!grid) return;
-    const templates = getTemplates();
-
-    const filtered = templates.filter(t => {
-      const matchesChannel = activeChannel === 'all' || t.channel.toLowerCase() === activeChannel.toLowerCase();
-      const matchesSearch = !searchTerm ||
-        t.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
-        t.body.toLowerCase().includes(searchTerm.toLowerCase()) ||
-        t.channel.toLowerCase().includes(searchTerm.toLowerCase()) ||
-        t.category.toLowerCase().includes(searchTerm.toLowerCase());
-      return matchesChannel && matchesSearch;
-    });
-
-    if (filtered.length === 0) {
-      grid.innerHTML = `
-        <div class="templates-empty-state">
-          <div class="empty-icon">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
-              <polyline points="14 2 14 8 20 8"></polyline>
-              <line x1="9" y1="15" x2="15" y2="15"></line>
-            </svg>
-          </div>
-          <h3>Nenhum template encontrado</h3>
-          <p>Tente ajustar os filtros ou crie um novo template clicando no botão acima.</p>
-        </div>
-      `;
-      return;
-    }
-
-    grid.innerHTML = filtered.map(t => {
-      const channelClass = getChannelClass(t.channel);
-      return `
-        <article class="template-card" data-id="${t.id}">
-          <div class="template-card-top">
-            <div class="template-card-header">
-              <div class="template-badges">
-                <span class="badge-channel ${channelClass}">${t.channel}</span>
-                <span class="badge-category">${t.category}</span>
-              </div>
-              <div class="template-card-actions">
-                <button class="template-action-btn edit-btn" data-id="${t.id}" title="Editar template" aria-label="Editar template">
-                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
-                    <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
-                  </svg>
-                </button>
-                <button class="template-action-btn delete-btn" data-id="${t.id}" title="Excluir template" aria-label="Excluir template">
-                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <polyline points="3 6 5 6 21 6"></polyline>
-                    <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
-                  </svg>
-                </button>
-              </div>
-            </div>
-            <h3 class="template-title">${t.title}</h3>
-          </div>
-
-          <div class="template-content-preview">${highlightVariables(t.body)}</div>
-
-          <button class="btn-copy-template" data-id="${t.id}">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-              <rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect>
-              <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path>
-            </svg>
-            <span>Copiar Texto</span>
-          </button>
-        </article>
-      `;
-    }).join('');
-
-    attachCardEvents();
-  }
-
-  function attachCardEvents() {
-    // Copy
-    grid.querySelectorAll('.btn-copy-template').forEach(btn => {
-      btn.addEventListener('click', async () => {
-        const id = btn.getAttribute('data-id');
-        const templates = getTemplates();
-        const found = templates.find(t => t.id === id);
-        if (!found) return;
-
-        try {
-          await navigator.clipboard.writeText(found.body);
-          const originalHtml = btn.innerHTML;
-          btn.classList.add('copied');
-          btn.innerHTML = `
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-              <polyline points="20 6 9 17 4 12"></polyline>
-            </svg>
-            <span>✓ Copiado para a Área de Transferência!</span>
-          `;
-          setTimeout(() => {
-            btn.classList.remove('copied');
-            btn.innerHTML = originalHtml;
-          }, 2000);
-        } catch (err) {
-          console.warn('Erro ao copiar:', err);
-          alert('Não foi possível copiar automaticamente. Selecione e copie manualmente o texto.');
-        }
-      });
-    });
-
-    // Edit
-    grid.querySelectorAll('.edit-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const id = btn.getAttribute('data-id');
-        const templates = getTemplates();
-        const found = templates.find(t => t.id === id);
-        if (!found) return;
-
-        openModal(found);
-      });
-    });
-
-    // Delete
-    grid.querySelectorAll('.delete-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const id = btn.getAttribute('data-id');
-        const templates = getTemplates();
-        const found = templates.find(t => t.id === id);
-        if (!found) return;
-
-        if (confirm(`Deseja realmente excluir o template "${found.title}"?`)) {
-          const updated = templates.filter(t => t.id !== id);
-          saveTemplates(updated);
-          renderTemplates();
-
-          // Sync deletion to Supabase
-          if (window.OrbeeSupabase) {
-            window.OrbeeSupabase.deleteTemplate(id).catch(err => {
-              console.warn('[OrbeeSupabase] Erro ao sincronizar exclusão no Supabase:', err);
-            });
-          }
-        }
-      });
-    });
-  }
-
-  function openModal(template = null) {
-    if (!modalBackdrop) return;
-    if (template) {
-      modalTitle.textContent = 'Editar Template de Texto';
-      templateIdInput.value = template.id;
-      templateTitleInput.value = template.title;
-      templateChannelSelect.value = template.channel;
-      templateCategorySelect.value = template.category;
-      templateBodyInput.value = template.body;
-    } else {
-      modalTitle.textContent = 'Novo Template de Texto';
-      templateForm.reset();
-      templateIdInput.value = '';
-    }
-    modalBackdrop.style.display = 'flex';
-    templateTitleInput.focus();
-  }
-
-  function closeModal() {
-    if (!modalBackdrop) return;
-    modalBackdrop.style.display = 'none';
-    templateForm.reset();
-  }
-
-  if (btnNewTemplate) {
-    btnNewTemplate.addEventListener('click', () => openModal());
-  }
-
-  if (modalCloseBtn) {
-    modalCloseBtn.addEventListener('click', closeModal);
-  }
-
-  if (btnCancelModal) {
-    btnCancelModal.addEventListener('click', closeModal);
-  }
-
-  if (modalBackdrop) {
-    modalBackdrop.addEventListener('click', (e) => {
-      if (e.target === modalBackdrop) closeModal();
-    });
-  }
-
-  if (templateForm) {
-    templateForm.addEventListener('submit', (e) => {
-      e.preventDefault();
-      const id = templateIdInput.value;
-      const title = templateTitleInput.value.trim();
-      const channel = templateChannelSelect.value;
-      const category = templateCategorySelect.value;
-      const body = templateBodyInput.value.trim();
-
-      if (!title || !body) return;
-
-      const templates = getTemplates();
-      let targetTemplate = null;
-
-      if (id) {
-        const idx = templates.findIndex(t => t.id === id);
-        if (idx !== -1) {
-          targetTemplate = { id, title, channel, category, body };
-          templates[idx] = targetTemplate;
-        }
-      } else {
-        targetTemplate = {
-          id: 'tpl-' + Date.now(),
-          title,
-          channel,
-          category,
-          body
-        };
-        templates.unshift(targetTemplate);
-      }
-
-      saveTemplates(templates);
-      closeModal();
-      renderTemplates();
-
-      // Sync create/update to Supabase
-      if (window.OrbeeSupabase && targetTemplate) {
-        window.OrbeeSupabase.saveTemplate(targetTemplate).catch(err => {
-          console.warn('[OrbeeSupabase] Erro ao salvar template no Supabase:', err);
-        });
-      }
-    });
-  }
-
-  if (searchInput) {
-    searchInput.addEventListener('input', (e) => {
-      searchTerm = e.target.value.trim();
-      renderTemplates();
-    });
-  }
-
-  filterChips.forEach(chip => {
-    chip.addEventListener('click', () => {
-      filterChips.forEach(c => c.classList.remove('active'));
-      chip.classList.add('active');
-      activeChannel = chip.getAttribute('data-channel');
-      renderTemplates();
-    });
-  });
-
-  renderTemplates();
-
-  // Asynchronously synchronize with Supabase Cloud
-  if (window.OrbeeSupabase) {
-    window.OrbeeSupabase.fetchTemplates().then(cloudTemplates => {
-      if (cloudTemplates && Array.isArray(cloudTemplates) && cloudTemplates.length > 0) {
-        const cleanCloudTemplates = cloudTemplates.map(t => ({
-          id: t.id,
-          title: t.title,
-          channel: t.channel,
-          category: t.category,
-          body: t.body
-        }));
-        saveTemplates(cleanCloudTemplates);
-        renderTemplates();
-      }
-    }).catch(err => {
-      console.warn('[OrbeeSupabase] Erro ao sincronizar templates com nuvem:', err);
-    });
-  }
 }
 
 /* ==========================================================================
@@ -3243,7 +2815,6 @@ async function bootPortalForProfile(profile, options = {}) {
     if (!__masterModulesBooted) {
       __masterModulesBooted = true;
       initSupabaseConnection();
-      initTemplateManager();
       initClientsManager();
       initLinksManager();
       initWeatherService();

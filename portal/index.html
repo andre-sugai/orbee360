@@ -227,20 +227,6 @@
             </a>
           </li>
           <li class="nav-item" data-role="master">
-            <a href="#templates" class="nav-link" id="navLinkTemplates" data-view="templates" data-tooltip="Templates de Texto">
-              <div class="nav-icon">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
-                  <polyline points="14 2 14 8 20 8"></polyline>
-                  <line x1="16" y1="13" x2="8" y2="13"></line>
-                  <line x1="16" y1="17" x2="8" y2="17"></line>
-                  <polyline points="10 9 9 9 8 9"></polyline>
-                </svg>
-              </div>
-              <span class="nav-text">Templates de Texto</span>
-            </a>
-          </li>
-          <li class="nav-item" data-role="master">
             <a href="#links" class="nav-link" id="navLinkLinks" data-view="links" data-tooltip="Registro de Links">
               <div class="nav-icon">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -620,50 +606,6 @@
               <div class="forecast-card skeleton"></div>
               <div class="forecast-card skeleton"></div>
             </div>
-          </div>
-        </section>
-
-        <!-- Prospecting Text Templates Section -->
-        <section class="templates-section" id="templatesSection" aria-label="Templates de textos para prospecção" style="display: none;">
-          <div class="section-topbar">
-            <div class="section-heading">
-              <span class="section-tag">Prospecção & Vendas</span>
-              <h2 class="section-title">Templates de Texto para Prospecção</h2>
-              <p class="section-description">Guarde, personalize e copie abordagens validadas para WhatsApp, E-mail e Redes Sociais</p>
-            </div>
-            <div class="section-topbar-actions">
-              <button class="new-template-btn" id="btnNewTemplate" title="Criar novo template de mensagem">
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                  <line x1="12" y1="5" x2="12" y2="19"></line>
-                  <line x1="5" y1="12" x2="19" y2="12"></line>
-                </svg>
-                <span>Novo Template</span>
-              </button>
-            </div>
-          </div>
-
-          <!-- Controls Bar (Search + Channel Filters) -->
-          <div class="templates-controls">
-            <div class="search-box-wrapper">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                <circle cx="11" cy="11" r="8"></circle>
-                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-              </svg>
-              <input type="text" id="templateSearchInput" class="template-search-input" placeholder="Buscar por título, canal, palavra-chave...">
-            </div>
-
-            <div class="template-channel-filters" id="templateChannelFilters">
-              <button class="channel-filter-chip active" data-channel="all">Todos</button>
-              <button class="channel-filter-chip" data-channel="WhatsApp">WhatsApp</button>
-              <button class="channel-filter-chip" data-channel="E-mail">E-mail</button>
-              <button class="channel-filter-chip" data-channel="Instagram">Instagram</button>
-              <button class="channel-filter-chip" data-channel="Follow-up">Follow-up</button>
-            </div>
-          </div>
-
-          <!-- Templates Grid -->
-          <div class="templates-grid" id="templatesGrid">
-            <!-- Dynamic Template Cards rendered via JS -->
           </div>
         </section>
 
@@ -1518,63 +1460,6 @@
         </p>
       </div>
     </footer>
-  </div>
-</div>
-
-<!-- Template Modal (Create / Edit) -->
-<div class="template-modal-backdrop" id="templateModalBackdrop" style="display: none;" aria-hidden="true">
-  <div class="template-modal-card glass-panel" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-    <div class="modal-header">
-      <h3 class="modal-title" id="modalTitle">Novo Template de Texto</h3>
-      <button class="modal-close-btn" id="modalCloseBtn" aria-label="Fechar modal">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-          <line x1="18" y1="6" x2="6" y2="18"></line>
-          <line x1="6" y1="6" x2="18" y2="18"></line>
-        </svg>
-      </button>
-    </div>
-    <form class="template-form" id="templateForm">
-      <input type="hidden" id="templateIdInput" value="">
-      
-      <div class="form-row">
-        <div class="form-group flex-2">
-          <label for="templateTitleInput" class="form-label">Título do Template</label>
-          <input type="text" id="templateTitleInput" class="form-input" placeholder="Ex: Apresentação de Redesign sem Preço" required>
-        </div>
-        <div class="form-group flex-1">
-          <label for="templateChannelSelect" class="form-label">Canal</label>
-          <select id="templateChannelSelect" class="form-select">
-            <option value="WhatsApp">WhatsApp</option>
-            <option value="E-mail">E-mail</option>
-            <option value="Instagram">Instagram</option>
-            <option value="Follow-up">Follow-up</option>
-            <option value="Geral">Geral</option>
-          </select>
-        </div>
-        <div class="form-group flex-1">
-          <label for="templateCategorySelect" class="form-label">Categoria</label>
-          <select id="templateCategorySelect" class="form-select">
-            <option value="Primeiro Contato">Primeiro Contato</option>
-            <option value="Apresentação Site">Apresentação Site</option>
-            <option value="Follow-up">Follow-up</option>
-            <option value="Fechamento">Fechamento</option>
-          </select>
-        </div>
-      </div>
-
-      <div class="form-group">
-        <div class="label-with-hint">
-          <label for="templateBodyInput" class="form-label">Texto da Abordagem</label>
-          <span class="variables-hint">Variáveis: <code>{nome}</code> <code>{empresa}</code> <code>{cidade}</code> <code>{link_site}</code></span>
-        </div>
-        <textarea id="templateBodyInput" class="form-textarea" rows="8" placeholder="Escreva a mensagem aqui..." required></textarea>
-      </div>
-
-      <div class="modal-actions">
-        <button type="button" class="btn-cancel" id="btnCancelModal">Cancelar</button>
-        <button type="submit" class="btn-save" id="btnSaveTemplate">Salvar Template</button>
-      </div>
-    </form>
   </div>
 </div>
 
