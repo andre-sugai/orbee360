@@ -4605,6 +4605,7 @@ function initPortalBlogManager() {
   // Sidebar Elements
   const statusSelect = document.getElementById('blogStatusSelect');
   const publishedAtInput = document.getElementById('blogPublishedAtInput');
+  const scheduleHint = document.getElementById('blogScheduleHint');
   const isFeaturedCheck = document.getElementById('blogIsFeaturedCheck');
   const liveMetrics = document.getElementById('blogLiveMetrics');
   const btnPublishSave = document.getElementById('btnBlogPublishSave');
@@ -4832,6 +4833,41 @@ function initPortalBlogManager() {
     };
   };
 
+  const formatScheduledPt = (iso, short = false) => {
+    if (!iso) return '';
+    try {
+      const opts = short
+        ? { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit', timeZone: 'America/Sao_Paulo' }
+        : { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit', timeZone: 'America/Sao_Paulo' };
+      return new Intl.DateTimeFormat('pt-BR', opts).format(new Date(iso)).replace(', ', ' às ');
+    } catch (_) {
+      return '';
+    }
+  };
+
+  const getLocalNowInputMin = () => {
+    const d = new Date(Date.now() + 60000);
+    return new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 16);
+  };
+
+  const syncScheduleControls = () => {
+    const isScheduled = statusSelect.value === 'scheduled';
+    if (publishedAtInput) {
+      publishedAtInput.required = isScheduled;
+      if (isScheduled) {
+        publishedAtInput.min = getLocalNowInputMin();
+      } else {
+        publishedAtInput.removeAttribute('min');
+      }
+    }
+    if (scheduleHint) {
+      scheduleHint.style.display = isScheduled ? 'block' : 'none';
+    }
+    if (btnPublishSave) {
+      btnPublishSave.textContent = isScheduled ? 'Agendar Publicação' : 'Salvar Publicação';
+    }
+  };
+
   const openEditor = (post = null) => {
     listView.style.display = 'none';
     editorView.style.display = 'block';
@@ -4879,6 +4915,7 @@ function initPortalBlogManager() {
     } else {
       publishedAtInput.value = '';
     }
+    syncScheduleControls();
     isFeaturedCheck.checked = Boolean(post?.is_featured);
     categorySelect.value = post?.category_id || (categoriesCache[0]?.id || '');
     tagsInput.value = Array.isArray(post?.tags) ? post.tags.join(', ') : '';
@@ -4939,9 +4976,13 @@ function initPortalBlogManager() {
       return true;
     });
 
+    const nowMs = Date.now();
+    const isLivePost = (p) => p.status === 'published' || (p.status === 'scheduled' && p.published_at && new Date(p.published_at).getTime() <= nowMs);
+    const isPendingPost = (p) => p.status === 'draft' || (p.status === 'scheduled' && (!p.published_at || new Date(p.published_at).getTime() > nowMs));
+
     if (statTotal) statTotal.textContent = String(postsCache.length);
-    if (statPublished) statPublished.textContent = String(postsCache.filter(p => p.status === 'published').length);
-    if (statDrafts) statDrafts.textContent = String(postsCache.filter(p => p.status === 'draft' || p.status === 'scheduled').length);
+    if (statPublished) statPublished.textContent = String(postsCache.filter(isLivePost).length);
+    if (statDrafts) statDrafts.textContent = String(postsCache.filter(isPendingPost).length);
     if (statViews) statViews.textContent = String(postsCache.reduce((s, p) => s + (Number(p.views_count) || 0), 0));
 
     if (filtered.length === 0) {
@@ -4957,7 +4998,21 @@ function initPortalBlogManager() {
     };
 
     postsListEl.innerHTML = filtered.map(p => {
-      const s = stMap[p.status] || stMap.draft;
+      let s = stMap[p.status] || stMap.draft;
+      let scheduleExtra = '';
+      if (p.status === 'scheduled') {
+        if (p.published_at) {
+          const ts = new Date(p.published_at).getTime();
+          if (ts <= nowMs) {
+            s = { label: 'No ar (agendado)', cls: 'ok' };
+            scheduleExtra = `<span>• Entrou em ${portalEscape(formatScheduledPt(p.published_at, true))}</span>`;
+          } else {
+            s = { label: `Agendado • ${formatScheduledPt(p.published_at, true)}`, cls: 'warn' };
+          }
+        } else {
+          s = { label: 'Agendado (sem data)', cls: 'warn' };
+        }
+      }
       const viewUrl = (window.location.hostname === '127.0.0.1' || window.location.hostname === 'localhost')
         ? `../blog/post.html?slug=${encodeURIComponent(p.slug)}`
         : `/blog/${encodeURIComponent(p.slug)}`;
@@ -4966,7 +5021,8 @@ function initPortalBlogManager() {
           <div class="blog-admin-row-info">
             <div class="blog-admin-row-title">${p.is_featured ? '★ ' : ''}${portalEscape(p.title)}</div>
             <div class="blog-admin-row-meta">
-              <span class="portal-meta-pill ${s.cls}">${s.label}</span>
+              <span class="portal-meta-pill ${s.cls}">${portalEscape(s.label)}</span>
+              ${scheduleExtra}
               <span>${portalEscape(p.category_name || 'Marketing Local')}</span>
               <span>• /blog/${portalEscape(p.slug)}</span>
               <span>• ${Number(p.views_count) || 0} views</span>
@@ -5044,13 +5100,35 @@ function initPortalBlogManager() {
       setFb('Preencha o título e o slug do artigo.', true);
       return;
     }
+    if (payload.status === 'scheduled') {
+      const rawDate = (publishedAtInput.value || '').trim();
+      if (!rawDate) {
+        setFb('Para agendar, informe a data e hora de publicação.', true);
+        publishedAtInput.focus();
+        return;
+      }
+      const scheduledTs = new Date(rawDate).getTime();
+      if (!Number.isFinite(scheduledTs) || scheduledTs <= Date.now()) {
+        setFb('Para agendar, escolha uma data e hora no futuro.', true);
+        publishedAtInput.focus();
+        return;
+      }
+      payload.published_at = new Date(scheduledTs).toISOString();
+    }
     btnPublishSave.disabled = true;
     btnSaveDraft.disabled = true;
     try {
       const saved = await window.OrbeeSupabase.saveBlogPost(payload);
       postIdInput.value = saved.id;
       statusSelect.value = saved.status;
-      setFb(saved.status === 'published' ? '✓ Artigo publicado e disponível no blog!' : '✓ Rascunho salvo com sucesso!');
+      syncScheduleControls();
+      if (saved.status === 'published') {
+        setFb('✓ Artigo publicado e disponível no blog!');
+      } else if (saved.status === 'scheduled') {
+        setFb(`✓ Artigo agendado para ${formatScheduledPt(saved.published_at)}!`);
+      } else {
+        setFb('✓ Rascunho salvo com sucesso!');
+      }
       await loadBlogData();
     } catch (err) {
       setFb('Erro ao salvar: ' + (err?.message || err), true);
@@ -5164,6 +5242,7 @@ function initPortalBlogManager() {
   statusFilter.addEventListener('change', renderPostsList);
   catFilter.addEventListener('change', renderPostsList);
   searchInput.addEventListener('input', renderPostsList);
+  statusSelect.addEventListener('change', syncScheduleControls);
   featuredUrlInput.addEventListener('input', () => { syncFeaturedPreview(); runAnalyzers(); });
 
   slugInput.addEventListener('input', () => { slugEditedManually = true; runAnalyzers(); });
